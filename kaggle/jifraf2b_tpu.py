@@ -43,6 +43,15 @@ if 'use_bias=True,  # JIFRAF' not in _s:
     open(_p, 'w').write(_s.replace(_a, _a + '          use_bias=True,  # JIFRAF logit bias\n'))
 print('maxtext logits_dense bias yaması tamam', flush=True)
 VERI = sorted({os.path.dirname(p) for p in bul('*_train.bin')})[0]
+# /kaggle/input ağ diski: karışık rastgele okuma ilk saatlerde 7-8 kat yavaş (oturum 1-2: ~17K vs 136K tok/s). Yerel diske kopyala.
+if not CPU_DENEME:
+    _boy = sum(os.path.getsize(p) for p in glob.glob(os.path.join(VERI, '*')))
+    _bos = shutil.disk_usage('/tmp').free
+    if _bos > _boy + 10e9:
+        _t = time.time(); shutil.copytree(VERI, '/tmp/veri', dirs_exist_ok=True); VERI = '/tmp/veri'
+        print(f'veri yerel diske kopyalandı {_boy/1e9:.1f} GB, {time.time()-_t:.0f} sn', flush=True)
+    else:
+        print(f'yerel disk yetmez (boş {_bos/1e9:.0f} GB, veri {_boy/1e9:.0f} GB), girdiden okunuyor', flush=True)
 HF = os.path.dirname(bul('tohum_hf_ozet.json')[0])
 if os.path.exists(os.path.join(VERI, 'ozet.json')):
     VOZ = json.load(open(os.path.join(VERI, 'ozet.json')))
