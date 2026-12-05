@@ -67,7 +67,7 @@ onceki = [p for p in bul('checkpoints') if os.path.basename(os.path.dirname(p)) 
 if onceki and not os.path.exists(os.path.join(RUN, 'faz1', 'checkpoints')):
     src = os.path.dirname(os.path.dirname(onceki[0]))
     print('önceki oturum bulundu, kopyalanıyor:', src, flush=True)
-    shutil.copytree(src, RUN, dirs_exist_ok=True)
+    shutil.copytree(src, RUN, dirs_exist_ok=True, ignore=shutil.ignore_patterns('*.orbax-checkpoint-tmp*'))  # yarım kalmış kayıt alınmaz
 
 # 2) Tohum -> MaxText (yalnız ilk oturumda; CPU alt sürecinde, TPU açılmaz)
 TOHUM_MT = '/tmp/tohum_mt' if not CPU_DENEME else os.path.join(KOK, 'tohum_mt')
