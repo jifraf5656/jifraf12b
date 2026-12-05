@@ -33,7 +33,7 @@ assert CK, 'checkpoint bulunamadı'
 TOK = bul('tok_64k.model')[0]
 TR = (bul('tr.jsonl') or [''])[0]
 print('CK', CK, 'TOK', TOK, 'TR', TR, flush=True)
-ADIM = os.environ.get('JIFRAF_ADIMLAR', '4400,son')
+ADIM = os.environ.get('JIFRAF_ADIMLAR', 'son')  # 4400 ölçüldü (5 Ara); ckpt'te yalnız son 2 kayıt tutulur
 rc, _ = kos([sys.executable, '-u', os.path.join(KOD, 'scripts', 'deger2b.py'), '--ckpt', CK[-1], '--adimlar', ADIM, '--qwen', QWEN,
              '--tok', TOK, '--out', os.path.join(KOK, 'deger2b')] + (['--tr', TR] if TR else []), env={**os.environ, 'JAX_PLATFORMS': 'cpu'})
 print('rc', rc); print(open(os.path.join(KOK, 'deger2b', 'deger2b_ozet.json')).read() if os.path.exists(os.path.join(KOK, 'deger2b', 'deger2b_ozet.json')) else 'özet yok')
