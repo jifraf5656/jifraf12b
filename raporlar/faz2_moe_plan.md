@@ -31,3 +31,6 @@ Faz 1 kapısı geçildi (son model 11443: Belebele 0,384 = Qwen, XCOPA 0,616 > 0
 
 ## Hatırlatma
 Faz 2 bitince 12B planı için Amazon Ergo tarzı ince taneli MoE (256 uzmandan 8'i aktif) adayı Patron'a hatırlatılacak.
+
+## 8 Ara düzeltmesi: router önceliği
+İlk TPU denemesinde ilk kayıp 9,75 çıktı ve bekçi 9 dakikada durdurdu. Sebep: rastgele router 64 uzmandan 8'ini rastgele seçiyor. Aynı dilimin kopyaları birden çok seçilip bazı dilimler hiç seçilmeyince FFN'in ~%35'i her katmanda kayboluyor. CPU'da öğrenilmiş küçük modelde tekrarlandı: yoğun 1,228; rastgele router 2,611 (drop ile 2,911). Düzeltme: `routed_bias=true`, 0. kopyalara +2 router bias'ı (başta her dilimden 0. kopya seçilir), Drop yalnız 1-7. kopyalara uygulanır → 1,230. Router çekirdeği öğrendikçe ve yük dengeleme kaybı ile diğer kopyalar devreye girer.
