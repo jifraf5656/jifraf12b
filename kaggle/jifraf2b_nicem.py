@@ -28,8 +28,10 @@ print('kod:', sorted(os.listdir(KOD)), '| girdi örnek:', [p for p in glob.glob(
 kos([sys.executable, '-m', 'pip', 'install', '-q', 'orbax-checkpoint', 'jax[cpu]', 'etils', 'safetensors', 'sentencepiece', 'huggingface_hub'])
 from huggingface_hub import snapshot_download
 QWEN = snapshot_download('Qwen/Qwen3-0.6B-Base', local_dir='/tmp/qwen3_06b_base')
-CK = sorted({os.path.dirname(os.path.dirname(p)) for p in glob.glob(os.path.join(GIRDI, '**', 'faz1', 'checkpoints', '*', 'items'), recursive=True)})
-assert CK, 'faz 1 checkpoint bulunamadı'
+_hep = sorted({os.path.dirname(os.path.dirname(p)) for p in glob.glob(os.path.join(GIRDI, '**', 'checkpoints', '*', 'items'), recursive=True)})
+print('checkpoint kökleri:', _hep, flush=True)
+CK = [c for c in _hep if 'faz1' in c] or _hep
+assert CK, 'checkpoint bulunamadı: ' + str(glob.glob(os.path.join(GIRDI, '*', '*', '*')))
 TOK = bul('tok_64k.model')[0]
 VAL = bul('tr_web_val.idx')[0][:-4]
 PT = '/tmp/faz1_son.pt'
