@@ -30,11 +30,15 @@ from huggingface_hub import snapshot_download
 QWEN = snapshot_download('Qwen/Qwen3-0.6B-Base', local_dir='/tmp/qwen3_06b_base')
 import time as _t
 _hep = []
-for _i in range(30):  # girdi diski geç bağlanabiliyor; symlink'leri de izle
+for _i in range(2):  # girdi diski geç bağlanabiliyor; symlink'leri de izle
     _hep = sorted({r for r, ds, fs in os.walk(GIRDI, followlinks=True) if os.path.basename(r) == 'checkpoints' and any(d.isdigit() for d in ds)})
     if _hep: break
     print('checkpoint bekleniyor', _i, flush=True); _t.sleep(20)
 print('checkpoint kökleri:', _hep, flush=True)
+if not _hep:  # teşhis: girdinin gerçek ağacı
+    for r, ds, fs in os.walk(GIRDI, followlinks=True):
+        d = r[len(GIRDI):].count(os.sep)
+        if d <= 6: print('[agac]', r, '| dizin', sorted(ds)[:8], '| dosya', sorted(fs)[:5], '| link', os.path.islink(r), flush=True)
 CK = [c for c in _hep if 'faz1' in c] or _hep
 assert CK, 'checkpoint bulunamadı: ' + str(glob.glob(os.path.join(GIRDI, '*', '*', '*')))
 TOK = bul('tok_64k.model')[0]
