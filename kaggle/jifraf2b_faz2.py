@@ -42,7 +42,7 @@ if 'use_bias=True,  # JIFRAF' not in _s:
     assert _s.count(_a) == 1, 'maxtext yama noktası bulunamadı'
     open(_p, 'w').write(_s.replace(_a, _a + '          use_bias=True,  # JIFRAF logit bias\n'))
 print('maxtext logits_dense bias yaması tamam', flush=True)
-VERI = sorted({os.path.dirname(p) for p in bul('*_train.bin')})[0]
+VERI = sorted({os.path.dirname(p) for p in bul('*_train.bin') if 'veri_taze' not in p})[0]
 # /kaggle/input ağ diski: karışık rastgele okuma ilk saatlerde 7-8 kat yavaş (oturum 1-2: ~17K vs 136K tok/s). Yerel diske kopyala.
 if not CPU_DENEME:
     _boy = sum(os.path.getsize(p) for p in glob.glob(os.path.join(VERI, '*')))
@@ -87,6 +87,18 @@ AG = VOZ['agirlik_gercek']
 IDX = os.path.join(RUN, 'idx')
 agw = (lambda w: f",{w:.4f}") if len(AG) > 1 else (lambda w: '')
 train_files = ';'.join(f"{IDX}/{k}|{VERI}/{k}_train{agw(w)}" for k, w in AG.items())
+# 9 Ara: taze veri (faz 1'den ayrık ~1,5B, jifraf2b-taze) baştan karışıma: 6B adımda tekrar ~2 devirden ~1,3 devire iner.
+TAZE = sorted({os.path.dirname(p) for p in bul('*_train.bin') if 'veri_taze' in p})
+if TAZE and os.environ.get('JIFRAF_TAZE', '1') == '1':
+    T = TAZE[0]
+    _tb = sum(os.path.getsize(p) for p in glob.glob(os.path.join(T, '*')))
+    if not CPU_DENEME and shutil.disk_usage('/tmp').free > _tb + 10e9:
+        shutil.copytree(T, '/tmp/veri_taze', dirs_exist_ok=True); T = '/tmp/veri_taze'
+    _tz = {k: json.load(open(os.path.join(T, f'{k}_ozet.json')))['tok'] for k in AG if os.path.exists(os.path.join(T, f'{k}_ozet.json'))}
+    _tr = [(f'{IDX}/{k}', f'{VERI}/{k}_train', w * VOZ['toplam_tok']) for k, w in AG.items()] + [(f'{IDX}/t_{k}', f'{T}/{k}_train', n) for k, n in _tz.items() if n > 0]
+    _S = sum(x[2] for x in _tr)
+    train_files = ';'.join(f'{i}|{q},{w / _S:.4f}' for i, q, w in _tr)
+    print('[taze] eklendi', T, {k: round(n / 1e6) for k, n in _tz.items()}, 'Mtok; toplam benzersiz', round(_S / 1e9, 2), 'B', flush=True)
 eval_files = ';'.join(f"{IDX}/v_{k}|{VERI}/{k}_val{agw(1/len(AG))}" for k in AG)
 SEQ = 2048 if not CPU_DENEME else 128
 TOPLAM_TOK = float(os.environ.get('JIFRAF_FAZ2_TOK', 6.0e9))
