@@ -28,7 +28,12 @@ print('kod:', sorted(os.listdir(KOD)), '| girdi örnek:', [p for p in glob.glob(
 kos([sys.executable, '-m', 'pip', 'install', '-q', 'orbax-checkpoint', 'jax[cpu]', 'etils', 'safetensors', 'sentencepiece', 'huggingface_hub'])
 from huggingface_hub import snapshot_download
 QWEN = snapshot_download('Qwen/Qwen3-0.6B-Base', local_dir='/tmp/qwen3_06b_base')
-_hep = sorted({os.path.dirname(os.path.dirname(p)) for p in glob.glob(os.path.join(GIRDI, '**', 'checkpoints', '*', 'items'), recursive=True)})
+import time as _t
+_hep = []
+for _i in range(30):  # girdi diski geç bağlanabiliyor; symlink'leri de izle
+    _hep = sorted({r for r, ds, fs in os.walk(GIRDI, followlinks=True) if os.path.basename(r) == 'checkpoints' and any(d.isdigit() for d in ds)})
+    if _hep: break
+    print('checkpoint bekleniyor', _i, flush=True); _t.sleep(20)
 print('checkpoint kökleri:', _hep, flush=True)
 CK = [c for c in _hep if 'faz1' in c] or _hep
 assert CK, 'checkpoint bulunamadı: ' + str(glob.glob(os.path.join(GIRDI, '*', '*', '*')))
