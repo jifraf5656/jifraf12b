@@ -42,7 +42,7 @@ if not _hep:  # teşhis: girdinin gerçek ağacı
 CK = [c for c in _hep if 'faz1' in c] or _hep
 assert CK, 'checkpoint bulunamadı: ' + str(glob.glob(os.path.join(GIRDI, '*', '*', '*')))
 TOK = bul('tok_64k.model')[0]
-VAL = bul('tr_web_val.idx')[0][:-4]
+VAL = [p for p in bul('tr_web_hq_val.idx') if 'veri_taze' not in p][0][:-4]
 PT = '/tmp/faz1_son.pt'
 rc, _ = kos([sys.executable, '-u', os.path.join(KOD, 'scripts', 'mt2jif.py'), CK[-1], PT, 'son'], env={**os.environ, 'JAX_PLATFORMS': 'cpu'})
 assert rc == 0, 'mt2jif başarısız'
