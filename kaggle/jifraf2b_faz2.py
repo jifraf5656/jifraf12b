@@ -76,7 +76,7 @@ if ILK and not os.path.exists(os.path.join(TOHUM_MT, '0', 'items')):
     f1 = [p for p in bul('checkpoints') if os.path.basename(os.path.dirname(p)) == 'faz1']
     assert f1, 'faz 1 kaydı girdide yok (jifraf2b-tpu çıktısını ekle)'
     rc, _ = kos([MTPY, '-u', os.path.join(KOD, 'scripts', 'dense2moe.py'), f1[0], TOHUM_MT, '--dilim', '8', '--kopya', '8',
-                 '--drop', os.environ.get('JIFRAF_DROP', '0.2'), '--router-std', '0.01', '--oncelik', '2'], env={**os.environ, 'JAX_PLATFORMS': 'cpu'})
+                 '--drop', os.environ.get('JIFRAF_DROP', '0.2'), '--router-std', os.environ.get('JIFRAF_ROUTER_STD', '1e-4'), '--oncelik', '2'], env={**os.environ, 'JAX_PLATFORMS': 'cpu'})
     assert rc == 0, 'dense2moe başarısız'
 print('ilk oturum (upcycling)' if ILK else 'devam oturumu', flush=True)
 
