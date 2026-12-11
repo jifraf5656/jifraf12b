@@ -108,6 +108,13 @@ if CPU_DENEME:
 
 MODEL += ['decoder_block=qwen3_moe', 'num_experts=64', 'num_experts_per_tok=8', 'norm_topk_prob=true', 'routed_bias=true', f'base_moe_mlp_dim={24 if CPU_DENEME else 384}'] + (['megablox=false', 'sparse_matmul=false'] if CPU_DENEME else ['megablox=true', 'sparse_matmul=true'])
 
+RUN_K = RUN
+if not CPU_DENEME:
+    RUN = '/tmp/run'
+    if os.path.exists(os.path.join(RUN_K, 'faz2')):
+        os.makedirs(RUN, exist_ok=True); shutil.move(os.path.join(RUN_K, 'faz2'), os.path.join(RUN, 'faz2'))
+    print('[disk] /tmp boş GB', round(shutil.disk_usage('/tmp').free / 1e9, 1), '| çıktı boş GB', round(shutil.disk_usage(KOK).free / 1e9, 1), flush=True)
+
 def egit(pdb, ga):
     ncip = 8 if not CPU_DENEME else 1
     gb = ncip * pdb * ga * SEQ
@@ -135,7 +142,7 @@ def egit(pdb, ga):
     env = {**os.environ, **({'JAX_PLATFORMS': 'cpu'} if CPU_DENEME else {})}
     print(f'[egit] pdb {pdb} ga {ga} global {gb} tok/adım, {steps} adım hedef', flush=True)
     p = subprocess.Popen(args, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1, start_new_session=True)
-    BITIS = T0 + float(os.environ.get('JIFRAF_BITIS_DK', 8 * 60 + 25)) * 60
+    BITIS = T0 + float(os.environ.get('JIFRAF_BITIS_DK', 8 * 60 + 10)) * 60
     durum = {'pdb': pdb, 'ga': ga, 'adim': [], 'eval': [], 'oom': False, 'durdu': None}
     son, ilk_adim = [], None
     for line in p.stdout:
@@ -183,5 +190,13 @@ oz = {'sonuc': SONUC, 'sure_dk': round((time.time() - T0) / 60, 1), 'veri': VOZ[
 os.makedirs(os.path.join(KOK, 'durum'), exist_ok=True)
 json.dump(oz, open(os.path.join(KOK, 'durum', f'oturum_{int(time.time())}.json'), 'w'), indent=1, ensure_ascii=False)
 print(json.dumps(oz, indent=1, ensure_ascii=False)[:4000])
+if RUN != RUN_K:
+    _ck = os.path.join(RUN, 'faz2', 'checkpoints')
+    _s = sorted((x for x in os.listdir(_ck) if x.isdigit()), key=int) if os.path.exists(_ck) else []
+    if _s:
+        _h = os.path.join(RUN_K, 'faz2', 'checkpoints', _s[-1]); shutil.rmtree(os.path.join(RUN_K, 'faz2'), ignore_errors=True)
+        _t = time.time(); shutil.copytree(os.path.join(_ck, _s[-1]), _h)
+        print('[kayıt] çıktıya kopyalandı', _s[-1], round(time.time() - _t), 'sn', flush=True)
+    RUN = RUN_K
 print('kayıtlar:', sorted(os.listdir(os.path.join(RUN, 'faz2', 'checkpoints'))) if os.path.exists(os.path.join(RUN, 'faz2', 'checkpoints')) else 'YOK')
 print('[bitti]')
