@@ -1,0 +1,284 @@
+{
+ "toplam_hbm_GiB": 128.0,
+ "toplam_hbm_GB": 137.438953472,
+ "sozluk": {
+  "96k_bagli": {
+   "parametre": 12133700000.0,
+   "senaryo": {
+    "S0_maxtext_varsayilan": {
+     "agirlik": 48.5348,
+     "grad": 48.5348,
+     "mu": 48.5348,
+     "nu": 0.9856,
+     "toplam_GB": 146.59,
+     "cip_GiB": 17.065322026610374,
+     "ayar": "weight_dtype=float32 grad_dtype=float32 mu_dtype=(boş->float32)",
+     "muon_ns_GiB": [
+      1.568756103515625,
+      9.41253662109375
+     ],
+     "cip_toplam_GiB_pdb1": [
+      22.616011723876,
+      30.459792241454124
+     ]
+    },
+    "S1_faz2_bugun": {
+     "agirlik": 48.5348,
+     "grad": 48.5348,
+     "mu": 24.2674,
+     "nu": 0.9856,
+     "toplam_GB": 122.3226,
+     "cip_GiB": 14.240224845707417,
+     "ayar": "weight_dtype=float32 grad_dtype=float32 mu_dtype=bfloat16 (kaggle/jifraf2b_faz2.py)",
+     "muon_ns_GiB": [
+      1.568756103515625,
+      9.41253662109375
+     ],
+     "cip_toplam_GiB_pdb1": [
+      19.79091454297304,
+      27.634695060551167
+     ]
+    },
+    "S2_a_hepsi_bf16": {
+     "agirlik": 24.2674,
+     "grad": 24.2674,
+     "mu": 24.2674,
+     "nu": 0.4928,
+     "toplam_GB": 73.295,
+     "cip_GiB": 8.532661013305187,
+     "ayar": "weight_dtype=bfloat16 grad_dtype=bfloat16 mu_dtype=bfloat16 param_update_stochastic_rounding=true",
+     "muon_ns_GiB": [
+      1.568756103515625,
+      9.41253662109375
+     ],
+     "cip_toplam_GiB_pdb1": [
+      14.083350710570812,
+      21.927131228148937
+     ]
+    },
+    "S3_b_maxtext_maske_oldugu_gibi": {
+     "agirlik": 48.5348,
+     "grad": 48.5348,
+     "mu": 1.4332,
+     "nu": 0.0,
+     "toplam_GB": 98.5028,
+     "cip_GiB": 11.467235162854195,
+     "ayar": "S1 + trainable_parameters_mask=[dikkat, ortak uzman] (gradyan yine hepsi için hesaplanır)",
+     "muon_ns_GiB": [
+      0.07172584533691406,
+      0.4303550720214844
+     ],
+     "cip_toplam_GiB_pdb1": [
+      15.520894601941109,
+      15.879523828625679
+     ]
+    },
+    "S4_b_yamali": {
+     "agirlik": 25.7006,
+     "grad": 2.8664,
+     "mu": 1.4332,
+     "nu": 0.0,
+     "toplam_GB": 30.0002,
+     "cip_GiB": 3.49248293787241,
+     "ayar": "S3 + yama: donuk uzmanlar bf16 tutulur, onlara stop_gradient (ağırlık gradyanı yok)",
+     "muon_ns_GiB": [
+      0.07172584533691406,
+      0.4303550720214844
+     ],
+     "cip_toplam_GiB_pdb1": [
+      7.546142376959324,
+      7.904771603643894
+     ]
+    },
+    "S5_a_arti_b": {
+     "agirlik": 24.2674,
+     "grad": 1.4332,
+     "mu": 1.4332,
+     "nu": 0.0,
+     "toplam_GB": 27.1338,
+     "cip_GiB": 3.158790059387684,
+     "ayar": "S2 + S4 birlikte",
+     "muon_ns_GiB": [
+      0.07172584533691406,
+      0.4303550720214844
+     ],
+     "cip_toplam_GiB_pdb1": [
+      7.212449498474598,
+      7.571078725159168
+     ]
+    }
+   },
+   "gecici": {
+    "pdb1_S2048_tiling1_toplama2B": {
+     "kalinti_etkinlik": 0.234375,
+     "logit": 1.46875,
+     "fsdp_uzman_toplama": 2.021484375,
+     "moe_ara": 0.25732421875
+    },
+    "pdb2_S2048_tiling1_toplama2B": {
+     "kalinti_etkinlik": 0.46875,
+     "logit": 2.9375,
+     "fsdp_uzman_toplama": 2.021484375,
+     "moe_ara": 0.5146484375
+    },
+    "pdb4_S2048_tiling1_toplama2B": {
+     "kalinti_etkinlik": 0.9375,
+     "logit": 5.875,
+     "fsdp_uzman_toplama": 2.021484375,
+     "moe_ara": 1.029296875
+    },
+    "pdb4_S2048_tiling4_toplama2B": {
+     "kalinti_etkinlik": 0.9375,
+     "logit": 1.46875,
+     "fsdp_uzman_toplama": 2.021484375,
+     "moe_ara": 1.029296875
+    },
+    "pdb1_S2048_tiling1_toplama4B": {
+     "kalinti_etkinlik": 0.234375,
+     "logit": 1.46875,
+     "fsdp_uzman_toplama": 4.04296875,
+     "moe_ara": 0.25732421875
+    }
+   }
+  },
+  "qwen_151k_bagsiz": {
+   "parametre": 12665212320.0,
+   "senaryo": {
+    "S0_maxtext_varsayilan": {
+     "agirlik": 50.66084928,
+     "grad": 50.66084928,
+     "mu": 50.66084928,
+     "nu": 3.11164928,
+     "toplam_GB": 155.09419712,
+     "cip_GiB": 18.055340871214867,
+     "ayar": "weight_dtype=float32 grad_dtype=float32 mu_dtype=(boş->float32)",
+     "muon_ns_GiB": [
+      1.568756103515625,
+      9.41253662109375
+     ],
+     "cip_toplam_GiB_pdb1": [
+      24.45563994348049,
+      32.29942046105862
+     ]
+    },
+    "S1_faz2_bugun": {
+     "agirlik": 50.66084928,
+     "grad": 50.66084928,
+     "mu": 25.33042464,
+     "nu": 3.11164928,
+     "toplam_GB": 129.76377248,
+     "cip_GiB": 15.106491334736347,
+     "ayar": "weight_dtype=float32 grad_dtype=float32 mu_dtype=bfloat16 (kaggle/jifraf2b_faz2.py)",
+     "muon_ns_GiB": [
+      1.568756103515625,
+      9.41253662109375
+     ],
+     "cip_toplam_GiB_pdb1": [
+      21.506790407001972,
+      29.350570924580097
+     ]
+    },
+    "S2_a_hepsi_bf16": {
+     "agirlik": 25.33042464,
+     "grad": 25.33042464,
+     "mu": 25.33042464,
+     "nu": 1.55582464,
+     "toplam_GB": 77.54709856,
+     "cip_GiB": 9.027670435607433,
+     "ayar": "weight_dtype=bfloat16 grad_dtype=bfloat16 mu_dtype=bfloat16 param_update_stochastic_rounding=true",
+     "muon_ns_GiB": [
+      1.568756103515625,
+      9.41253662109375
+     ],
+     "cip_toplam_GiB_pdb1": [
+      15.427969507873058,
+      23.271750025451183
+     ]
+    },
+    "S3_b_maxtext_maske_oldugu_gibi": {
+     "agirlik": 50.66084928,
+     "grad": 50.66084928,
+     "mu": 1.4332,
+     "nu": 0.0,
+     "toplam_GB": 102.75489856,
+     "cip_GiB": 11.96224458515644,
+     "ayar": "S1 + trainable_parameters_mask=[dikkat, ortak uzman] (gradyan yine hepsi için hesaplanır)",
+     "muon_ns_GiB": [
+      0.07172584533691406,
+      0.4303550720214844
+     ],
+     "cip_toplam_GiB_pdb1": [
+      16.865513399243355,
+      17.224142625927925
+     ]
+    },
+    "S4_b_yamali": {
+     "agirlik": 26.76362464,
+     "grad": 2.8664,
+     "mu": 1.4332,
+     "nu": 0.0,
+     "toplam_GB": 31.06322464,
+     "cip_GiB": 3.6162352934479713,
+     "ayar": "S3 + yama: donuk uzmanlar bf16 tutulur, onlara stop_gradient (ağırlık gradyanı yok)",
+     "muon_ns_GiB": [
+      0.07172584533691406,
+      0.4303550720214844
+     ],
+     "cip_toplam_GiB_pdb1": [
+      8.519504107534885,
+      8.878133334219456
+     ]
+    },
+    "S5_a_arti_b": {
+     "agirlik": 25.33042464,
+     "grad": 1.4332,
+     "mu": 1.4332,
+     "nu": 0.0,
+     "toplam_GB": 28.19682464,
+     "cip_GiB": 3.2825424149632454,
+     "ayar": "S2 + S4 birlikte",
+     "muon_ns_GiB": [
+      0.07172584533691406,
+      0.4303550720214844
+     ],
+     "cip_toplam_GiB_pdb1": [
+      8.18581122905016,
+      8.54444045573473
+     ]
+    }
+   },
+   "gecici": {
+    "pdb1_S2048_tiling1_toplama2B": {
+     "kalinti_etkinlik": 0.234375,
+     "logit": 2.318359375,
+     "fsdp_uzman_toplama": 2.021484375,
+     "moe_ara": 0.25732421875
+    },
+    "pdb2_S2048_tiling1_toplama2B": {
+     "kalinti_etkinlik": 0.46875,
+     "logit": 4.63671875,
+     "fsdp_uzman_toplama": 2.021484375,
+     "moe_ara": 0.5146484375
+    },
+    "pdb4_S2048_tiling1_toplama2B": {
+     "kalinti_etkinlik": 0.9375,
+     "logit": 9.2734375,
+     "fsdp_uzman_toplama": 2.021484375,
+     "moe_ara": 1.029296875
+    },
+    "pdb4_S2048_tiling4_toplama2B": {
+     "kalinti_etkinlik": 0.9375,
+     "logit": 2.318359375,
+     "fsdp_uzman_toplama": 2.021484375,
+     "moe_ara": 1.029296875
+    },
+    "pdb1_S2048_tiling1_toplama4B": {
+     "kalinti_etkinlik": 0.234375,
+     "logit": 2.318359375,
+     "fsdp_uzman_toplama": 4.04296875,
+     "moe_ara": 0.25732421875
+    }
+   }
+  }
+ }
+}
