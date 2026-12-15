@@ -1,0 +1,420 @@
+{"text": "Türkiye'nin en yüksek dağı hangisidir? Erciyes Dağı Uludağ Süphan Dağı Ağrı Dağı"}
+{"text": "Türkiye'nin yüzölçümü en büyük gölü hangisidir? Van Gölü Beyşehir Gölü Tuz Gölü Eğirdir Gölü"}
+{"text": "Kaynağı ve denize döküldüğü yer Türkiye sınırları içinde olan en uzun akarsu hangisidir? Büyük Menderes Yeşilırmak Kızılırmak Sakarya"}
+{"text": "İstanbul Boğazı hangi iki denizi birbirine bağlar? Karadeniz ile Ege Denizi Marmara Denizi ile Ege Denizi Karadeniz ile Marmara Denizi Ege Denizi ile Akdeniz"}
+{"text": "Çanakkale Boğazı hangi iki denizi birbirine bağlar? Karadeniz ile Ege Denizi Karadeniz ile Marmara Denizi Marmara Denizi ile Ege Denizi Ege Denizi ile Akdeniz"}
+{"text": "Beyaz travertenleriyle tanınan Pamukkale hangi ilin sınırları içindedir? Muğla Aydın Denizli Afyonkarahisar"}
+{"text": "Peribacalarıyla ünlü Göreme hangi ilin sınırları içindedir? Niğde Aksaray Kayseri Nevşehir"}
+{"text": "Kommagene Krallığı'ndan kalma dev heykellerin bulunduğu Nemrut Dağı hangi ildedir? Adıyaman Diyarbakır Malatya Şanlıurfa"}
+{"text": "Ankara hangi tarihte Türkiye'nin başkenti olarak kabul edilmiştir? 13 Ekim 1923 29 Ekim 1923 3 Mart 1924 23 Nisan 1920"}
+{"text": "Yüzölçümü bakımından Türkiye'nin en büyük ili hangisidir? Konya Sivas Ankara Erzurum"}
+{"text": "Göbeklitepe ören yeri hangi ilin sınırları içindedir? Şanlıurfa Gaziantep Mardin Adıyaman"}
+{"text": "Maçka ilçesindeki Sümela Manastırı hangi ildedir? Artvin Giresun Rize Trabzon"}
+{"text": "Türkiye geleneksel olarak kaç coğrafi bölgeye ayrılır? 8 6 7 5"}
+{"text": "Tuz Gölü hangi coğrafi bölgede yer alır? Doğu Anadolu Bölgesi İç Anadolu Bölgesi Akdeniz Bölgesi Ege Bölgesi"}
+{"text": "Efes Antik Kenti bugün hangi ilin sınırları içindedir? Muğla Aydın Manisa İzmir"}
+{"text": "Türkiye Büyük Millet Meclisi hangi tarihte açılmıştır? 29 Ekim 1923 19 Mayıs 1919 30 Ağustos 1922 23 Nisan 1920"}
+{"text": "Cumhuriyet hangi tarihte ilan edilmiştir? 29 Ekim 1923 23 Nisan 1920 13 Ekim 1923 1 Kasım 1922"}
+{"text": "İstanbul Osmanlılar tarafından hangi yıl fethedilmiştir? 1071 1299 1517 1453"}
+{"text": "Malazgirt Meydan Muharebesi hangi yıl yapılmıştır? 1176 1243 1071 1402"}
+{"text": "İstanbul'u fetheden Osmanlı padişahı kimdir? Yavuz Sultan Selim II. Mehmed Yıldırım Bayezid I. Murad"}
+{"text": "Mustafa Kemal hangi tarihte Samsun'a çıkmıştır? 23 Nisan 1920 23 Temmuz 1919 4 Eylül 1919 19 Mayıs 1919"}
+{"text": "Lozan Barış Antlaşması hangi yıl imzalanmıştır? 1922 1923 1924 1920"}
+{"text": "Sevr Antlaşması hangi yıl imzalanmıştır? 1919 1920 1918 1923"}
+{"text": "Latin harflerine dayanan yeni Türk alfabesi hangi yıl kabul edilmiştir? 1928 1926 1934 1923"}
+{"text": "Soyadı Kanunu hangi yıl kabul edilmiştir? 1926 1938 1934 1928"}
+{"text": "Türk kadınlarına milletvekili seçme ve seçilme hakkı hangi yıl tanınmıştır? 1946 1923 1934 1930"}
+{"text": "Halifelik hangi yıl kaldırılmıştır? 1926 1924 1922 1923"}
+{"text": "Osmanlı Devleti'nin kurucusu kabul edilen ve devlete adını veren kişi kimdir? Orhan Bey Osman Bey I. Murad Ertuğrul Gazi"}
+{"text": "Süleymaniye Camii'nin mimarı kimdir? Mimar Kasım Mimar Sinan Sedefkâr Mehmed Ağa Davud Ağa"}
+{"text": "İstanbul'daki Sultanahmet Camii'nin mimarı kimdir? Mimar Kemaleddin Sedefkâr Mehmed Ağa Mimar Sinan Mimar Hayreddin"}
+{"text": "1526 Mohaç Meydan Muharebesi'nde Osmanlı ordusu hangi devletin ordusunu yenmiştir? Lehistan Krallığı Macaristan Krallığı Venedik Cumhuriyeti Rusya Çarlığı"}
+{"text": "1514 Çaldıran Savaşı Osmanlı Devleti ile hangi devlet arasında yapılmıştır? Safevî Devleti Akkoyunlular Timurlular Memlûk Devleti"}
+{"text": "Başkomutanlık Meydan Muharebesi'nin kazanıldığı 30 Ağustos günü hangi bayram olarak kutlanır? Zafer Bayramı Ulusal Egemenlik ve Çocuk Bayramı Cumhuriyet Bayramı Gençlik ve Spor Bayramı"}
+{"text": "İstiklal Marşı TBMM'de hangi tarihte kabul edilmiştir? 12 Mart 1921 30 Ağustos 1922 23 Nisan 1920 29 Ekim 1923"}
+{"text": "Periyodik tabloda simgesi Fe olan element hangisidir? Fermiyum Flor Fosfor Demir"}
+{"text": "Periyodik tabloda simgesi Au olan element hangisidir? Gümüş Altın Alüminyum Argon"}
+{"text": "Saf su deniz seviyesinde yaklaşık kaç santigrat derecede kaynar? 90 120 100 110"}
+{"text": "Işığın boşluktaki hızı yaklaşık olarak saniyede kaç kilometredir? 300.000 30.000 3.000.000 150.000"}
+{"text": "Güneş Sistemi'nin en büyük gezegeni hangisidir? Jüpiter Uranüs Satürn Neptün"}
+{"text": "Güneş'e en yakın gezegen hangisidir? Dünya Venüs Merkür Mars"}
+{"text": "Yüzeyindeki demir oksit nedeniyle kızıl görünen ve \"Kızıl Gezegen\" diye anılan gezegen hangisidir? Venüs Jüpiter Mars Satürn"}
+{"text": "İnsan vücudunun yüzey alanı ve ağırlık bakımından en büyük organı hangisidir? Beyin Akciğer Karaciğer Deri"}
+{"text": "Alyuvarlarda bulunan ve oksijen taşıyan protein hangisidir? Hemoglobin İnsülin Kolajen Keratin"}
+{"text": "Yeşil bitkilerin ışık enerjisini kullanarak karbondioksit ve sudan besin üretmesine ne ad verilir? Terleme Fermantasyon Ozmoz Fotosentez"}
+{"text": "Kuvvetin SI birim sistemindeki birimi nedir? Watt Joule Pascal Newton"}
+{"text": "Elektrik direncinin SI birimi nedir? Ohm Amper Watt Volt"}
+{"text": "Enerjinin SI birim sistemindeki birimi nedir? Joule Pascal Kelvin Newton"}
+{"text": "Penisilini 1928'de keşfeden bilim insanı kimdir? Louis Pasteur Marie Curie Alexander Fleming Robert Koch"}
+{"text": "Özel ve genel görelilik kuramlarını geliştiren bilim insanı kimdir? Max Planck Albert Einstein Isaac Newton Niels Bohr"}
+{"text": "Dünya atmosferinde hacimce en çok bulunan gaz hangisidir? Oksijen Karbondioksit Azot Argon"}
+{"text": "Dünya, Güneş çevresindeki bir turunu yaklaşık kaç günde tamamlar? 365 30 730 180"}
+{"text": "Ay yüzeyine ayak basan ilk insan kimdir? Buzz Aldrin Michael Collins Neil Armstrong Yuri Gagarin"}
+{"text": "Uzaya çıkan ilk insan kimdir? Alan Shepard John Glenn Neil Armstrong Yuri Gagarin"}
+{"text": "Mutlak sıfır noktası Kelvin ölçeğinde kaç derecedir? 273 K 100 K 0 K -273 K"}
+{"text": "Canlıların kalıtsal bilgisini taşıyan molekül hangisidir? Hemoglobin ATP Glikoz DNA"}
+{"text": "İstiklal Marşı'nın şairi kimdir? Namık Kemal Ziya Gökalp Mehmet Âkif Ersoy Tevfik Fikret"}
+{"text": "\"Çalıkuşu\" romanının yazarı kimdir? Peyami Safa Halide Edib Adıvar Yakup Kadri Karaosmanoğlu Reşat Nuri Güntekin"}
+{"text": "\"Yaban\" romanının yazarı kimdir? Yakup Kadri Karaosmanoğlu Kemal Tahir Halide Edib Adıvar Reşat Nuri Güntekin"}
+{"text": "Nobel Edebiyat Ödülü'nü alan ilk Türk yazar kimdir? Yaşar Kemal Nâzım Hikmet Orhan Pamuk Ahmet Hamdi Tanpınar"}
+{"text": "\"İnce Memed\" romanının yazarı kimdir? Orhan Kemal Yaşar Kemal Fakir Baykurt Kemal Tahir"}
+{"text": "\"Kuyucaklı Yusuf\" romanının yazarı kimdir? Orhan Kemal Sabahattin Ali Kemal Tahir Sait Faik Abasıyanık"}
+{"text": "\"Saatleri Ayarlama Enstitüsü\" romanının yazarı kimdir? Halit Ziya Uşaklıgil Peyami Safa Oğuz Atay Ahmet Hamdi Tanpınar"}
+{"text": "\"Tutunamayanlar\" romanının yazarı kimdir? Bilge Karasu Ahmet Hamdi Tanpınar Yusuf Atılgan Oğuz Atay"}
+{"text": "Altı ciltten oluşan ve \"Dinle neyden...\" diye başlayan ünlü \"Mesnevî\" adlı eserin yazarı kimdir? Yunus Emre Ahmed Yesevî Hacı Bektaş-ı Velî Mevlânâ Celâleddîn-i Rûmî"}
+{"text": "\"Dîvânu Lugâti't-Türk\" adlı eserin yazarı kimdir? Kâşgarlı Mahmud Edib Ahmed Yüknekî Yusuf Has Hâcib Ali Şîr Nevâî"}
+{"text": "\"Kutadgu Bilig\" adlı eserin yazarı kimdir? Yusuf Has Hâcib Ali Şîr Nevâî Ahmed Yesevî Kâşgarlı Mahmud"}
+{"text": "\"Hamlet\" adlı tragedyanın yazarı kimdir? Johann Wolfgang von Goethe Miguel de Cervantes Molière William Shakespeare"}
+{"text": "\"Don Kişot\" romanının yazarı kimdir? William Shakespeare Miguel de Cervantes Victor Hugo Dante Alighieri"}
+{"text": "\"Suç ve Ceza\" romanının yazarı kimdir? Nikolay Gogol Lev Tolstoy Anton Çehov Fyodor Dostoyevski"}
+{"text": "\"Mona Lisa\" tablosunun ressamı kimdir? Rembrandt Raffaello Leonardo da Vinci Michelangelo"}
+{"text": "Son bölümünde \"Neşeye Övgü\" korosu bulunan Dokuzuncu Senfoni'nin bestecisi kimdir? Ludwig van Beethoven Johann Sebastian Bach Wolfgang Amadeus Mozart Joseph Haydn"}
+{"text": "Geleneksel Türk gölge oyununda Karagöz'ün karşısındaki ana karakter kimdir? Pişekâr Hacivat Kavuklu Tuzsuz Deli Bekir"}
+{"text": "Geleneksel ortaoyununda Kavuklu'nun karşısındaki ana karakter kimdir? Karagöz Zenne Hacivat Pişekâr"}
+{"text": "Dede Korkut Hikâyeleri hangi Türk boyunun yaşayışını anlatır? Oğuzlar Kıpçaklar Uygurlar Kırgızlar"}
+{"text": "\"Sinekli Bakkal\" romanının yazarı kimdir? Yakup Kadri Karaosmanoğlu Halide Edib Adıvar Reşat Nuri Güntekin Refik Halit Karay"}
+{"text": "Dünyanın en büyük okyanusu hangisidir? Büyük Okyanus (Pasifik) Atlas Okyanusu Hint Okyanusu Kuzey Buz Denizi"}
+{"text": "Dünyanın deniz seviyesinden en yüksek dağı hangisidir? Kilimanjaro Mont Blanc Everest K2"}
+{"text": "Japonya'nın başkenti hangi şehirdir? Osaka Yokohama Tokyo Kyoto"}
+{"text": "Avustralya'nın başkenti hangi şehirdir? Perth Kanberra Melbourne Sidney"}
+{"text": "Kanada'nın başkenti hangi şehirdir? Vancouver Toronto Ottawa Montreal"}
+{"text": "Brezilya'nın resmî dili hangisidir? İtalyanca Fransızca İspanyolca Portekizce"}
+{"text": "Nil Nehri hangi denize dökülür? Arap Denizi Akdeniz Ölü Deniz Kızıldeniz"}
+{"text": "Afrika'nın kuzeyinde yer alan ve dünyanın en büyük sıcak çölü olan çöl hangisidir? Sahra Çölü Atacama Çölü Kalahari Çölü Gobi Çölü"}
+{"text": "Kilimanjaro Dağı hangi kıtadadır? Güney Amerika Avrupa Asya Afrika"}
+{"text": "And Dağları hangi kıtada uzanır? Afrika Kuzey Amerika Asya Güney Amerika"}
+{"text": "Mısır'ın başkenti hangi şehirdir? Luksor Kahire Asvan İskenderiye"}
+{"text": "Yüzölçümü bakımından dünyanın en büyük ülkesi hangisidir? Çin Amerika Birleşik Devletleri Rusya Kanada"}
+{"text": "Kanallarıyla ünlü Venedik hangi ülkededir? İtalya Hırvatistan Hollanda Fransa"}
+{"text": "Ren Nehri hangi denize dökülür? Baltık Denizi Kuzey Denizi Karadeniz Akdeniz"}
+{"text": "Tuna Nehri hangi denize dökülür? Ege Denizi Karadeniz Kuzey Denizi Adriyatik Denizi"}
+{"text": "Yaz Olimpiyat Oyunları kaç yılda bir düzenlenir? 5 4 2 3"}
+{"text": "Bir futbol takımı maç sırasında sahada aynı anda en fazla kaç oyuncuyla yer alır? 11 12 10 9"}
+{"text": "Satrançta yalnızca çapraz hareket edebilen taş hangisidir? Kale Vezir Fil At"}
+{"text": "Roma rakamlarında L harfi hangi sayıyı gösterir? 5 50 500 100"}
+{"text": "Roma rakamlarıyla yazılan MCM hangi sayıya eşittir? 1400 2100 1100 1900"}
+{"text": "Birleşmiş Milletler'in genel merkezi hangi şehirdedir? Brüksel New York Cenevre Paris"}
+{"text": "Türkiye NATO'ya hangi yıl üye olmuştur? 1949 1960 1952 1945"}
+{"text": "Japonya'nın para birimi nedir? Yuan Won Yen Rupi"}
+{"text": "Do-re-mi dizisinde kaç temel nota adı bulunur? 8 5 12 7"}
+{"text": "Türkiye'nin uluslararası telefon ülke kodu nedir? +98 +90 +49 +30"}
+{"text": "Karaçam köyünün tek kütüphanesi, eski muhtarlık binasının üst katında açıldı. Binayı onarmak için köylüler iki yaz boyunca hafta sonlarını gönüllü olarak harcadı. Raflardaki kitapların çoğu, köyden büyük şehirlere göç etmiş ailelerin gönderdiği bağışlardan oluşuyor. Kütüphaneyi emekli öğretmen Nuriye Hanım yönetiyor; kütüphane yalnızca salı, perşembe ve cumartesi öğleden sonraları açık. Nuriye Hanım, açılıştan bu yana en çok ödünç alınan kitapların tarım ve hayvancılık üzerine yazılmış el kitapları olduğunu, çocukların ise en çok resimli masalları sevdiğini söylüyor. Kütüphanenin en büyük sorunu kış aylarında ısınma. Köylüler bu kış için soba yakıtını ortaklaşa almayı kararlaştırdı."}
+{"text": "Kütüphane hangi binada açılmıştır? Nuriye Hanım'ın evinin alt katında Köy okulunun bodrum katında Eski muhtarlık binasının üst katında Caminin yanındaki yeni yapılmış binada"}
+{"text": "Kütüphanedeki kitapların çoğu nereden gelmiştir? Belediyenin satın aldığı kitaplardan Köyden göç etmiş ailelerin bağışlarından Nuriye Hanım'ın kendi kitaplığından Bir yayınevinin hediyesinden"}
+{"text": "Kütüphane haftanın hangi günleri açıktır? Pazartesi, çarşamba ve cuma akşamları Yalnızca hafta sonları Salı, perşembe ve cumartesi öğleden sonraları Hafta içi her gün sabahları"}
+{"text": "Pasaja göre yetişkinlerin kütüphaneyi kullanma biçimi hakkında hangisi söylenebilir? Günlük işlerine yarayacak pratik bilgiler arıyorlar Çocuklarla aynı kitapları ödünç alıyorlar Kütüphaneye neredeyse hiç gelmiyorlar En çok roman ve şiir okuyorlar"}
+{"text": "Köylüler ısınma sorununa karşı ne yapmaya karar vermiştir? Kitapları köy okuluna taşımaya Kütüphaneyi kışın kapatmaya Soba yakıtını ortaklaşa almaya Binaya kalorifer döşetmeye"}
+{"text": "Bal arıları, yiyecek buldukları yeri kovandaki diğer arılara dans ederek anlatır. Kaynak kovana yakınsa arı daireler çizerek döner; bu dansa yuvarlak dans denir. Kaynak uzaktaysa arı, sekiz rakamına benzeyen bir yol izler ve ortadaki düz bölümde gövdesini sallar. Bu düz bölümün yönü, kaynağın güneşe göre hangi açıda olduğunu gösterir. Sallanma süresi uzadıkça kaynağın uzaklığı da artar. Araştırmacılar, bulutlu günlerde bile arıların yönü şaşırmadığını gözlemlemiştir; çünkü arılar gökyüzündeki ışığın kutuplanmasını algılayabilir. Dansı izleyen arılar ayrıca dansçının üzerindeki çiçek kokusundan da yararlanır."}
+{"text": "Yiyecek kaynağı kovana yakın olduğunda arı hangi dansı yapar? Yuvarlak dans Sallanma dansı Sekiz biçimli dans Düz çizgi dansı"}
+{"text": "Sekiz biçimli dansta düz bölümün yönü neyi gösterir? Kaynaktaki çiçek sayısını Kovana dönüş zamanını Kaynağın güneşe göre açısını Kaynağın ne kadar tatlı olduğunu"}
+{"text": "Pasaja göre kaynağın uzaklığı dansın hangi özelliğinden anlaşılır? Sallanma süresinden Dansçının hızından Dansın yapıldığı saatten Dairelerin sayısından"}
+{"text": "Arıların bulutlu günlerde yönlerini bulabilmeleri neye bağlanmaktadır? Rüzgârın yönünü hissetmelerine Yolları ezberlemelerine Kovanın kokusunu uzaktan alabilmelerine Gökyüzündeki ışığın kutuplanmasını algılayabilmelerine"}
+{"text": "Pasajın ana konusu aşağıdakilerden hangisidir? Arıların hangi çiçekleri sevdiği Arıların yiyecek yerini birbirine nasıl bildirdiği Arıların bal yapma süreci Kovandaki iş bölümü"}
+{"text": "Hasan Usta, babasından devraldığı fırını otuz yıldır işletiyor. Fırın her gün sabah beşte çalışmaya başlıyor ve ilk ekmekler altıyı çeyrek geçe çıkıyor. Hasan Usta, geçen yıl elektrikli fırın almayı düşündüğünü ama vazgeçtiğini anlatıyor: Odun ateşinde pişen ekmeğin kabuğunun daha kalın ve kokusunun daha güçlü olduğunu, müşterilerinin de bu farkı bildiğini söylüyor. Yine de odun fiyatlarının iki yılda neredeyse ikiye katlandığını, bu yüzden ekmeğe zam yapmak yerine ekmeğin gramajını korumak için başka giderlerini azalttığını ekliyor. Akşamları satılmayan ekmekleri mahalledeki aşevine bırakıyor."}
+{"text": "Fırında ilk ekmekler saat kaçta çıkar? Beş buçukta Yedide Altıyı çeyrek geçe Sabah beşte"}
+{"text": "Hasan Usta elektrikli fırın almaktan neden vazgeçmiştir? Odun ateşinde pişen ekmeğin farkını müşterileri bildiği için Elektrikli fırın çok pahalı olduğu için Babası buna karşı çıktığı için Fırının elektrik tesisatı yetersiz olduğu için"}
+{"text": "Odun fiyatları iki yılda nasıl değişmiştir? Yarı yarıya düşmüştür Hiç değişmemiştir Üç katına çıkmıştır Neredeyse ikiye katlanmıştır"}
+{"text": "Hasan Usta'nın artan maliyetler karşısındaki tutumu için hangisi söylenebilir? Ekmeği küçülterek kârını korumaktadır Ekmek fiyatını hemen artırmıştır Fırını kapatmayı düşünmektedir Yükü müşteriye yansıtmamaya çalışmaktadır"}
+{"text": "Satılmayan ekmekler ne yapılır? Mahalledeki aşevine bırakılır Fırın çalışanlarına dağıtılır Ertesi gün indirimli satılır Hayvan yemi olarak kullanılır"}
+{"text": "Uyku yalnızca bedenin dinlenmesi için değil, öğrenilenlerin kalıcı hâle gelmesi için de önemlidir. Gün içinde edinilen bilgiler önce geçici olarak saklanır. Gece uykusunun derin evrelerinde beyin bu bilgileri yeniden işler ve uzun süreli belleğe aktarır. Bir deneyde öğrencilerin bir kısmına akşam yeni kelimeler öğretilmiş ve bu öğrenciler ertesi sabah sınanmıştır; aynı kelimeleri sabah öğrenip akşam, yani uyumadan sınanan öğrencilerden daha başarılı oldukları görülmüştür. Araştırmacılar, sınav öncesi gece uykusuz kalmanın, çalışmaya ayrılan saatlerin kazandırdığından fazlasını kaybettirebileceği uyarısında bulunuyor."}
+{"text": "Pasajın ana fikri aşağıdakilerden hangisidir? Uyku, öğrenilenlerin kalıcı olmasına katkıda bulunur Kelime öğrenmenin en iyi zamanı sabahtır Sınavdan önce az uyumak başarıyı artırır Uyku yalnızca bedenin dinlenmesini sağlar"}
+{"text": "Pasaja göre bilgiler uzun süreli belleğe ne zaman aktarılır? Gün içindeki kısa molalarda Gece uykusunun derin evrelerinde Sabah uyanır uyanmaz Bilgi ilk öğrenildiği anda"}
+{"text": "Deneyde hangi öğrenciler daha başarılı olmuştur? Sabah öğrenip akşam sınananlar Kelimeleri iki kez tekrar edenler Hiç uyumadan çalışanlar Akşam öğrenip ertesi sabah sınananlar"}
+{"text": "Araştırmacıların uyarısından hangi sonuç çıkarılabilir? Uykusuzluk yalnızca bedeni etkiler Sınav öncesi gece uyumak, fazladan çalışmaktan daha yararlı olabilir Çalışma saatleri arttıkça başarı her zaman artar Sınav öncesi gece hiç çalışılmamalıdır"}
+{"text": "Pasajda geçen \"geçici\" sözcüğünün anlamca karşıtı aşağıdakilerden hangisidir? Kalıcı Yeni Hızlı Derin"}
+{"text": "Sevgili Kerem, mektubun dün elime geçti, çok sevindim. Yeni okulunda arkadaş edinmekte zorlandığını yazmışsın. Ben de buraya ilk taşındığımızda aylarca teneffüslerde yalnız oturmuştum. Sonra okulun satranç kulübüne yazıldım. İlk haftalar hep yenildim ama kimse benimle oynamaktan vazgeçmedi; tam tersine, bana hamlelerimi nasıl geliştirebileceğimi anlattılar. Bugün en yakın arkadaşlarımın çoğu o kulüpten. Sana tavsiyem, sevdiğin bir uğraşla ilgili bir topluluk bulman. Futbolu sevdiğini biliyorum, belki okulunun takımı vardır. Yaz tatilinde dedemlerin köyünde buluşmayı unutmayalım. Sevgiyle, kuzenin Elif."}
+{"text": "Mektubu kim yazmıştır? Kerem'in öğretmeni Kerem'in kuzeni Elif Elif'in satranç hocası Kerem'in ablası"}
+{"text": "Elif ilk taşındığında teneffüslerde ne yapıyordu? Kütüphanede kitap okuyordu Satranç turnuvalarına katılıyordu Futbol oynuyordu Yalnız oturuyordu"}
+{"text": "Mektupta geçen \"İlk haftalar hep yenildim\" cümlesinden ne anlaşılmaktadır? Elif ilk haftalarda kulübe hiç gitmemiştir Elif ilk haftalarda yalnızca izlemiştir Elif ilk haftalarda oynadığı satranç oyunlarını kaybetmiştir Elif ilk haftalarda bütün oyunları kazanmıştır"}
+{"text": "Elif'in Kerem'e asıl tavsiyesi nedir? Yaz tatilini beklemesi Sevdiği bir uğraşla ilgili bir topluluğa katılması Okul değiştirmesi Satranç kulübüne yazılması"}
+{"text": "Mektuba göre Elif ile Kerem nerede buluşmayı planlıyor? Elif'in yeni okulunda Bir satranç turnuvasında Kerem'in evinde Dedelerinin köyünde"}
+{"text": "Yeşilkent'te tramvay hattı 1962'de, otomobil sayısının artmasıyla birlikte kaldırılmıştı. Rayların sökülmesinden yaklaşık altmış yıl sonra belediye, şehir merkezindeki trafik sıkışıklığını azaltmak için tramvayı yeniden kurmaya karar verdi. Yeni hat eskisinden daha kısa ama durak sayısı daha fazla. Hattın açılışından sonraki ilk altı ayda merkezdeki otomobil trafiğinin yaklaşık beşte bir oranında azaldığı ölçüldü. Esnafın bir bölümü başlangıçta, otoparkların kaldırılması nedeniyle müşteri kaybedeceklerini düşünerek projeye karşı çıkmıştı. Ancak yaya trafiği arttıkça bu esnafın çoğu görüşünü değiştirdi."}
+{"text": "Yeşilkent'teki eski tramvay hattı neden kaldırılmıştır? Bir kazadan sonra Raylar eskidiği için Yolcu olmadığı için Otomobil sayısı arttığı için"}
+{"text": "Yeni hattın eski hatla karşılaştırması hangisinde doğru verilmiştir? Aynı uzunluktadır ve aynı duraklara sahiptir Daha kısadır ama daha çok durağı vardır Daha kısadır ve daha az durağı vardır Daha uzundur ve daha az durağı vardır"}
+{"text": "Açılıştan sonraki ilk altı ayda merkezdeki otomobil trafiği ne kadar azalmıştır? Yaklaşık dörtte üç oranında Hiç azalmamıştır Yaklaşık yarı yarıya Yaklaşık beşte bir oranında"}
+{"text": "Bazı esnaf projeye başlangıçta neden karşı çıkmıştır? Kiraların artacağını düşündükleri için Otoparkların kaldırılması nedeniyle müşteri kaybedeceklerini düşündükleri için Tramvay gürültüsünden rahatsız oldukları için İnşaatın çok uzun süreceğini düşündükleri için"}
+{"text": "Esnafın çoğunun görüş değiştirmesinin nedeni olarak hangisi gösterilebilir? Yaya trafiğinin artması Belediyenin vergi indirimi yapması Yeni otoparkların açılması Tramvay hattının uzatılması"}
+{"text": "Evde kompost yapmak için önce kapaklı ve havalandırma delikleri olan bir kap seçilir. Kabın dibine kuru dallar ya da kartondan bir kat serilir; bu kat fazla suyun dibe birikmesini önler. Ardından sebze ve meyve kabukları gibi yeşil atıklarla kuru yaprak ve kâğıt gibi kahverengi atıklar katman katman eklenir. Et, süt ürünleri ve yağlı yiyecekler kompost kabına konmamalıdır; bunlar kötü koku yapar ve haşere çeker. Karışım haftada bir kez karıştırılarak havalandırılmalıdır. Karışım çok ıslaksa kahverengi atık, çok kuruysa biraz su eklenir. Uygun koşullarda birkaç ay içinde koyu renkli, toprak kokulu kompost elde edilir."}
+{"text": "Kabın dibine kuru dal ya da karton serilmesinin amacı nedir? Haşereleri uzak tutmak Fazla suyun dibe birikmesini önlemek Kompostun rengini koyulaştırmak Kötü kokuyu gidermek"}
+{"text": "Pasaja göre hangisi kompost kabına konmamalıdır? Meyve kabukları Süt ürünleri Kâğıt Kuru yapraklar"}
+{"text": "Karışım çok ıslak olduğunda ne yapılmalıdır? Karışım tamamen boşaltılmalıdır Kap güneşe çıkarılmalıdır Su eklenmelidir Kahverengi atık eklenmelidir"}
+{"text": "Karışım ne sıklıkla karıştırılmalıdır? Her gün Ayda bir kez Haftada bir kez Yalnızca kompost hazır olduğunda"}
+{"text": "Bu metin en çok hangi tür yazıya örnektir? Bir işin nasıl yapılacağını anlatan bilgilendirici yazı Bir olayı anlatan öykü Bir görüşü savunan tartışma yazısı Yazarın anılarını aktaran yazı"}
+{"text": "Dede Rıza, adanın ucundaki deniz fenerinde kırk yıl bekçilik yaptı. Fener otomatik sisteme geçtiğinde ona emekli olmasını söylediler. Rıza ise her akşam yine fenere çıkıp ışığın yanmasını beklemeyi bırakmadı. Torunu Deniz bir gün ona artık neden gittiğini sordu; ışık zaten kendiliğinden yanıyordu. Dede bir süre denize baktı, sonra makinelerin ışığı yakabileceğini ama fırtınalı bir gecede telsizden gelen bir sese cevap veremeyeceğini söyledi. O kış, sisli bir gecede telsizden yardım isteyen bir balıkçı teknesinin sesini ilk duyan da Rıza oldu."}
+{"text": "Rıza fenerde kaç yıl bekçilik yapmıştır? Kırk yıl Otuz yıl Yirmi yıl Elli yıl"}
+{"text": "Rıza'ya emekli olması ne zaman söylenmiştir? Torunu doğduğunda Fener otomatik sisteme geçtiğinde Bir fırtınadan sonra Sağlığı bozulduğunda"}
+{"text": "Dede Rıza'nın torununa verdiği cevaptan ne anlaşılmaktadır? Fenerin ışığının bozuk olduğunu düşünmektedir Emekliliğini sıkıcı bulduğu için fenere gitmektedir İnsanın yapabildiği bazı işleri makinelerin yapamayacağını düşünmektedir Makinelere hiç güvenmemektedir"}
+{"text": "O kış sisli bir gecede ne olmuştur? Fenerin ışığı sönmüştür Rıza fenere gidememiştir Rıza, yardım isteyen bir balıkçı teknesinin sesini ilk duyan olmuştur Deniz dedesine fenerde eşlik etmiştir"}
+{"text": "Bu öyküye en uygun başlık hangisidir? Makinenin Duyamadığı Ses Adanın Tarihi Balıkçıların Kışı Fenerin Yapımı"}
+{"text": "Değerli site sakinleri, A blok ile B blok arasındaki su borularının yenilenmesi nedeniyle 14 Mart cumartesi günü saat 09.00 ile 17.00 arasında her iki blokta da su kesintisi olacaktır. C blok bu çalışmadan etkilenmeyecektir. Kesinti süresince bahçedeki çeşme kullanılabilecektir. Çalışmanın hava koşulları nedeniyle ertelenmesi durumunda yeni tarih asansör panolarına asılacaktır. Borular yenilendikten sonraki ilk gün suyun bulanık akabileceğini, bu durumda musluğun birkaç dakika açık bırakılmasının yeterli olacağını hatırlatırız. Soru ve talepleriniz için yönetim ofisine hafta içi 10.00-16.00 saatleri arasında başvurabilirsiniz. Site Yönetimi"}
+{"text": "Su kesintisi hangi blokları etkileyecektir? A, B ve C bloklarını Yalnızca A bloğu A ve B bloklarını Yalnızca C bloğunu"}
+{"text": "Kesinti süresince su ihtiyacı için ne kullanılabilir? Yönetimin dağıtacağı damacanalar C bloğundaki daireler Komşu sitedeki depo Bahçedeki çeşme"}
+{"text": "Çalışma ertelenirse yeni tarih nasıl duyurulacaktır? Asansör panolarına asılarak Kısa mesajla Site girişindeki hoparlörden Kapı kapı dolaşılarak"}
+{"text": "Çalışmadan sonraki ilk gün su bulanık akarsa ne yapılmalıdır? Ana vana kapatılmalıdır Yönetime hemen haber verilmelidir Musluk birkaç dakika açık bırakılmalıdır Su kesinlikle kullanılmamalıdır"}
+{"text": "Bir sakin cumartesi günü yönetim ofisine sorusunu sormak isterse ne olur? Saat 10.00 ile 16.00 arasında başvurabilir Ofis yalnızca hafta içi açık olduğu için o gün başvuramaz Çalışma ekibine sorabilir Sorusunu asansör panosuna yazabilir"}
+{"text": "Bir panayırda yüzlerce kişiden bir öküzün ağırlığını tahmin etmesi istenmiş. Tahminlerin pek azı doğru ağırlığa yakınmış; bazıları çok düşük, bazıları çok yüksekmiş. Ancak bütün tahminlerin ortalaması alındığında sonucun gerçek ağırlığa şaşırtıcı ölçüde yakın olduğu görülmüş. Bu olay, \"kalabalığın bilgeliği\" denen düşünceye örnek gösterilir. Düşüncenin işlemesi için bir koşul vardır: Kişiler tahminlerini birbirinden bağımsız yapmalıdır. İnsanlar birbirlerinin tahminlerini duyduğunda görüşler birbirine yaklaşır, hatalar birbirini dengelemez ve kalabalık topluca yanılabilir."}
+{"text": "Panayırdaki tahminlerin çoğu için ne söylenmiştir? Hepsi çok düşüktür Neredeyse hepsi doğrudur Pek azı doğru ağırlığa yakındır Hepsi birbirinin aynısıdır"}
+{"text": "Gerçek ağırlığa şaşırtıcı ölçüde yakın olan nedir? İlk yapılan tahmin Bir uzmanın tahmini En yüksek tahmin Bütün tahminlerin ortalaması"}
+{"text": "Pasaja göre kalabalığın bilgeliğinin işlemesi için hangi koşul gereklidir? Kalabalığın uzmanlardan oluşması Tahminlerin yüksek sesle söylenmesi Katılımcı sayısının az olması Tahminlerin birbirinden bağımsız yapılması"}
+{"text": "İnsanlar birbirlerinin tahminlerini duyarsa ne olabilir? Ortalama hiç değişmez Tahminler daha isabetli olur Hatalar birbirini daha iyi dengeler Kalabalık topluca yanılabilir"}
+{"text": "Pasajın asıl anlatmak istediği nedir? Uzman görüşü kalabalıktan her zaman üstündür Öküzlerin ağırlığını tahmin etmek zordur Panayırlarda yarışmalar eğlencelidir Bağımsız bireysel tahminlerin ortalaması isabetli olabilir"}
+{"text": "Ayvalık yakınlarındaki küçük bir zeytinlikte hasat kasımın ortasında başlıyor. Aile bu yıl ağaçları sopayla dövmek yerine tarak benzeri el aletleriyle taramayı tercih etmiş. Ailenin büyüğü Saadet Hanım, sopayla vurulan dalların ertesi yıl daha az meyve verdiğini, taramanın daha yavaş olsa da ağaca zarar vermediğini anlatıyor. Toplanan zeytinler aynı gün sıkımhaneye götürülüyor; çünkü zeytin bekledikçe yağın asitliği artıyor. Bu yıl verim geçen yıla göre düşük. Saadet Hanım bunu yaz sonundaki kuraklığa bağlıyor ama yağın kalitesinden memnun."}
+{"text": "Aile bu yıl zeytinleri nasıl topluyor? Yere düşmelerini bekleyerek Tarak benzeri el aletleriyle tarayarak Sopayla ağaçları döverek Makineyle sallayarak"}
+{"text": "Saadet Hanım'a göre sopayla vurmanın sakıncası nedir? Yağın rengi koyulaşır Zeytinler ezilir Vurulan dallar ertesi yıl daha az meyve verir Hasat çok uzun sürer"}
+{"text": "Zeytinlerin aynı gün sıkımhaneye götürülmesinin nedeni nedir? Zeytin bekledikçe yağın asitliği arttığı için Zeytinler gece donabileceği için Sıkımhane yalnızca o gün açık olduğu için Daha yüksek fiyat alındığı için"}
+{"text": "Saadet Hanım bu yılki düşük verimi neye bağlıyor? Yeni toplama yöntemine Yaz sonundaki kuraklığa Ağaçların yaşlanmasına Erken başlayan hasada"}
+{"text": "Saadet Hanım'ın yeni toplama yöntemi için hangisi söylenebilir? Hızdan çok ağacın sağlığını önemsediği için seçilmiştir Verimi artırdığı için seçilmiştir Daha hızlı olduğu için seçilmiştir Daha ucuz olduğu için seçilmiştir"}
+{"text": "Bazı insanlar, telefon ve bilgisayardan belirli bir süre uzak durmanın, yani dijital detoksun, zihni dinlendirdiğini savunuyor. Bu görüşe göre sürekli gelen bildirimler dikkati parçalıyor ve insanın tek bir işe uzun süre odaklanmasını zorlaştırıyor. Eleştirmenler ise sorunun cihazların kendisinde değil, kullanım alışkanlıklarında olduğunu öne sürüyor. Onlara göre birkaç günlük tam bir kopuş, geri dönüldüğünde eski alışkanlıkların aynen sürmesine yol açıyor. Bu yüzden bildirimleri kısıtlamak ya da belirli saatlerde telefonu başka bir odada bırakmak gibi küçük ama sürekli değişiklikleri öneriyorlar."}
+{"text": "Dijital detoksu savunanlara göre bildirimlerin zararı nedir? İnsanları yalnızlaştırması Uykuyu tamamen engellemesi Dikkati parçalayıp uzun süre odaklanmayı zorlaştırması Göz sağlığını bozması"}
+{"text": "Eleştirmenlere göre asıl sorun nerededir? Kullanım alışkanlıklarında İnternet hızında Cihazların kendisinde Bildirimlerin sesinde"}
+{"text": "Eleştirmenlerin birkaç günlük tam kopuşa itirazı nedir? Kopuşun çok uzun ve sıkıcı olması Cihazların bozulmasına yol açması İş hayatını tamamen durdurması Geri dönüldüğünde eski alışkanlıkların değişmeden sürmesi"}
+{"text": "Eleştirmenler hangi tür değişiklikleri öneriyor? Haftalarca süren tam kopuşları Daha yeni cihazlar almayı Küçük ama sürekli değişiklikleri Telefonu tamamen bırakmayı"}
+{"text": "Pasajda temel olarak ne yapılmaktadır? Bir konudaki iki farklı görüş karşılaştırılmaktadır Bir kişinin anısı anlatılmaktadır Bir bilimsel deneyin sonuçları verilmektedir Bir telefonun özellikleri tanıtılmaktadır"}
+{"text": "Leylekler her sonbahar Avrupa'dan Afrika'ya göç ederken uzun deniz geçişlerinden kaçınır. Bunun nedeni, uçuşlarında büyük ölçüde sıcak hava akımlarına dayanmalarıdır. Güneşin ısıttığı karalar üzerinde yükselen sıcak hava, leyleklerin kanat çırpmadan yükselmesini sağlar; denizin üzerinde ise bu akımlar çok zayıftır. Bu yüzden leylekler göç yollarında boğazlar gibi denizin en dar olduğu noktaları seçer. Kanat çırparak uçmak çok enerji gerektirdiğinden, uzun bir deniz geçişi onları tüketebilir. Bu dar geçitler, göç mevsiminde binlerce leyleğin aynı anda görülebildiği yerlere dönüşür."}
+{"text": "Leylekler göç ederken neden uzun deniz geçişlerinden kaçınır? Denizden korktukları için Deniz üzerinde yön bulamadıkları için Uçuşlarında sıcak hava akımlarına dayandıkları ve bu akımlar deniz üzerinde zayıf olduğu için Deniz üzerinde yiyecek bulamadıkları için"}
+{"text": "Sıcak hava akımları leyleklere nasıl yardımcı olur? Serinlemelerini sağlar Kanat çırpmadan yükselmelerini sağlar Yönlerini bulmalarını sağlar Daha hızlı kanat çırpmalarını sağlar"}
+{"text": "Leylekler göç yollarında hangi noktaları seçer? En kısa kara yollarını Denizin en sakin olduğu yerleri En yüksek dağları Denizin en dar olduğu noktaları"}
+{"text": "Pasaja göre dar geçitlerde binlerce leyleğin aynı anda görülmesinin nedeni nedir? Orada çok yiyecek bulunması Birçok leyleğin aynı dar noktaları kullanması Leyleklerin orada yuva yapması Leyleklerin orada kışı geçirmesi"}
+{"text": "Pasajda geçen \"tüketebilir\" sözcüğü bu bağlamda hangi anlamda kullanılmıştır? Satın alabilir Yiyip bitirebilir Eskitebilir Gücünü bitirebilir"}
+{"text": "Bir yazılım şirketinde her değişiklik ana koda eklenmeden önce en az bir ekip arkadaşı tarafından incelenir. Ekip lideri Selin, bu kuralı ilk getirdiğinde bazı geliştiriciler işlerin yavaşlayacağından yakınmıştı. Gerçekten de ilk iki ay boyunca değişikliklerin ana koda eklenme süresi uzadı. Ancak altıncı ayın sonunda, kullanıcıların bildirdiği hata sayısının yarıdan fazla azaldığı görüldü. Selin'e göre incelemenin bir başka yararı da bilginin ekibe yayılması: Artık bir geliştirici izne çıktığında, onun yazdığı kodu tanıyan en az bir kişi daha oluyor."}
+{"text": "Kural ilk getirildiğinde bazı geliştiriciler neden yakınmıştır? İşlerin yavaşlayacağını düşündükleri için Kodlarının eleştirileceğinden korktukları için Fazla mesai yapacakları için Selin'i tanımadıkları için"}
+{"text": "İlk iki ayda ne olmuştur? Ekibe yeni geliştiriciler katılmıştır Hata sayısı yarıdan fazla azalmıştır Geliştiriciler kuraldan vazgeçmiştir Değişikliklerin ana koda eklenme süresi uzamıştır"}
+{"text": "Altıncı ayın sonunda hangi sonuç görülmüştür? Ekip kuralı kaldırmıştır Hata sayısı değişmemiştir Kullanıcıların bildirdiği hata sayısı yarıdan fazla azalmıştır Değişiklikler daha da yavaşlamıştır"}
+{"text": "Selin'in belirttiği ikinci yarar hangi soruna çözüm getirir? Bir geliştirici yokken onun kodunu kimsenin bilmemesi sorununa Toplantıların uzun sürmesi sorununa Sunucuların yavaş çalışması sorununa Kullanıcıların şikâyet edememesi sorununa"}
+{"text": "Pasajdan çıkarılabilecek en genel yargı hangisidir? Ekip liderleri geliştiricileri dinlemez Başta yavaşlatan bir uygulama zamanla önemli kazanımlar sağlayabilir Kod incelemesi her zaman işleri hızlandırır Hatalar yalnızca yeni geliştiricilerden kaynaklanır"}
+{"text": "Ressam Leyla Aras, resimlerini yalnızca sabahın ilk saatlerinde yapar. Atölyesinin pencereleri doğuya baktığından sabah ışığı odaya yandan ve yumuşak bir biçimde girer. Öğleden sonraları ise güneş doğrudan tuvallere vurduğu için renkleri doğru göremediğini söyler. Bu saatlerde boya yapmak yerine eskiz çizer, müzelere gider ya da bitmiş resimlerini çerçeveletmekle uğraşır. Aras, yıllar içinde bu düzeni bir zorunluluk olmaktan çıkarıp bir alışkanlığa dönüştürdüğünü anlatır. Şimdi taşınma imkânı olsa bile pencereleri doğuya bakmayan bir atölyede çalışmayı düşünemediğini ekler."}
+{"text": "Leyla Aras resimlerini hangi saatlerde yapar? Gece yarısından sonra Akşamüstleri Öğleden sonraları Sabahın ilk saatlerinde"}
+{"text": "Aras öğleden sonraları neden resim yapmaz? O saatlerde müzede çalıştığından Atölye öğleden sonra kapandığından Güneş doğrudan tuvallere vurduğu için renkleri doğru göremediğinden Yorgun olduğundan"}
+{"text": "Aşağıdakilerden hangisi Aras'ın öğleden sonra yaptığı işlerden biri değildir? Müzelere gitmek Resimlerini çerçeveletmek Eskiz çizmek Tuvale boya yapmak"}
+{"text": "Aras'ın çalışma düzeni zaman içinde nasıl değişmiştir? Önce bir zorunluluktu, sonra bir alışkanlığa dönüştü Hiç değişmedi Taşındıktan sonra tamamen değişti Önce bir alışkanlıktı, sonra bir zorunluluğa dönüştü"}
+{"text": "Pasajda geçen \"eskiz\" sözcüğü ne anlama gelmektedir? Bitmiş yağlıboya tablo Resim çerçevesi Ressamın kullandığı fırça Bir resim için yapılan ön çizim"}
+{"text": "Çarşamba pazarı kurulduğunda Ahmet Amca tezgâhını hep aynı köşeye açar. Domatesi, biberi ve fasulyeyi kendi bahçesinden getirir; bu yüzden ürünleri mevsime göre değişir. Kışın tezgâhında yalnızca kuru fasulye, ceviz ve turşu bulunur. Ahmet Amca, müşterilerin kışın da domates istediğini ama seradan ürün almak istemediğini, \"Mevsimi gelmeyen sebzeyi satarsam bahçemin adını kirletirim\" diyerek açıklar. Komşu tezgâhtaki Fatma Hanım ise ürünlerini toptancıdan alır ve her mevsim her şeyi satar. İki tezgâh arasında rekabet yok gibi; çünkü müşterilerinin çoğu farklı."}
+{"text": "Ahmet Amca'nın ürünleri neden mevsime göre değişir? Müşteriler farklı şeyler istediği için Toptancı fiyatları değiştiği için Pazar yönetimi böyle istediği için Ürünlerini kendi bahçesinden getirdiği için"}
+{"text": "Kışın Ahmet Amca'nın tezgâhında hangisi bulunmaz? Kuru fasulye Domates Ceviz Turşu"}
+{"text": "Ahmet Amca'nın \"bahçemin adını kirletirim\" sözüyle anlatmak istediği nedir? Bahçesini satacağı Bahçesinin kirli olduğu Ürünlerinin iyi olduğu konusundaki ününe zarar vermek istemediği Bahçesine yeni bir ad vermek istediği"}
+{"text": "Fatma Hanım ürünlerini nereden alır? Toptancıdan Kendi bahçesinden Ahmet Amca'dan Seradan kendisi yetiştirerek"}
+{"text": "İki tezgâh arasında rekabet olmamasının nedeni nedir? Aynı ürünleri satmaları Müşterilerinin çoğunun farklı olması Pazarın farklı günlerinde kurulmaları Akraba olmaları"}
+{"text": "Bir ürünün su ayak izi, o ürünün üretiminin her aşamasında kullanılan toplam su miktarını ifade eder. Örneğin bir pamuklu tişörtün su ayak izinin büyük bölümü, pamuğun tarlada sulanmasından gelir; fabrikada boyama ve yıkama aşamaları bunun daha küçük bir kısmını oluşturur. Bu kavram, tüketicilerin yalnızca musluktan akan suyu değil, satın aldıkları ürünlerde gizlenen suyu da düşünmesini sağlar. Ancak uzmanlar, su ayak izini tek başına değerlendirmenin yanıltıcı olabileceğini belirtir: Bol yağış alan bir bölgede kullanılan su ile kurak bir bölgede kuyudan çekilen suyun çevreye etkisi aynı değildir."}
+{"text": "Su ayak izi neyi ifade eder? Yalnızca fabrikada harcanan suyu Bir bölgeye düşen yıllık yağışı Bir evde günlük kullanılan suyu Bir ürünün üretiminin her aşamasında kullanılan toplam suyu"}
+{"text": "Pamuklu bir tişörtün su ayak izinin büyük bölümü nereden gelir? Fabrikadaki boyamadan Tişörtün yıkanmasından Pamuğun tarlada sulanmasından Taşımacılıktan"}
+{"text": "Kavramın tüketicilere kazandırdığı bakış açısı nedir? Ürünlerde gizlenen suyu da düşünmeleri Musluk suyunu daha az içmeleri Suyu kuyudan çekmeleri Yalnızca pamuklu ürün almaları"}
+{"text": "Uzmanların uyarısına göre iki ürünün su ayak izi aynı olsa bile hangi durum söz konusu olabilir? Ürünlerin fiyatları mutlaka aynı olur Çevreye etkileri her zaman aynı olur Ürünler aynı fabrikada üretilmiş olur Çevreye etkileri suyun nereden alındığına göre farklı olabilir"}
+{"text": "Pasaja en uygun başlık hangisidir? Ürünlerde Gizlenen Su Musluk Suyu Nasıl Arıtılır Pamuk Tarımının Tarihi Kurak Bölgelerde Yaşam"}
+{"text": "Otobüste karşımda oturan küçük kız, inerken bir eldivenini koltukta unuttu. Fark ettiğimde otobüs çoktan hareket etmişti. Eldiveni alıp şoföre verdim; şoför gülümseyip, hattın son durağında kayıp eşyaların toplandığı bir kutu olduğunu, ama eldivenlerin nadiren sahibine kavuştuğunu söyledi. Ertesi sabah aynı otobüse bindiğimde küçük kız annesiyle birlikte duraktaydı. Annesi şoföre bir şey sordu, şoför de kutuyu yolcu koltuğunun altından çıkardı. Eldiven, son durağa hiç gitmemişti. Şoför, kızın ertesi gün aynı saatte bineceğini tahmin ettiği için onu yanında tutmuş."}
+{"text": "Küçük kız eldivenini nerede unutmuştur? Otobüs koltuğunda Durakta Okulda Son duraktaki kutuda"}
+{"text": "Şoföre göre kayıp eşyalar nerede toplanır? Belediye binasında İlk durakta Otobüsün bagajında Hattın son durağındaki bir kutuda"}
+{"text": "Ertesi sabah eldiven nereden çıkmıştır? Yolcu koltuğunun altındaki kutudan Küçük kızın cebinden Son duraktaki kutudan Anlatıcının çantasından"}
+{"text": "Şoförün eldiveni son durağa götürmemesinin nedeni nedir? Son durağa gitmeyi unutması Kutunun dolu olması Kızın ertesi gün aynı saatte bineceğini tahmin etmesi Eldiveni kendisi kullanmak istemesi"}
+{"text": "Öyküde şoförün davranışı için hangisi söylenebilir? Kurallara aykırı olduğu için cezalandırılmıştır Söylediğinin ötesinde düşünceli davranmıştır Eldiveni kaybetmiştir Anlatıcıya karşı kaba davranmıştır"}
+{"text": "Bazı şehirlerde binaların çatıları bitkilerle kaplanıyor. Bu yeşil çatılar yaz aylarında binanın içini serin tutuyor, çünkü bitkiler ve toprak güneş ışınlarının çatıyı doğrudan ısıtmasını engelliyor. Yağmur suyunun bir kısmını tuttukları için ani sağanaklarda kanalizasyonun taşma riskini de azaltıyorlar. Öte yandan yeşil çatı kurmak sıradan bir çatıya göre daha pahalı; ayrıca toprağın ve suyun ağırlığını taşıyabilmesi için çatının sağlamlığının önceden incelenmesi gerekiyor. Bu yüzden uzmanlar, yeşil çatıların en çok yeni yapılan binalarda, tasarım aşamasında planlandığında uygun olduğunu söylüyor."}
+{"text": "Yeşil çatılar yazın binanın içini neden serin tutar? Bitkiler havayı nemlendirdiği için Çatıya klima yerleştirildiği için Bitkiler ve toprak güneş ışınlarının çatıyı doğrudan ısıtmasını engellediği için Çatı beyaza boyandığı için"}
+{"text": "Yeşil çatıların ani sağanaklardaki yararı nedir? Yağmur suyunu içilebilir hâle getirmeleri Yıldırım düşmesini önlemeleri Kanalizasyonun taşma riskini azaltmaları Çatının su almasını tamamen engellemeleri"}
+{"text": "Yeşil çatı kurmadan önce neden çatının sağlamlığı incelenmelidir? Bina sahibinin izni gerektiği için Toprağın ve suyun ağırlığını taşıyabilmesi için Güneş panelleri yerleştirileceği için Bitkilerin kökleri çatıyı deleceği için"}
+{"text": "Uzmanlar yeşil çatıları neden en çok yeni binalar için uygun buluyor? Eski binalarda bitki yetişmediği için Eski binalarda yağmur yağmadığı için Ağırlık ve maliyet gibi gereklilikler tasarım aşamasında daha kolay karşılanabildiği için Yeni binaların çatıları daha küçük olduğu için"}
+{"text": "Pasajda yeşil çatılar nasıl ele alınmıştır? Yararları ve zorluklarıyla birlikte Yalnızca zararlarıyla Tarihsel gelişimleriyle Yalnızca yararlarıyla"}
+{"text": "Okulun bilgi yarışmasında son soruya gelindiğinde iki takım eşit puandaydı. Soruyu bilen takım kupayı alacaktı. Mavi takımın kaptanı Emre zilin üstüne ilk basan oldu, ama cevabı söylemeden önce takım arkadaşlarına danışmak istedi. Kurallar buna izin veriyordu, yalnız süre on saniyeydi. Takımın en sessiz üyesi Duru, cevabın Kızılırmak değil Yeşilırmak olduğunu fısıldadı. Emre, kendi düşündüğü cevap Kızılırmak olduğu hâlde Duru'nun cevabını söyledi. Cevap doğruydu. Kupa töreninde Emre mikrofonu Duru'ya uzattı."}
+{"text": "Son soruya gelindiğinde puan durumu nasıldı? Mavi takım öndeydi Puanlar henüz açıklanmamıştı İki takım eşit puandaydı Mavi takım gerideydi"}
+{"text": "Kurallara göre takım arkadaşlarına danışma süresi ne kadardı? Otuz saniye On saniye Bir dakika Danışmak yasaktı"}
+{"text": "Emre'nin kendi düşündüğü cevap neydi? Fırat Kızılırmak Yeşilırmak Sakarya"}
+{"text": "Emre'nin Duru'nun cevabını söylemesi onun hakkında neyi gösterir? Kurallara uymadığını Takım arkadaşının bilgisine güvenebildiğini Cevabı hiç bilmediğini Kupayı istemediğini"}
+{"text": "Emre'nin kupa töreninde mikrofonu Duru'ya uzatmasının nedeni en çok hangisi olabilir? Konuşmaktan çekinmesi Başarıdaki payını Duru'ya tanımak istemesi Kuralların bunu gerektirmesi Duru'nun kaptan olması"}
+{"text": "Etiket fiyatı 800 TL olan bir ceket önce %10 indirime giriyor, ardından indirimli fiyatına %50 zam yapılıyor. Ürünün son fiyatı kaç TL olur? 720 TL 1.080 TL 1.120 TL 1.200 TL"}
+{"text": "Etiket fiyatı 2.000 TL olan bir bisiklet önce %20 indirime giriyor, ardından indirimli fiyatına %10 zam yapılıyor. Ürünün son fiyatı kaç TL olur? 1.600 TL 1.800 TL 2.200 TL 1.760 TL"}
+{"text": "Etiket fiyatı 200 TL olan bir çaydanlık önce %20 indirime giriyor, ardından indirimli fiyatına %10 zam yapılıyor. Ürünün son fiyatı kaç TL olur? 176 TL 220 TL 160 TL 180 TL"}
+{"text": "Etiket fiyatı 1.500 TL olan bir masa lambası önce %25 indirime giriyor, ardından indirimli fiyatına %10 zam yapılıyor. Ürünün son fiyatı kaç TL olur? 1.237,5 TL 1.275 TL 1.650 TL 1.125 TL"}
+{"text": "Etiket fiyatı 600 TL olan bir kulaklık önce %30 indirime giriyor, ardından indirimli fiyatına %50 zam yapılıyor. Ürünün son fiyatı kaç TL olur? 720 TL 630 TL 900 TL 420 TL"}
+{"text": "Etiket fiyatı 800 TL olan bir sırt çantası önce %10 indirime giriyor, ardından indirimli fiyatına %50 zam yapılıyor. Ürünün son fiyatı kaç TL olur? 1.080 TL 1.120 TL 1.200 TL 720 TL"}
+{"text": "Etiket fiyatı 500 TL olan bir ayakkabı önce %20 indirime giriyor, ardından indirimli fiyatına %25 zam yapılıyor. Ürünün son fiyatı kaç TL olur? 400 TL 625 TL 525 TL 500 TL"}
+{"text": "Etiket fiyatı 1.500 TL olan bir kitaplık önce %10 indirime giriyor, ardından indirimli fiyatına %50 zam yapılıyor. Ürünün son fiyatı kaç TL olur? 2.100 TL 2.025 TL 1.350 TL 2.250 TL"}
+{"text": "Etiket fiyatı 600 TL olan bir tencere seti önce %10 indirime giriyor, ardından indirimli fiyatına %25 zam yapılıyor. Ürünün son fiyatı kaç TL olur? 675 TL 540 TL 690 TL 750 TL"}
+{"text": "Etiket fiyatı 1.500 TL olan bir termos önce %10 indirime giriyor, ardından indirimli fiyatına %50 zam yapılıyor. Ürünün son fiyatı kaç TL olur? 2.025 TL 1.350 TL 2.250 TL 2.100 TL"}
+{"text": "Aynı hızda çalışan 9 usta bir duvarı 12 günde örüyor. Aynı hızda çalışan 4 usta aynı duvarı kaç günde örer? 5,33 gün 17 gün 48 gün 27 gün"}
+{"text": "Aynı hızda çalışan 6 usta bir duvarı 12 günde örüyor. Aynı hızda çalışan 3 usta aynı duvarı kaç günde örer? 36 gün 15 gün 6 gün 24 gün"}
+{"text": "Aynı hızda çalışan 5 usta bir duvarı 20 günde örüyor. Aynı hızda çalışan 10 usta aynı duvarı kaç günde örer? 15 gün 40 gün 10 gün 200 gün"}
+{"text": "Aynı hızda çalışan 3 usta bir duvarı 16 günde örüyor. Aynı hızda çalışan 16 usta aynı duvarı kaç günde örer? 3 gün 256 gün 4 gün 85,33 gün"}
+{"text": "Aynı hızda çalışan 6 usta bir duvarı 10 günde örüyor. Aynı hızda çalışan 10 usta aynı duvarı kaç günde örer? 100 gün 7 gün 6 gün 16,67 gün"}
+{"text": "Aynı hızda çalışan 12 usta bir duvarı 8 günde örüyor. Aynı hızda çalışan 3 usta aynı duvarı kaç günde örer? 32 gün 24 gün 2 gün 17 gün"}
+{"text": "Aynı hızda çalışan 3 usta bir duvarı 12 günde örüyor. Aynı hızda çalışan 6 usta aynı duvarı kaç günde örer? 24 gün 9 gün 6 gün 72 gün"}
+{"text": "Aynı hızda çalışan 10 usta bir duvarı 18 günde örüyor. Aynı hızda çalışan 12 usta aynı duvarı kaç günde örer? 16 gün 216 gün 21,6 gün 15 gün"}
+{"text": "Aynı hızda çalışan 12 usta bir duvarı 6 günde örüyor. Aynı hızda çalışan 3 usta aynı duvarı kaç günde örer? 1,5 gün 15 gün 18 gün 24 gün"}
+{"text": "Aynı hızda çalışan 3 usta bir duvarı 6 günde örüyor. Aynı hızda çalışan 6 usta aynı duvarı kaç günde örer? 12 gün 3 gün 36 gün 4 gün"}
+{"text": "Bir sayının 6 katının 36 fazlası, kendisinin 126 fazlasına eşittir. Bu sayı kaçtır? 17 90 23 18"}
+{"text": "Bir sayının 9 katının 34 fazlası, aynı sayının 5 katının 78 fazlasına eşittir. Bu sayı kaçtır? 15 44 11 10"}
+{"text": "Bir sayının 7 katının 20 fazlası, aynı sayının 6 katının 29 fazlasına eşittir. Bu sayı kaçtır? 9 18 11 8"}
+{"text": "Bir sayının 9 katının 26 fazlası, aynı sayının 6 katının 71 fazlasına eşittir. Bu sayı kaçtır? 14 45 18 15"}
+{"text": "Bir sayının 7 katının 30 fazlası, kendisinin 198 fazlasına eşittir. Bu sayı kaçtır? 34 168 28 27"}
+{"text": "Bir sayının 3 katının 12 fazlası, aynı sayının 2 katının 41 fazlasına eşittir. Bu sayı kaçtır? 58 29 28 31"}
+{"text": "Bir sayının 7 katının 12 fazlası, aynı sayının 5 katının 30 fazlasına eşittir. Bu sayı kaçtır? 8 11 9 18"}
+{"text": "Bir sayının 5 katının 17 fazlası, aynı sayının 4 katının 31 fazlasına eşittir. Bu sayı kaçtır? 14 13 28 16"}
+{"text": "Bir sayının 9 katının 6 fazlası, aynı sayının 2 katının 146 fazlasına eşittir. Bu sayı kaçtır? 27 140 19 20"}
+{"text": "Bir sayının 5 katının 33 fazlası, kendisinin 129 fazlasına eşittir. Bu sayı kaçtır? 28 23 96 24"}
+{"text": "Aralarında 700 km bulunan iki şehirden aynı anda birbirine doğru iki araç yola çıkıyor. Araçların hızları saatte 40 km ve 100 km'dir. Araçlar kaç saat sonra karşılaşır? 17,5 saat 6 saat 11,67 saat 5 saat"}
+{"text": "Aralarında 450 km bulunan iki şehirden aynı anda birbirine doğru iki araç yola çıkıyor. Araçların hızları saatte 50 km ve 100 km'dir. Araçlar kaç saat sonra karşılaşır? 3 saat 4,5 saat 4 saat 9 saat"}
+{"text": "Aralarında 340 km bulunan iki şehirden aynı anda birbirine doğru iki araç yola çıkıyor. Araçların hızları saatte 40 km ve 45 km'dir. Araçlar kaç saat sonra karşılaşır? 5 saat 68 saat 8,5 saat 4 saat"}
+{"text": "Aralarında 400 km bulunan iki şehirden aynı anda birbirine doğru iki araç yola çıkıyor. Araçların hızları saatte 50 km ve 30 km'dir. Araçlar kaç saat sonra karşılaşır? 5 saat 8 saat 20 saat 6 saat"}
+{"text": "Aralarında 320 km bulunan iki şehirden aynı anda birbirine doğru iki araç yola çıkıyor. Araçların hızları saatte 50 km ve 30 km'dir. Araçlar kaç saat sonra karşılaşır? 6,4 saat 4 saat 16 saat 5 saat"}
+{"text": "Aralarında 180 km bulunan iki şehirden aynı anda birbirine doğru iki araç yola çıkıyor. Araçların hızları saatte 60 km ve 30 km'dir. Araçlar kaç saat sonra karşılaşır? 4 saat 3 saat 6 saat 2 saat"}
+{"text": "Aralarında 190 km bulunan iki şehirden aynı anda birbirine doğru iki araç yola çıkıyor. Araçların hızları saatte 50 km ve 45 km'dir. Araçlar kaç saat sonra karşılaşır? 38 saat 3,8 saat 2 saat 3 saat"}
+{"text": "Aralarında 560 km bulunan iki şehirden aynı anda birbirine doğru iki araç yola çıkıyor. Araçların hızları saatte 40 km ve 100 km'dir. Araçlar kaç saat sonra karşılaşır? 9,33 saat 4 saat 14 saat 5 saat"}
+{"text": "Aralarında 625 km bulunan iki şehirden aynı anda birbirine doğru iki araç yola çıkıyor. Araçların hızları saatte 50 km ve 75 km'dir. Araçlar kaç saat sonra karşılaşır? 6 saat 5 saat 12,5 saat 25 saat"}
+{"text": "Aralarında 270 km bulunan iki şehirden aynı anda birbirine doğru iki araç yola çıkıyor. Araçların hızları saatte 60 km ve 30 km'dir. Araçlar kaç saat sonra karşılaşır? 9 saat 3 saat 4 saat 4,5 saat"}
+{"text": "Ayşe spor salonuna 12 günde bir, Kerem 18 günde bir gidiyor. İkisi bugün salonda karşılaştı. En az kaç gün sonra yeniden aynı gün salonda olurlar? 30 gün 6 gün 36 gün 216 gün"}
+{"text": "Mehmet spor salonuna 8 günde bir, Defne 12 günde bir gidiyor. İkisi bugün salonda karşılaştı. En az kaç gün sonra yeniden aynı gün salonda olurlar? 20 gün 4 gün 24 gün 96 gün"}
+{"text": "Zeynep spor salonuna 6 günde bir, Oğuz 15 günde bir gidiyor. İkisi bugün salonda karşılaştı. En az kaç gün sonra yeniden aynı gün salonda olurlar? 90 gün 21 gün 30 gün 3 gün"}
+{"text": "Emre spor salonuna 10 günde bir, Nehir 14 günde bir gidiyor. İkisi bugün salonda karşılaştı. En az kaç gün sonra yeniden aynı gün salonda olurlar? 24 gün 2 gün 70 gün 140 gün"}
+{"text": "Elif spor salonuna 9 günde bir, Tolga 12 günde bir gidiyor. İkisi bugün salonda karşılaştı. En az kaç gün sonra yeniden aynı gün salonda olurlar? 21 gün 36 gün 3 gün 108 gün"}
+{"text": "Can spor salonuna 15 günde bir, Duru 20 günde bir gidiyor. İkisi bugün salonda karşılaştı. En az kaç gün sonra yeniden aynı gün salonda olurlar? 35 gün 60 gün 5 gün 300 gün"}
+{"text": "Deniz spor salonuna 4 günde bir, Barış 10 günde bir gidiyor. İkisi bugün salonda karşılaştı. En az kaç gün sonra yeniden aynı gün salonda olurlar? 14 gün 40 gün 20 gün 2 gün"}
+{"text": "Selin spor salonuna 6 günde bir, İpek 9 günde bir gidiyor. İkisi bugün salonda karşılaştı. En az kaç gün sonra yeniden aynı gün salonda olurlar? 15 gün 3 gün 54 gün 18 gün"}
+{"text": "Burak spor salonuna 14 günde bir, Umut 21 günde bir gidiyor. İkisi bugün salonda karşılaştı. En az kaç gün sonra yeniden aynı gün salonda olurlar? 42 gün 294 gün 35 gün 7 gün"}
+{"text": "Ece spor salonuna 16 günde bir, Sena 24 günde bir gidiyor. İkisi bugün salonda karşılaştı. En az kaç gün sonra yeniden aynı gün salonda olurlar? 48 gün 40 gün 8 gün 384 gün"}
+{"text": "Dik kenarları 3 cm ve 4 cm olan bir dik üçgenin hipotenüsü kaç cm'dir? 3 cm 7 cm 6 cm 5 cm"}
+{"text": "Dik kenarları 8 cm ve 15 cm olan bir dik üçgenin hipotenüsü kaç cm'dir? 17 cm 18 cm 23 cm 60 cm"}
+{"text": "Dik kenarları 9 cm ve 12 cm olan bir dik üçgenin hipotenüsü kaç cm'dir? 16 cm 21 cm 54 cm 15 cm"}
+{"text": "Dik kenarları 20 cm ve 21 cm olan bir dik üçgenin hipotenüsü kaç cm'dir? 210 cm 30 cm 41 cm 29 cm"}
+{"text": "Uzun kenarı 20 m, kısa kenarı 7 m olan dikdörtgen bir bahçenin alanı kaç metrekaredir? 54 m² 27 m² 280 m² 140 m²"}
+{"text": "Uzun kenarı 15 m, kısa kenarı 8 m olan dikdörtgen bir bahçenin alanı kaç metrekaredir? 46 m² 23 m² 120 m² 240 m²"}
+{"text": "Uzun kenarı 14 m, kısa kenarı 9 m olan dikdörtgen bir bahçenin alanı kaç metrekaredir? 23 m² 126 m² 46 m² 252 m²"}
+{"text": "Kenarları 28 m ve 17 m olan dikdörtgen bir tarlanın çevresi üç sıra telle çevrilecektir. Kaç metre tel gerekir? 476 m 180 m 270 m 135 m"}
+{"text": "Kenarları 22 m ve 13 m olan dikdörtgen bir tarlanın çevresi üç sıra telle çevrilecektir. Kaç metre tel gerekir? 105 m 210 m 286 m 140 m"}
+{"text": "Kenarları 45 m ve 20 m olan dikdörtgen bir tarlanın çevresi üç sıra telle çevrilecektir. Kaç metre tel gerekir? 390 m 260 m 195 m 900 m"}
+{"text": "Bir torbada 8 kırmızı, 3 mavi ve 4 yeşil bilye vardır. Torbadan rastgele bir bilye çekiliyor. Çekilen bilyenin kırmızı olma olasılığı kaçtır? 8/7 8/15 1/3 1/5"}
+{"text": "Bir torbada 2 kırmızı, 3 mavi ve 3 yeşil bilye vardır. Torbadan rastgele bir bilye çekiliyor. Çekilen bilyenin kırmızı olma olasılığı kaçtır? 2/9 1/4 1/3 3/8"}
+{"text": "Bir torbada 5 kırmızı, 8 mavi ve 3 yeşil bilye vardır. Torbadan rastgele bir bilye çekiliyor. Çekilen bilyenin kırmızı olma olasılığı kaçtır? 5/11 1/2 1/3 5/16"}
+{"text": "Bir torbada 9 kırmızı, 8 mavi ve 6 yeşil bilye vardır. Torbadan rastgele bir bilye çekiliyor. Çekilen bilyenin kırmızı olma olasılığı kaçtır? 9/23 8/23 9/14 1/3"}
+{"text": "Bir torbada 9 kırmızı, 6 mavi ve 4 yeşil bilye vardır. Torbadan rastgele bir bilye çekiliyor. Çekilen bilyenin kırmızı olma olasılığı kaçtır? 9/10 9/19 1/3 6/19"}
+{"text": "Bir torbada 4 kırmızı, 8 mavi ve 4 yeşil bilye vardır. Torbadan rastgele bir bilye çekiliyor. Çekilen bilyenin kırmızı olma olasılığı kaçtır? 5/16 1/2 1/3 1/4"}
+{"text": "Bir torbada 2 kırmızı, 4 mavi ve 3 yeşil bilye vardır. Torbadan rastgele bir bilye çekiliyor. Çekilen bilyenin kırmızı olma olasılığı kaçtır? 4/9 2/7 1/3 2/9"}
+{"text": "Bir torbada 2 kırmızı, 9 mavi ve 2 yeşil bilye vardır. Torbadan rastgele bir bilye çekiliyor. Çekilen bilyenin kırmızı olma olasılığı kaçtır? 2/13 9/13 1/3 2/11"}
+{"text": "Bir torbada 3 kırmızı, 7 mavi ve 3 yeşil bilye vardır. Torbadan rastgele bir bilye çekiliyor. Çekilen bilyenin kırmızı olma olasılığı kaçtır? 3/13 3/10 7/13 1/3"}
+{"text": "Bir torbada 5 kırmızı, 8 mavi ve 1 yeşil bilye vardır. Torbadan rastgele bir bilye çekiliyor. Çekilen bilyenin kırmızı olma olasılığı kaçtır? 5/9 4/7 1/3 5/14"}
+{"text": "İlk terimi 12, ortak farkı 2 olan bir aritmetik dizinin 28. terimi kaçtır? 66 68 336 62"}
+{"text": "Mehmet ilk gün 4 sayfa kitap okuyor ve her gün bir önceki günden 4 sayfa fazla okuyor. İlk 11 günde toplam kaç sayfa okumuş olur? 484 sayfa 286 sayfa 264 sayfa 260 sayfa"}
+{"text": "İlk terimi 15, ortak farkı 4 olan bir aritmetik dizinin 25. terimi kaçtır? 375 111 115 103"}
+{"text": "Emre ilk gün 13 sayfa kitap okuyor ve her gün bir önceki günden 3 sayfa fazla okuyor. İlk 8 günde toplam kaç sayfa okumuş olur? 272 sayfa 200 sayfa 188 sayfa 185 sayfa"}
+{"text": "İlk terimi 6, ortak farkı 5 olan bir aritmetik dizinin 19. terimi kaçtır? 114 96 86 101"}
+{"text": "Can ilk gün 8 sayfa kitap okuyor ve her gün bir önceki günden 5 sayfa fazla okuyor. İlk 9 günde toplam kaç sayfa okumuş olur? 432 sayfa 274 sayfa 252 sayfa 247 sayfa"}
+{"text": "İlk terimi 4, ortak farkı 5 olan bir aritmetik dizinin 29. terimi kaçtır? 144 134 149 116"}
+{"text": "Selin ilk gün 2 sayfa kitap okuyor ve her gün bir önceki günden 7 sayfa fazla okuyor. İlk 8 günde toplam kaç sayfa okumuş olur? 240 sayfa 205 sayfa 212 sayfa 408 sayfa"}
+{"text": "İlk terimi 10, ortak farkı 4 olan bir aritmetik dizinin 12. terimi kaçtır? 58 54 120 46"}
+{"text": "Ece ilk gün 4 sayfa kitap okuyor ve her gün bir önceki günden 7 sayfa fazla okuyor. İlk 12 günde toplam kaç sayfa okumuş olur? 503 sayfa 552 sayfa 510 sayfa 972 sayfa"}
+{"text": "Bir annenin yaşı kızının yaşının 4 katıdır. 4 yıl sonra annenin yaşı kızının yaşının 3 katı olacaktır. Annenin bugünkü yaşı kaçtır? 28 32 8 36"}
+{"text": "Bir annenin yaşı kızının yaşının 5 katıdır. 15 yıl sonra annenin yaşı kızının yaşının 2 katı olacaktır. Annenin bugünkü yaşı kaçtır? 10 25 5 40"}
+{"text": "Bir annenin yaşı kızının yaşının 4 katıdır. 5 yıl sonra annenin yaşı kızının yaşının 3 katı olacaktır. Annenin bugünkü yaşı kaçtır? 10 45 35 40"}
+{"text": "Bir annenin yaşı kızının yaşının 3 katıdır. 15 yıl sonra annenin yaşı kızının yaşının 2 katı olacaktır. Annenin bugünkü yaşı kaçtır? 15 30 45 60"}
+{"text": "Bir annenin yaşı kızının yaşının 5 katıdır. 12 yıl sonra annenin yaşı kızının yaşının 3 katı olacaktır. Annenin bugünkü yaşı kaçtır? 60 72 48 12"}
+{"text": "Bir annenin yaşı kızının yaşının 5 katıdır. 5 yıl sonra annenin yaşı kızının yaşının 3 katı olacaktır. Annenin bugünkü yaşı kaçtır? 5 25 20 30"}
+{"text": "Bir annenin yaşı kızının yaşının 5 katıdır. 8 yıl sonra annenin yaşı kızının yaşının 3 katı olacaktır. Annenin bugünkü yaşı kaçtır? 8 40 48 32"}
+{"text": "Bir annenin yaşı kızının yaşının 3 katıdır. 12 yıl sonra annenin yaşı kızının yaşının 2 katı olacaktır. Annenin bugünkü yaşı kaçtır? 48 24 36 12"}
+{"text": "Bir annenin yaşı kızının yaşının 5 katıdır. 10 yıl sonra annenin yaşı kızının yaşının 3 katı olacaktır. Annenin bugünkü yaşı kaçtır? 40 10 50 60"}
+{"text": "Bir annenin yaşı kızının yaşının 3 katıdır. 10 yıl sonra annenin yaşı kızının yaşının 2 katı olacaktır. Annenin bugünkü yaşı kaçtır? 10 30 40 20"}
+{"text": "4 sayının aritmetik ortalaması 24 olarak bulunmuştur. Bu sayılardan biri olan 9 çıkarılırsa kalan sayıların aritmetik ortalaması kaç olur? 22 21,75 29 30"}
+{"text": "5 sayının aritmetik ortalaması 20 olarak bulunmuştur. Bu sayılardan biri olan 28 çıkarılırsa kalan sayıların aritmetik ortalaması kaç olur? 18 19 14,4 15"}
+{"text": "7 sayının aritmetik ortalaması 23 olarak bulunmuştur. Bu sayılardan biri olan 23 çıkarılırsa kalan sayıların aritmetik ortalaması kaç olur? 23 20 19,71 24"}
+{"text": "7 sayının aritmetik ortalaması 16 olarak bulunmuştur. Bu sayılardan biri olan 10 çıkarılırsa kalan sayıların aritmetik ortalaması kaç olur? 18 17 14,57 15"}
+{"text": "4 sayının aritmetik ortalaması 32 olarak bulunmuştur. Bu sayılardan biri olan 11 çıkarılırsa kalan sayıların aritmetik ortalaması kaç olur? 29,25 40 39 30"}
+{"text": "25.000 TL, yıllık %10 basit faizle 4 yıllığına bankaya yatırılıyor. Süre sonunda elde edilen faiz kaç TL olur? 35.000 TL 11.603 TL 2.500 TL 10.000 TL"}
+{"text": "8.000 TL, yıllık %8 basit faizle 3 yıllığına bankaya yatırılıyor. Süre sonunda elde edilen faiz kaç TL olur? 1.920 TL 640 TL 2.078 TL 9.920 TL"}
+{"text": "20.000 TL, yıllık %12 basit faizle 4 yıllığına bankaya yatırılıyor. Süre sonunda elde edilen faiz kaç TL olur? 11.470 TL 29.600 TL 2.400 TL 9.600 TL"}
+{"text": "12.000 TL, yıllık %10 basit faizle 2 yıllığına bankaya yatırılıyor. Süre sonunda elde edilen faiz kaç TL olur? 14.400 TL 2.520 TL 2.400 TL 1.200 TL"}
+{"text": "25.000 TL, yıllık %15 basit faizle 3 yıllığına bankaya yatırılıyor. Süre sonunda elde edilen faiz kaç TL olur? 11.250 TL 13.022 TL 3.750 TL 36.250 TL"}
+{"text": "Anayasa'nın 2. maddesine göre aşağıdakilerden hangisi Türkiye Cumhuriyeti'nin nitelikleri arasında sayılmıştır? Teokratik Monarşik Federal Laik"}
+{"text": "Anayasa'nın 4. maddesine göre değiştirilemeyecek ve değiştirilmesi teklif edilemeyecek hükümler hangi maddelerdir? 2 ve 3. maddeler 1, 2 ve 3. maddeler 1, 2, 3 ve 4. maddeler Yalnızca 1. madde"}
+{"text": "Anayasa'nın 11. maddesine göre Anayasa hükümleri kimleri bağlar? Yalnızca yasama organını Yalnızca yargı organlarını Yasama, yürütme ve yargı organlarını, idare makamlarını ve diğer kuruluş ve kişileri Yalnızca kamu görevlilerini"}
+{"text": "Anayasa'nın 10. maddesi hangi ilkeyi düzenler? Seçme ve seçilme hakkı Kanun önünde eşitlik Basın özgürlüğü Mülkiyet hakkı"}
+{"text": "Anayasa'ya göre yakalanan veya tutuklanan kişi, toplu olarak işlenen suçlar hariç, en geç ne kadar süre içinde hâkim önüne çıkarılır? Yetmiş iki saat Kırk sekiz saat Yirmi dört saat Bir hafta"}
+{"text": "Anayasa'nın 38. maddesine göre kimse kimleri suçlayan bir beyanda bulunmaya zorlanamaz? Yalnızca çocuklarını Yalnızca eşini Kendisini ve kanunda gösterilen yakınlarını İşverenini ve iş arkadaşlarını"}
+{"text": "Anayasa'nın 38. maddesine göre ceza sorumluluğu hakkında hangisi doğrudur? Ceza sorumluluğu mirasçılara geçer Ceza sorumluluğu şahsidir Ceza sorumluluğu kanuni temsilciye aittir Ceza sorumluluğu aileye geçer"}
+{"text": "Anayasa'ya göre ilköğretim için hangisi doğrudur? Kız ve erkek bütün vatandaşlar için zorunludur ve Devlet okullarında parasızdır Yalnızca erkek çocuklar için zorunludur Zorunludur ancak Devlet okullarında ücretlidir İsteğe bağlıdır"}
+{"text": "Anayasa'ya göre seçme ve halkoylamasına katılma hakkı için doldurulması gereken yaş kaçtır? On altı Yirmi beş Yirmi bir On sekiz"}
+{"text": "Anayasa'nın 76. maddesine göre milletvekili seçilebilmek için kaç yaşını doldurmuş olmak gerekir? Yirmi bir Yirmi beş On sekiz Otuz"}
+{"text": "Anayasa'ya göre Türkiye Büyük Millet Meclisi kaç milletvekilinden oluşur? 600 450 550 500"}
+{"text": "Anayasa'ya göre TBMM ve Cumhurbaşkanlığı seçimleri kaç yılda bir yapılır? Beş yılda bir, aynı günde Yedi yılda bir Beş yılda bir, ayrı günlerde Dört yılda bir, ayrı günlerde"}
+{"text": "Anayasa'ya göre Cumhurbaşkanı seçilebilmek için kaç yaşını doldurmuş olmak gerekir? Otuz Kırk Otuz beş Kırk beş"}
+{"text": "Anayasa'ya göre bir kişi en fazla kaç defa Cumhurbaşkanı seçilebilir? Sınır yoktur İki Üç Bir"}
+{"text": "Anayasa'nın 104. maddesine göre Devletin başı kimdir? TBMM Başkanı Cumhurbaşkanı Yardımcısı Anayasa Mahkemesi Başkanı Cumhurbaşkanı"}
+{"text": "Türk Medeni Kanunu'nun 1. maddesine göre uygulanabilir bir kanun hükmü yoksa hâkim önce neye göre karar verir? Tarafların anlaşmasına göre Yabancı kanunlara göre Örf ve âdet hukukuna göre Yargıtay kararlarına göre"}
+{"text": "Türk Medeni Kanunu'nun 2. maddesine göre bir hakkın açıkça kötüye kullanılması karşısında hukuk düzeninin tutumu nedir? Hukuk düzeni bunu korur Hukuk düzeni bunu korumaz Hak sahibi yalnızca uyarılır Hak, kötüye kullanılsa da geçerli sayılır"}
+{"text": "Türk Medeni Kanunu'nun 3. maddesine göre kanunun iyiniyete hukuki sonuç bağladığı durumlarda asıl olan nedir? Kötüniyetin varlığı İyiniyetin yazılı belgeyle kanıtlanması İyiniyetin varlığı Tarafların beyanı"}
+{"text": "Türk Medeni Kanunu'nun 6. maddesine göre, kanunda aksine hüküm yoksa, ispat yükü kime düşer? İspat yükü hâkime aittir Hakkını dayandırdığı olguların varlığını her bir tarafın kendisi ispatlar İspat yükü her zaman davacıya aittir İspat yükü her zaman davalıya aittir"}
+{"text": "Türk Medeni Kanunu'na göre erginlik kaç yaşın doldurulmasıyla başlar? On yedi On sekiz On beş Yirmi bir"}
+{"text": "Türk Medeni Kanunu'na göre on sekiz yaşını doldurmamış biri hangi durumda kendiliğinden ergin olur? Ayrı bir eve taşınmakla Liseyi bitirmekle Evlenmekle İşe girmekle"}
+{"text": "Türk Medeni Kanunu'na göre küçük, kendi isteği ve velisinin rızasıyla mahkeme kararıyla en erken kaç yaşında ergin kılınabilir? On beş yaşını doldurduğunda On altı yaşını doldurduğunda On iki yaşını doldurduğunda On yedi yaşını doldurduğunda"}
+{"text": "Türk Medeni Kanunu'na göre kişilik ne zaman başlar? Çocuğun tam ve sağ doğduğu anda Çocuğun nüfusa kaydedildiği anda Çocuk bir yaşını doldurduğunda Çocuğa ad konulduğu anda"}
+{"text": "Türk Medeni Kanunu'na göre çocuk hak ehliyetini hangi koşulla ana rahmine düştüğü andan başlayarak elde eder? Nüfusa kaydedilmek koşuluyla Babası tarafından tanınmak koşuluyla Ana babası evli olmak koşuluyla Sağ doğmak koşuluyla"}
+{"text": "Türk Medeni Kanunu'na göre olağan evlenme yaşı kaçtır? On sekiz yaşını doldurmak On beş yaşını doldurmak On altı yaşını doldurmak On yedi yaşını doldurmak"}
+{"text": "Türk Medeni Kanunu'na göre hâkim olağanüstü durumlarda ve pek önemli bir sebeple en erken kaç yaşını doldurmuş kişinin evlenmesine izin verebilir? On yedi On dört On altı On beş"}
+{"text": "Türk Medeni Kanunu'na göre anlaşmalı boşanma için evliliğin en az ne kadar sürmüş olması gerekir? Altı ay İki yıl Bir yıl Üç yıl"}
+{"text": "Türk Medeni Kanunu'na göre zina sebebiyle boşanma davası, hakkı olan eşin boşanma sebebini öğrenmesinden başlayarak ne kadar sürede açılmalıdır? Bir yıl Üç ay İki yıl Altı ay"}
+{"text": "Türk Medeni Kanunu'na göre eşler arasında geçerli olan yasal mal rejimi hangisidir? Edinilmiş mallara katılma Mal ortaklığı Mal ayrılığı Paylaşmalı mal ayrılığı"}
+{"text": "Türk Medeni Kanunu'na göre ergin olmayan çocuk kimin velayeti altındadır? Vasisinin Yalnızca babasının Yalnızca annesinin Ana ve babasının"}
+{"text": "Türk Medeni Kanunu'na göre velayet altında bulunmayan küçük için hangi koruyucu önlem alınır? Kayyım atanmaz, kendi işlerini yürütür Vesayet altına alınır Doğrudan ergin kılınır Devlet yurduna yerleştirilmesi zorunludur"}
+{"text": "Türk Medeni Kanunu'na göre mirasbırakanın birinci derece yasal mirasçıları kimlerdir? Büyük ana ve büyük babası Ana ve babası Kardeşleri Altsoyu"}
+{"text": "Türk Medeni Kanunu'na göre mirasbırakanın altsoyu ile birlikte mirasçı olan sağ kalan eşin yasal miras payı ne kadardır? Mirasın tamamı Mirasın dörtte üçü Mirasın yarısı Mirasın dörtte biri"}
+{"text": "Türk Medeni Kanunu'na göre mirasbırakanın ana ve baba zümresi ile birlikte mirasçı olan sağ kalan eşin yasal miras payı ne kadardır? Mirasın yarısı Mirasın dörtte biri Mirasın tamamı Mirasın dörtte üçü"}
+{"text": "Türk Medeni Kanunu'na göre vasiyetname yapabilmek için ayırt etme gücüne sahip olmanın yanında kaç yaşını doldurmuş olmak gerekir? On beş On sekiz Yirmi bir On iki"}
+{"text": "Türk Medeni Kanunu'na göre aşağıdakilerden hangisi saklı paylı mirasçılar arasında yer almaz? Sağ kalan eş Ana ve baba Altsoy Kardeşler"}
+{"text": "Türk Medeni Kanunu'na göre altsoyun saklı payı, yasal miras payının ne kadarıdır? Yarısı Dörtte biri Tamamı Üçte biri"}
+{"text": "Türk Medeni Kanunu'na göre el yazılı vasiyetname için hangisi bir geçerlilik koşuludur? Daktiloyla yazılıp imzalanması Baştan sona mirasbırakanın el yazısıyla yazılıp yapıldığı yıl, ay ve gün gösterilerek imzalanması İki tanık önünde okunması Noter tarafından onaylanması"}
+{"text": "Türk Medeni Kanunu'na göre yasal mirasçılar için mirası ret süresi ne kadardır? Üç ay Bir yıl Bir ay Altı ay"}
+{"text": "Türk Medeni Kanunu'na göre taşınmaz mülkiyetinin kazanılması kural olarak neyle olur? Tescille Teslimle Bedelin ödenmesiyle Sözlü anlaşmayla"}
+{"text": "Türk Medeni Kanunu'na göre taşınır mülkiyetinin nakli için kural olarak ne gerekir? Vergi dairesine bildirim Zilyetliğin devri Noter onayı Tapuya tescil"}
+{"text": "Türk Medeni Kanunu'na göre tapuda kayıtlı olmayan bir taşınmazı davasız ve aralıksız olarak malik sıfatıyla kaç yıl zilyetliğinde bulunduran kişi, olağanüstü zamanaşımı yoluyla tescil isteyebilir? Otuz yıl Beş yıl On yıl Yirmi yıl"}
+{"text": "Türk Medeni Kanunu'na göre tapu kütüğüne haklı bir sebep olmaksızın malik olarak kaydedilen kişi, iyiniyetle, davasız ve aralıksız kaç yıl zilyet olursa mülkiyeti artık itiraz edilemez hâle gelir? Yirmi yıl On beş yıl Beş yıl On yıl"}
+{"text": "Türk Borçlar Kanunu'na göre sözleşme nasıl kurulur? Bedelin ödenmesiyle Yalnızca noter onayıyla Yalnızca yazılı olarak imzalanmasıyla Tarafların iradelerini karşılıklı ve birbirine uygun olarak açıklamalarıyla"}
+{"text": "Türk Borçlar Kanunu'na göre sözleşmelerin geçerliliği kural olarak hangi şekle bağlıdır? Her zaman resmî şekle bağlıdır Her zaman tanık huzurunda yapılmasına bağlıdır Kanunda aksi öngörülmedikçe hiçbir şekle bağlı değildir Her zaman yazılı şekle bağlıdır"}
+{"text": "Türk Borçlar Kanunu'na göre konusu imkânsız olan bir sözleşmenin hukuki durumu nedir? Askıda geçerlidir Kesin olarak hükümsüzdür Geçerlidir Yalnızca iptal edilebilir"}
+{"text": "Türk Borçlar Kanunu'na göre yanılma veya aldatma nedeniyle sözleşmeyle bağlı olmayan taraf, bunu öğrendiği andan başlayarak ne kadar süre içinde sözleşmeyle bağlı olmadığını bildirmezse sözleşmeyi onamış sayılır? On yıl Altı ay Bir yıl İki yıl"}
+{"text": "Türk Borçlar Kanunu'nun 49. maddesine göre haksız fiil sorumluluğunun temel koşulu nedir? Zarar verenin tacir olması Zararın yazılı olarak bildirilmesi Taraflar arasında bir sözleşme bulunması Kusurlu ve hukuka aykırı bir fiille başkasına zarar verilmesi"}
+{"text": "Türk Borçlar Kanunu'na göre haksız fiilden doğan tazminat istemi, zarar görenin zararı ve tazminat yükümlüsünü öğrendiği tarihten başlayarak kaç yılda zamanaşımına uğrar? On yıl Bir yıl İki yıl Beş yıl"}
+{"text": "Türk Borçlar Kanunu'na göre haksız fiilden doğan tazminat istemi, her hâlde fiilin işlendiği tarihten başlayarak kaç yılda zamanaşımına uğrar? İki yıl On yıl Yirmi yıl Beş yıl"}
+{"text": "Türk Borçlar Kanunu'na göre kanunda aksine bir hüküm bulunmadıkça her alacak kaç yıllık zamanaşımına tabidir? On yıl Beş yıl Yirmi yıl İki yıl"}
+{"text": "Türk Borçlar Kanunu'na göre kira bedelleri kaç yıllık zamanaşımına tabidir? Beş yıl On yıl İki yıl Bir yıl"}
+{"text": "Türk Borçlar Kanunu'na göre muaccel bir borcun borçlusu kural olarak ne ile temerrüde düşer? Mahkeme kararıyla Noter onayıyla Alacaklının ihtarıyla Borcun doğduğu anda kendiliğinden"}
+{"text": "Türk Borçlar Kanunu'na göre taşınmaz satış sözleşmesinin geçerliliği hangi şekle bağlıdır? Herhangi bir şekle bağlı değildir Adi yazılı şekil Sözlü şekil Resmî şekil"}
+{"text": "Türk Borçlar Kanunu'na göre konut ve çatılı işyeri kiralarında kiracıdan istenebilecek güvence bedeli en fazla ne kadar olabilir? Bir aylık kira bedeli Altı aylık kira bedeli Bir yıllık kira bedeli Üç aylık kira bedeli"}
+{"text": "Türk Borçlar Kanunu'na göre konut kiralarında belirli süreli sözleşmede kiracı, süre bitiminden en az kaç gün önce bildirimde bulunmazsa sözleşme bir yıl uzamış sayılır? Üç ay Yedi gün On beş gün Otuz gün"}
+{"text": "Türk Borçlar Kanunu'na göre konut kiralarında kiraya veren, kira süresinin bitmesine dayanarak hiçbir sebep göstermeksizin sözleşmeyi ne zaman sona erdirebilir? Her kira yılının sonunda Beş yıllık uzama süresi sonunda On yıllık uzama süresi sonunda Hiçbir zaman sona erdiremez"}
+{"text": "Türk Borçlar Kanunu'na göre kefalet sözleşmesinin geçerliliği için kefilin el yazısıyla belirtmesi gereken bilgiler nelerdir? Yalnızca adı ve soyadı Yalnızca imzası Borçlunun adresi ve telefon numarası Sorumlu olacağı azami miktar, kefalet tarihi ve müteselsil kefil olma durumunda bu sıfat"}
+{"text": "Türk Borçlar Kanunu'na göre evli bir kişinin kefil olabilmesi için kural olarak ne gerekir? Eşinin yazılı rızası Noter onayı Mahkeme izni Çocuklarının onayı"}
+{"text": "Türk Borçlar Kanunu'na göre kira sözleşmesinde kiracının temel borcu nedir? Kiralananı satın almak Kiraya verenin vergilerini ödemek Kullanmaya karşılık kararlaştırılan kira bedelini ödemek Kiralananın mülkiyetini devralmak"}
+{"text": "Türk Borçlar Kanunu'na göre sebepsiz zenginleşmeden doğan geri verme istemi, hak sahibinin geri isteme hakkı olduğunu öğrendiği tarihten başlayarak kaç yılda zamanaşımına uğrar? Bir yıl Beş yıl On yıl İki yıl"}
+{"text": "Türk Ceza Kanunu'nun 2. maddesi hangi ilkeyi düzenler? Ölçülülük ilkesi Kusur ilkesi Cezaların şahsiliği Suçta ve cezada kanunilik"}
+{"text": "Türk Ceza Kanunu'na göre suçun işlendiği zamanın kanunu ile sonradan yürürlüğe giren kanunun hükümleri farklı ise hangisi uygulanır? Her zaman eski kanun Failin lehine olan kanun Her zaman yeni kanun Daha ağır ceza öngören kanun"}
+{"text": "Türk Ceza Kanunu'na göre kast nasıl tanımlanır? Dikkat ve özen yükümlülüğüne aykırılık Suçun kanuni tanımındaki unsurların bilerek ve istenerek gerçekleştirilmesi Suçun başkasının etkisiyle işlenmesi Sonucun öngörülmeden gerçekleşmesi"}
+{"text": "Türk Ceza Kanunu'nun 25. maddesinin başlığı nedir? Haksız tahrik Kanunun hükmü ve amirin emri Meşru savunma ve zorunluluk hâli Hakkın kullanılması ve ilgilinin rızası"}
+{"text": "Türk Ceza Kanunu'na göre fiili işlediği sırada kaç yaşını doldurmamış çocukların ceza sorumluluğu yoktur? On sekiz On iki On On beş"}
+{"text": "Türk Ceza Kanunu'na göre kasten öldürme suçunun temel şekli için öngörülen ceza nedir? Adli para cezası Müebbet hapis cezası On beş yıl hapis cezası Ağırlaştırılmış müebbet hapis cezası"}
+{"text": "Türk Ceza Kanunu'na göre kasten yaralama suçunun temel şekli (86/1) için öngörülen hapis cezası hangisidir? Bir yıldan üç yıla kadar Üç yıldan yedi yıla kadar Altı aydan bir yıla kadar Bir yıl altı aydan üç yıla kadar"}
+{"text": "Türk Ceza Kanunu'na göre hırsızlık suçunun temel şekli için öngörülen hapis cezası hangisidir? Altı aydan bir yıla kadar İki yıldan beş yıla kadar Bir yıldan üç yıla kadar Üç yıldan yedi yıla kadar"}
+{"text": "Türk Ceza Kanunu'na göre dolandırıcılık suçunun temel şekli için öngörülen hapis cezası hangisidir? Bir yıldan beş yıla kadar Üç yıldan on yıla kadar Altı aydan iki yıla kadar İki yıldan yedi yıla kadar"}
+{"text": "Türk Ceza Kanunu'na göre hakaret suçunun temel şekli için öngörülen hapis cezası hangisidir? Altı aydan dört yıla kadar Üç aydan iki yıla kadar İki yıldan beş yıla kadar Bir yıldan üç yıla kadar"}
+{"text": "Türk Ceza Kanunu'na göre müebbet hapis cezasını gerektiren suçlarda dava zamanaşımı süresi kaç yıldır? Yirmi beş yıl Otuz yıl Yirmi yıl On beş yıl"}
+{"text": "Türk Ceza Kanunu'na göre ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda dava zamanaşımı süresi kaç yıldır? Otuz yıl Zamanaşımı işlemez Yirmi beş yıl Kırk yıl"}
+{"text": "Türk Ceza Kanunu'na göre kişinin işlemeyi kastettiği suçu elverişli hareketlerle doğrudan doğruya icraya başlayıp elinde olmayan nedenlerle tamamlayamaması hâline ne denir? Suça teşebbüs Zincirleme suç İştirak Gönüllü vazgeçme"}
+{"text": "Türk Ceza Kanunu'na göre suçun kanuni tanımında yer alan fiili birlikte gerçekleştiren kişilerin her biri nasıl sorumlu tutulur? Sorumlu tutulmaz Yardım eden olarak sorumlu tutulur Azmettiren olarak sorumlu tutulur Fail olarak sorumlu tutulur"}
+{"text": "Ceza Muhakemesi Kanunu'na göre soruşturma evresinde suç şüphesi altında bulunan kişiye ne ad verilir? Şüpheli Katılan Hükümlü Sanık"}
+{"text": "Ceza Muhakemesi Kanunu'na göre kovuşturmanın başlamasından itibaren suç şüphesi altında bulunan kişiye ne ad verilir? Hükümlü Sanık Müşteki Şüpheli"}
+{"text": "Ceza Muhakemesi Kanunu'na göre gözaltı süresi, yakalama yerine en yakın hâkim veya mahkemeye gönderilmesi için zorunlu süre hariç, yakalama anından itibaren kural olarak kaç saati geçemez? Yetmiş iki saat Yirmi dört saat On iki saat Kırk sekiz saat"}
+{"text": "Hukuk Muhakemeleri Kanunu'na göre genel yetkili mahkeme hangisidir? Sözleşmenin imzalandığı yer mahkemesi Davalının davanın açıldığı tarihteki yerleşim yeri mahkemesi Davacının yerleşim yeri mahkemesi Başkentteki mahkeme"}
+{"text": "Hukuk Muhakemeleri Kanunu'na göre taşınmaz üzerindeki ayni haklara ilişkin davalarda kesin yetkili mahkeme hangisidir? Davacının yerleşim yeri mahkemesi Tapu sicilinin merkezinin bulunduğu yer mahkemesi Taşınmazın bulunduğu yer mahkemesi Davalının yerleşim yeri mahkemesi"}
+{"text": "Hukuk Muhakemeleri Kanunu'na göre istinaf yoluna başvuru süresi kural olarak ne kadardır? Üç ay Bir hafta İki hafta Bir ay"}
+{"text": "İş Kanunu'na göre işi altı aydan az sürmüş işçi için bildirim (ihbar) süresi ne kadardır? İki hafta Dört hafta Altı hafta Bir hafta"}
+{"text": "İş Kanunu'na göre işi üç yıldan fazla sürmüş işçi için bildirim (ihbar) süresi ne kadardır? Dört hafta Altı hafta Sekiz hafta On iki hafta"}
+{"text": "İş Kanunu'na göre hizmet süresi bir yıldan beş yıla kadar (beş yıl dâhil) olan işçinin yıllık ücretli izin süresi en az kaç gündür? Yirmi gün On dört gün Yirmi altı gün On gün"}
+{"text": "İş Kanunu'na göre hizmet süresi on beş yıl ve daha fazla olan işçinin yıllık ücretli izin süresi en az kaç gündür? Yirmi altı gün Yirmi gün On dört gün Otuz gün"}
+{"text": "İş Kanunu'na göre genel bakımdan çalışma süresi haftada en çok kaç saattir? Elli saat Otuz yedi buçuk saat Kırk saat Kırk beş saat"}
+{"text": "İş Kanunu'na göre fazla çalışmanın her bir saati için verilecek ücret nasıl hesaplanır? Normal ücretle aynı tutarda Normal ücretin iki katıyla Normal çalışma ücretinin saat başına düşen miktarının yüzde elli yükseltilmesiyle Normal ücretin yüzde yirmi beş yükseltilmesiyle"}
+{"text": "İş Kanunu'na göre fazla çalışma süresinin toplamı bir yılda kaç saatten fazla olamaz? Yüz seksen saat Üç yüz altmış saat İki yüz yetmiş saat Yüz saat"}
+{"text": "İş Kanunu'na göre iş sözleşmesinde kararlaştırılan deneme süresi en çok ne kadar olabilir (toplu iş sözleşmeleri hariç)? İki ay Bir ay Dört ay Altı ay"}
+{"text": "İş Kanunu'na göre kaç yaşını doldurmamış çocukların çalıştırılması kural olarak yasaktır? On beş On iki On sekiz On dört"}
+{"text": "İş Kanunu'na göre iş güvencesi hükümlerinden yararlanmak için işyerinde en az kaç işçi çalışıyor olmalıdır? Yirmi Elli On Otuz"}
+{"text": "İş Kanunu'na göre işçilere yedi günlük bir zaman dilimi içinde kesintisiz en az ne kadar dinlenme (hafta tatili) verilmelidir? Otuz altı saat Yirmi dört saat On iki saat Kırk sekiz saat"}
+{"text": "İş Kanunu'na göre günlük çalışma süresi yedi buçuk saatten fazla olan işlerde verilmesi gereken ara dinlenme en az ne kadardır? İki saat Yarım saat On beş dakika Bir saat"}
+{"text": "Tüketicinin Korunması Hakkında Kanun'a göre mesafeli sözleşmelerde tüketicinin cayma hakkı süresi kaç gündür? Otuz gün Üç gün On dört gün Yedi gün"}
+{"text": "Tüketicinin Korunması Hakkında Kanun'a göre ayıplı mal durumunda aşağıdakilerden hangisi tüketicinin seçimlik hakları arasında yer almaz? Satış bedelinden indirim istemek Ücretsiz onarım istemek Sözleşmeden dönmek Malın bedelinin iki katının ödenmesini istemek"}
+{"text": "Tüketicinin Korunması Hakkında Kanun'a göre ayıplı maldan sorumluluk, daha uzun bir süre kararlaştırılmamışsa, malın teslimi tarihinden itibaren kaç yıllık zamanaşımına tabidir? On yıl Beş yıl İki yıl Bir yıl"}
+{"text": "Kişisel Verilerin Korunması Kanunu'na göre aşağıdakilerden hangisi özel nitelikli kişisel veri sayılır? Ad ve soyad E-posta adresi Sağlık verisi İkametgâh adresi"}
+{"text": "Kişisel Verilerin Korunması Kanunu'na göre veri sorumlusu, ilgili kişinin başvurusunu en geç kaç gün içinde sonuçlandırmalıdır? Otuz gün Altmış gün On beş gün Yedi gün"}
+{"text": "İdari Yargılama Usulü Kanunu'na göre, özel kanunlarda ayrı süre gösterilmeyen hâllerde idare mahkemelerinde dava açma süresi kaç gündür? On beş gün Altmış gün Otuz gün Doksan gün"}
+{"text": "İdari Yargılama Usulü Kanunu'na göre, özel kanunlarda ayrı süre gösterilmeyen hâllerde vergi mahkemelerinde dava açma süresi kaç gündür? Otuz gün Doksan gün On beş gün Altmış gün"}

@@ -1,0 +1,58 @@
+diff --git a/src/maxtext/models/deepseek.py b/src/maxtext/models/deepseek.py
+index 644bc197f..d332c3f5e 100644
+--- a/src/maxtext/models/deepseek.py
++++ b/src/maxtext/models/deepseek.py
+@@ -226,6 +226,35 @@ class DeepSeekGenericLayer(nnx.Module):
+ 
+   def _init_self_attention(self) -> None:
+     """Initializes the MLA self-attention submodule."""
++    # JIFRAF: attention_type != "mla" -> standart GQA (+ istege bagli QK-norm), DeepSeek MoE/dense iskeleti korunur.
++    self.uses_gqa = AttentionType(self.config.attention_type) != AttentionType.MLA
++    if self.uses_gqa:
++      from maxtext.layers.attentions import Attention  # pylint: disable=import-outside-toplevel
++
++      self.self_attention = Attention(
++          config=self.config,
++          num_query_heads=self.config.num_query_heads,
++          num_kv_heads=self.config.num_kv_heads,
++          head_dim=self.config.head_dim,
++          max_target_length=self.config.max_target_length,
++          max_prefill_predict_length=self.config.max_prefill_predict_length,
++          attention_kernel=self.config.attention,
++          inputs_q_shape=self.dummy_inputs_shape,
++          inputs_kv_shape=self.dummy_inputs_shape,
++          mesh=self.mesh,
++          dtype=self.config.dtype,
++          weight_dtype=self.config.weight_dtype,
++          dropout_rate=self.config.dropout_rate,
++          float32_qk_product=self.config.float32_qk_product,
++          float32_logits=self.config.float32_logits,
++          quant=self.quant,
++          kv_quant=quantizations.configure_kv_quant(self.config),
++          use_qk_norm=self.config.use_qk_norm,
++          query_pre_attn_scalar=self.config.head_dim**-0.5,
++          model_mode=self.model_mode,
++          rngs=self.rngs,
++      )
++      return
+     self.self_attention = attention_mla.MLA(
+         config=self.config,
+         num_query_heads=self.config.num_query_heads,
+@@ -300,6 +329,17 @@ class DeepSeekGenericLayer(nnx.Module):
+       layer_idx=None,
+   ):
+     """Executes the attention layer."""
++    if getattr(self, "uses_gqa", False):
++      attention_result, _ = self.self_attention(
++          x,
++          x,
++          decoder_positions,
++          decoder_segment_ids=decoder_segment_ids,
++          deterministic=deterministic,
++          model_mode=model_mode,
++          out_sharding=self.out_sharding,
++      )
++      return self.with_logical_constraint(attention_result), None
+     attention_result, _, new_indexer_state = self.self_attention(
+         x,
+         x,
