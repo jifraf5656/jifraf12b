@@ -9,6 +9,12 @@ Kod: `scripts/bellek_kucuk.py` (deney), `scripts/bellek_analiz.py` (özet + boot
 
 ## Özet
 
+- **TPU AOT derlemesi (15 Ara gece, bölüm 4):** istenen ayarlarla (hepsi bf16 + rastgele yuvarlama, Muon, FSDP 8,
+  remat full, sözlük döşeme 4) 12B v5e-8 için CPU'da gerçekten derlendi. Derleyici **sığmıyor** diyor: çip başı 16,43 GiB,
+  kullanılabilir 15,75 GiB. Fazlanın kaynağı Muon: optax Muon'u uzman matrislerinin Gram çarpımlarını (1280 x 1104 x 1104)
+  her çipte bölmeden kuruyor. **Sığdıran en küçük değişiklik:** `muon_type=maxtext_muon muon_use_all_to_all=true`
+  (aynı Muon, uzmanları çiplere dağıtarak ortogonalleştiriyor): 14,94 GiB, 0,81 GiB pay; pdb 2 ve 4 de sığıyor.
+  Küçük ikizde iki Muon 8 adımda aynı kaybı veriyor (en büyük fark 0,001, yazdırma yuvarlaması).
 - 146 GB iddiası doğru, ama MaxText'in varsayılan fp32 ayarı için (12 bayt/parametre). Faz 2 koşucusu zaten
   `mu_dtype=bfloat16` kullandığından bugünkü ayar 122 GB; yine de çip başına geçici bellekle 16 GiB'i aşıyor.
 - (a) bf16 + Muon: düz (en yakına) yuvarlamada güncellemelerin %94'ü kayboluyor ve kayıp referansın 0,028 bpb gerisinde
@@ -117,8 +123,8 @@ Okuma:
   ağırlıklara gradyan ve optimizer durumu oluşmaz. Bu yama yazılmadı ve denenmedi (burada JAX/TPU yok).
 
 ## 3. Ölçülemeyenler
-- TPU'da derleme yok: `train_compile.py` ile v5e-8 için AOT derleme yapılmadı (JAX ve MaxText bağımlılıkları kurulmadı).
-  Tablodaki geçici bellek kalemleri tahmindir; en büyük belirsizlik Muon Newton-Schulz geçicileri ve FSDP toplama.
+- ~~TPU'da derleme yok~~ (15 Ara gece: derlendi, bölüm 4). Bölüm 2'deki geçici bellek kalemleri tahmindir;
+  derleyicinin rakamları bölüm 4'te.
 - 12B'nin kendisi koşulmadı; küçük model 14,5M, bayt sözlüklü, CPU'da. bf16 yuvarlama kaybı lr x 0,2 / ağırlık RMS
   oranına bağlı; 12B'de ağırlık RMS'i farklı olacağı için oran doğrudan taşınmaz.
 - MaxText `qwen3_moe` bloğu ile JIFRAF mimarisi aynı değil: JIFRAF sigmoid router + kayıpsız denge bias'ı + her zaman
@@ -126,3 +132,77 @@ Okuma:
   için `shared_experts` ayarı kullanılmalı (qwen3.py'de destek var).
 - (b) yalnız uzmanlar zaten eğitilmişse anlamlı: dense'ten çoğaltılmış özdeş uzmanlar dondurulursa farklılaşamaz.
   Gerçek bir MoE tohumu (ör. reap-qwen3 dalındaki budanmış Qwen3-30B-A3B) gerekir.
+
+## 4. TPU AOT derlemesi (15 Ara gece)
+
+**Derleme gerçekten çalıştı.** Aşağıdaki rakamların hepsi XLA derleyicisinin kendi bellek analizinden
+(`compiled.memory_analysis()` ve TPU'nun `memory-usage-report` dökümü) geliyor; tahmin değil. Tek istisna v6e satırı,
+o da yalnız karşılaştırma için. Hepsi çip başına GiB.
+
+### Nasıl derlendi
+- MaxText `a652251` (15 Ara), `jax[tpu]` 0.12.1 + libtpu, Python 3.13, CPU'da `train_compile.py`,
+  `compile_topology=v5e-8`, tek dilim. v5e için derleyicinin kullanılabilir dediği HBM: **15,75 GiB** (16 GiB değil).
+- Faz 2 koşucusunun sabitlediği `4b5b24c` sürümünde `param_update_stochastic_rounding` ayarı yok; bu yüzden
+  `a652251` kullanıldı. 12B koşusunda sabitleme en az bu sürüme çekilmeli.
+- Mimari eşleme: MaxText'te GQA + ilk 4 katman yoğun + ortak uzman + sigmoid router (bias'lı) veren hazır bir blok yok.
+  `decoder_block=deepseek` (yoğun/MoE ayrımı, ortak uzman, `routed_score_func=sigmoid`, `routed_bias=true`) alındı ve
+  `attention_type=global` iken MLA yerine standart GQA + QK-norm kullanması için küçük bir yama yazıldı:
+  `scripts/aot/maxtext_deepseek_gqa.patch` (+40 satır, yalnız `models/deepseek.py`). Ortak uzman 2208 =
+  `shared_experts=2` x `moe_mlp_dim=1104` (tek SwiGLU, ara boyut 2208).
+- Parametre sayısı 12.665.292.544 (bölüm 2'deki 12,665B ile aynı). Durum (ağırlık + Muon mu + gömme ve lm_head için
+  Adam nu, hepsi bf16) soyut şekillerden 6,08 GiB/çip (`aot_12b/durum_taban.json`); derleyicinin argüman boyutu 6,31 GiB.
+  Aradaki ~0,23 GiB büyük olasılıkla 1104'ün 128'in katı olmamasından gelen dolgulu yerleşim; doğrulanmadı.
+- Betik: `scripts/aot/aot_12b.py` (ayarlar dosyanın başında). Her koşunun günlüğü ve sonucu `raporlar/aot_12b/`.
+
+### Sonuçlar (v5e-8, tümü pdb 1, 2048 bağlam)
+| Koşu | Fark (istenenin üstüne) | Sonuç | Argüman | Geçici | Toplam |
+|---|---|---|---|---|---|
+| taban | yok (istenen ayarlar) | **sığmıyor** | | | 16,43 |
+| tile16 | `num_vocab_tiling=16` | sığmıyor | | | 16,43 |
+| seq1024 | `max_target_length=1024` | sığmıyor | | | 16,43 |
+| router_adam | `muon_include_routers=false` | sığmıyor | | | 16,43 |
+| mxmuon | `muon_type=maxtext_muon` | sığmıyor | | | 18,56 |
+| opt_host | `optimizer_memory_host_offload=true` | sığmıyor | | | 18,85 |
+| **mxmuon_a2a** | `muon_type=maxtext_muon muon_use_all_to_all=true` | **sığıyor** | 6,31 | 8,63 | **14,94** |
+| mxmuon_a2a_pdb2 | + `per_device_batch_size=2` | sığıyor | 6,31 | 8,63 | 14,94 |
+| mxmuon_a2a_pdb4 | + `per_device_batch_size=4` | sığıyor | 6,31 | 8,47 | 14,78 |
+| ep8 | `ici_fsdp_parallelism=1 ici_expert_parallelism=8` | sığıyor | 6,10 | 8,69 | 14,79 |
+| taban_v6e | yok, ama `v6e-8` (32 GiB) | derlendi | 6,31 | 8,26 | 14,56 |
+
+Sığmayanlarda toplam, derleyicinin hata iletisindeki rakam (`HLO temporaries (16.43G) exceeds available HBM (15.75G)`;
+bu rakam argümanları da içeriyor). Sığanlarda toplam = argüman + geçici (çıktı argümanla aynı yeri kullanıyor);
+üretilen kod ayrıca ~0,1 GiB.
+
+### Taban neden sığmıyor
+`aot_12b/v5e_taban_bellek_raporu.txt` en büyük kalemleri gösteriyor:
+- **3,03 GiB:** 6 adet `bf16[1280,1104,1104]`, yani 64 uzman x 20 MoE katmanının Muon Newton-Schulz Gram matrisleri.
+  optax Muon'u bunları FSDP'ye bölmeden her çipte tam kuruyor.
+- Çok sayıda 900 MiB'lık `bf16[1280,1104,320]` ve `bf16[64,20,320,1104]` ara tamponu (yine Muon adımı).
+- 742 MiB `bf16[2560,151936]` (lm_head toplanmış hali) ve `f32[320,151936]` logit parçaları.
+
+Yani zirve, aktivasyonlarda değil **optimizer adımında**. Bu yüzden sözlük döşemesini artırmak, bağlamı kısaltmak ya da
+router'ları Muon dışına almak hiçbir şeyi değiştirmiyor (hepsi 16,43). Optimizer'ı ana belleğe almak ise daha kötü (18,85).
+
+### Sığdıran en küçük değişiklik
+**`muon_type=maxtext_muon` + `muon_use_all_to_all=true`.** İstenen ayarların hiçbiri değişmiyor (bf16, rastgele yuvarlama,
+Muon, FSDP 8, remat full, döşeme 4); yalnız Muon'un MaxText'teki bölünmüş uygulaması seçiliyor. Uzman matrisleri
+ortogonalleştirmeden önce all-to-all ile çiplere dağıtılıyor: Gram matrisleri çip başına `[160,1104,1104]` (388 MiB).
+Sonuç 14,94 GiB, **0,81 GiB pay**. pdb 2 ve 4 de sığıyor (zirve yine optimizer adımı).
+Tek başına `maxtext_muon` (all-to-all olmadan) daha kötü: 18,56.
+
+Aynı matematik mi: `scripts/aot/muon_esdeger.py` küçük ikizi (aynı blok, 8 sahte CPU cihazı, FSDP 8, fp32) iki Muon ile
+8 adım eğitiyor. Kayıplar optax `[8.81, 7.045, 5.617, 4.455, 3.583, 3.024, 2.701, 2.532]`, maxtext+a2a
+`[8.81, 7.045, 5.617, 4.455, 3.584, 3.023, 2.701, 2.533]`; en büyük fark 0,001 (`aot_12b/muon_esdeger.json`).
+İkisi de aynı Newton-Schulz katsayılarını (3.4445, -4.7750, 2.0315; 5 adım), Nesterov'u ve aynı ölçeklemeyi kullanıyor.
+Bu küçük koşu GQA yamasının ileri ve geri geçişte çalıştığını da gösteriyor.
+
+Alternatif: `ep8` (FSDP yerine 8 yollu uzman paralelliği) de sığıyor (14,79), ama istenen `ici_fsdp_parallelism=8`
+ayarını değiştirdiği için ikinci seçenek.
+
+### Dikkat
+- Rastgele yuvarlama, uzman tensörleri boyutunda `u32` rastgele bit tamponu açıyor (sığan ayarda en büyük kalem
+  `u32[64,20,1104,320]`, 1,76 GiB). Pay daralırsa ilk bakılacak yer burası.
+- v6e satırı yalnız karşılaştırma: derleyici v6e'de farklı zamanlıyor, v5e'nin sığıp sığmadığını göstermez.
+- Gerçek TPU'da koşulmadı. Derleyicinin bellek analizi çalışma zamanı parçalanmasını ve XLA dışı tamponları kapsamıyor;
+  0,81 GiB pay bunlar için.
+- Mimari, JIFRAF'ın PyTorch tanımıyla şekil olarak eşleşiyor ama ağırlık aktarımı ve sayısal eşdeğerlik denenmedi.
