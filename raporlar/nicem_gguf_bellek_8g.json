@@ -1,0 +1,532 @@
+[
+ {
+  "donus": 0,
+  "tepe_rss_mb": 1225.2,
+  "cgroup_tepe_mb": 548.4,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "bench": [
+   {
+    "model_type": "jifraf 0.6B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 703463424,
+    "model_n_params": 571539456,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 240.363458,
+    "stddev_ts": 6.466794
+   },
+   {
+    "model_type": "jifraf 0.6B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 703463424,
+    "model_n_params": 571539456,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 30.8788,
+    "stddev_ts": 11.463176
+   },
+   {
+    "model_type": "jifraf 0.6B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 703463424,
+    "model_n_params": 571539456,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 2048,
+    "avg_ts": 157.48543,
+    "stddev_ts": 1.501566
+   },
+   {
+    "model_type": "jifraf 0.6B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 703463424,
+    "model_n_params": 571539456,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 2048,
+    "avg_ts": 19.734306,
+    "stddev_ts": 0.639684
+   }
+  ],
+  "model": "yogun2b.gguf",
+  "yukleme": "mmap",
+  "sinir": "8G",
+  "komut": "/home/claude/llama.cpp/build/bin/llama-bench -m yogun2b.gguf -t 4 -lm mmap -o json -p 512 -n 128 -d 0,2048 -r 3"
+ },
+ {
+  "donus": 0,
+  "tepe_rss_mb": 1225.0,
+  "cgroup_tepe_mb": 1220.0,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "bench": [
+   {
+    "model_type": "jifraf 0.6B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 703463424,
+    "model_n_params": 571539456,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 242.869984,
+    "stddev_ts": 0.311364
+   },
+   {
+    "model_type": "jifraf 0.6B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 703463424,
+    "model_n_params": 571539456,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 41.027753,
+    "stddev_ts": 0.057873
+   },
+   {
+    "model_type": "jifraf 0.6B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 703463424,
+    "model_n_params": 571539456,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 2048,
+    "avg_ts": 149.04153,
+    "stddev_ts": 3.363657
+   },
+   {
+    "model_type": "jifraf 0.6B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 703463424,
+    "model_n_params": 571539456,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 2048,
+    "avg_ts": 19.471294,
+    "stddev_ts": 0.395248
+   }
+  ],
+  "model": "yogun2b.gguf",
+  "yukleme": "none",
+  "sinir": "8G",
+  "komut": "/home/claude/llama.cpp/build/bin/llama-bench -m yogun2b.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3"
+ },
+ {
+  "donus": 0,
+  "tepe_rss_mb": 1525.2,
+  "cgroup_tepe_mb": 1522.5,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "bench": [
+   {
+    "model_type": "jifraf 0.6B Q4_0",
+    "model_size": 772276224,
+    "model_n_params": 571539456,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 640.266456,
+    "stddev_ts": 23.158755
+   },
+   {
+    "model_type": "jifraf 0.6B Q4_0",
+    "model_size": 772276224,
+    "model_n_params": 571539456,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 71.592053,
+    "stddev_ts": 2.15052
+   },
+   {
+    "model_type": "jifraf 0.6B Q4_0",
+    "model_size": 772276224,
+    "model_n_params": 571539456,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 2048,
+    "avg_ts": 246.00562,
+    "stddev_ts": 10.664845
+   },
+   {
+    "model_type": "jifraf 0.6B Q4_0",
+    "model_size": 772276224,
+    "model_n_params": 571539456,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 2048,
+    "avg_ts": 22.519045,
+    "stddev_ts": 0.851097
+   }
+  ],
+  "model": "yogun2b_q4_0.gguf",
+  "yukleme": "mmap",
+  "sinir": "8G",
+  "komut": "/home/claude/llama.cpp/build/bin/llama-bench -m yogun2b_q4_0.gguf -t 4 -lm mmap -o json -p 512 -n 128 -d 0,2048 -r 3"
+ },
+ {
+  "donus": 0,
+  "tepe_rss_mb": 1290.8,
+  "cgroup_tepe_mb": 1569.9,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "bench": [
+   {
+    "model_type": "jifraf 0.6B Q4_0",
+    "model_size": 772276224,
+    "model_n_params": 571539456,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 689.8841,
+    "stddev_ts": 16.052313
+   },
+   {
+    "model_type": "jifraf 0.6B Q4_0",
+    "model_size": 772276224,
+    "model_n_params": 571539456,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 73.949878,
+    "stddev_ts": 5.697176
+   },
+   {
+    "model_type": "jifraf 0.6B Q4_0",
+    "model_size": 772276224,
+    "model_n_params": 571539456,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 2048,
+    "avg_ts": 261.10746,
+    "stddev_ts": 6.323405
+   },
+   {
+    "model_type": "jifraf 0.6B Q4_0",
+    "model_size": 772276224,
+    "model_n_params": 571539456,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 2048,
+    "avg_ts": 21.603174,
+    "stddev_ts": 0.945722
+   }
+  ],
+  "model": "yogun2b_q4_0.gguf",
+  "yukleme": "none",
+  "sinir": "8G",
+  "komut": "/home/claude/llama.cpp/build/bin/llama-bench -m yogun2b_q4_0.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3"
+ },
+ {
+  "donus": 0,
+  "tepe_rss_mb": 1967.1,
+  "cgroup_tepe_mb": 1963.8,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "bench": [
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1462246400,
+    "model_n_params": 2423064320,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 224.558845,
+    "stddev_ts": 3.200899
+   },
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1462246400,
+    "model_n_params": 2423064320,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 39.100834,
+    "stddev_ts": 1.073882
+   },
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1462246400,
+    "model_n_params": 2423064320,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 2048,
+    "avg_ts": 144.969204,
+    "stddev_ts": 5.950204
+   },
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1462246400,
+    "model_n_params": 2423064320,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 2048,
+    "avg_ts": 18.840362,
+    "stddev_ts": 0.081657
+   }
+  ],
+  "model": "moe2b.gguf",
+  "yukleme": "mmap",
+  "sinir": "8G",
+  "komut": "/home/claude/llama.cpp/build/bin/llama-bench -m moe2b.gguf -t 4 -lm mmap -o json -p 512 -n 128 -d 0,2048 -r 3"
+ },
+ {
+  "donus": 0,
+  "tepe_rss_mb": 1966.8,
+  "cgroup_tepe_mb": 2179.5,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "bench": [
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1462246400,
+    "model_n_params": 2423064320,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 223.876794,
+    "stddev_ts": 0.442601
+   },
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1462246400,
+    "model_n_params": 2423064320,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 39.139427,
+    "stddev_ts": 0.537042
+   },
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1462246400,
+    "model_n_params": 2423064320,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 2048,
+    "avg_ts": 145.270952,
+    "stddev_ts": 1.087331
+   },
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1462246400,
+    "model_n_params": 2423064320,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 2048,
+    "avg_ts": 19.428963,
+    "stddev_ts": 0.725987
+   }
+  ],
+  "model": "moe2b.gguf",
+  "yukleme": "none",
+  "sinir": "8G",
+  "komut": "/home/claude/llama.cpp/build/bin/llama-bench -m moe2b.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3"
+ },
+ {
+  "donus": 0,
+  "tepe_rss_mb": 3523.3,
+  "cgroup_tepe_mb": 3536.6,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "bench": [
+   {
+    "model_type": "jifraf ?B Q4_0",
+    "model_size": 1820072960,
+    "model_n_params": 2423064320,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 323.91432,
+    "stddev_ts": 7.189251
+   },
+   {
+    "model_type": "jifraf ?B Q4_0",
+    "model_size": 1820072960,
+    "model_n_params": 2423064320,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 54.216471,
+    "stddev_ts": 0.847866
+   },
+   {
+    "model_type": "jifraf ?B Q4_0",
+    "model_size": 1820072960,
+    "model_n_params": 2423064320,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 2048,
+    "avg_ts": 185.13314,
+    "stddev_ts": 1.905702
+   },
+   {
+    "model_type": "jifraf ?B Q4_0",
+    "model_size": 1820072960,
+    "model_n_params": 2423064320,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 2048,
+    "avg_ts": 20.460627,
+    "stddev_ts": 1.22475
+   }
+  ],
+  "model": "moe2b_q4_0.gguf",
+  "yukleme": "mmap",
+  "sinir": "8G",
+  "komut": "/home/claude/llama.cpp/build/bin/llama-bench -m moe2b_q4_0.gguf -t 4 -lm mmap -o json -p 512 -n 128 -d 0,2048 -r 3"
+ },
+ {
+  "donus": 0,
+  "tepe_rss_mb": 2308.0,
+  "cgroup_tepe_mb": 3588.7,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "bench": [
+   {
+    "model_type": "jifraf ?B Q4_0",
+    "model_size": 1820072960,
+    "model_n_params": 2423064320,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 308.461987,
+    "stddev_ts": 2.226664
+   },
+   {
+    "model_type": "jifraf ?B Q4_0",
+    "model_size": 1820072960,
+    "model_n_params": 2423064320,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 53.486534,
+    "stddev_ts": 2.166592
+   },
+   {
+    "model_type": "jifraf ?B Q4_0",
+    "model_size": 1820072960,
+    "model_n_params": 2423064320,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 2048,
+    "avg_ts": 183.598435,
+    "stddev_ts": 0.957438
+   },
+   {
+    "model_type": "jifraf ?B Q4_0",
+    "model_size": 1820072960,
+    "model_n_params": 2423064320,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 2048,
+    "avg_ts": 20.211684,
+    "stddev_ts": 0.871878
+   }
+  ],
+  "model": "moe2b_q4_0.gguf",
+  "yukleme": "none",
+  "sinir": "8G",
+  "komut": "/home/claude/llama.cpp/build/bin/llama-bench -m moe2b_q4_0.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3"
+ },
+ {
+  "donus": 0,
+  "tepe_rss_mb": 1694.6,
+  "cgroup_tepe_mb": 1691.6,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "bench": [
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1613239552,
+    "model_n_params": 2508858688,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 319.684532,
+    "stddev_ts": 1.85696
+   },
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1613239552,
+    "model_n_params": 2508858688,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 47.2923,
+    "stddev_ts": 2.366657
+   },
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1613239552,
+    "model_n_params": 2508858688,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 2048,
+    "avg_ts": 240.39279,
+    "stddev_ts": 2.000894
+   },
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1613239552,
+    "model_n_params": 2508858688,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 2048,
+    "avg_ts": 45.078181,
+    "stddev_ts": 0.567574
+   }
+  ],
+  "model": "twin2b.gguf",
+  "yukleme": "mmap",
+  "sinir": "8G",
+  "komut": "/home/claude/llama.cpp/build/bin/llama-bench -m twin2b.gguf -t 4 -lm mmap -o json -p 512 -n 128 -d 0,2048 -r 3"
+ },
+ {
+  "donus": 0,
+  "tepe_rss_mb": 1694.4,
+  "cgroup_tepe_mb": 2497.1,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "bench": [
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1613239552,
+    "model_n_params": 2508858688,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 321.512529,
+    "stddev_ts": 3.312184
+   },
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1613239552,
+    "model_n_params": 2508858688,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 44.894704,
+    "stddev_ts": 1.549314
+   },
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1613239552,
+    "model_n_params": 2508858688,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 2048,
+    "avg_ts": 245.452983,
+    "stddev_ts": 3.340369
+   },
+   {
+    "model_type": "jifraf ?B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 1613239552,
+    "model_n_params": 2508858688,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 2048,
+    "avg_ts": 41.933147,
+    "stddev_ts": 0.296202
+   }
+  ],
+  "model": "twin2b.gguf",
+  "yukleme": "none",
+  "sinir": "8G",
+  "komut": "/home/claude/llama.cpp/build/bin/llama-bench -m twin2b.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3"
+ }
+]

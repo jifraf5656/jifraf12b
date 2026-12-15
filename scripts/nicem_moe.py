@@ -70,12 +70,15 @@ class QBank(nn.Module):
     """Nicemlenmiş uzman bankası. w1, w3: (E, H, D), w2: (E, D, H) Linear düzeninde (döndürülmüş ve çözülmüş).
     nic[e] False olan uzman tam duyarlık yolundan geçer (döndürme yok, A8 yok): seçili uzman deneyleri için."""
 
-    def __init__(self, w1, w3, w2, b1: int, b2: int, abit: int, nic: torch.Tensor | None = None):
+    def __init__(self, w1, w3, w2, b1: int, b2: int, abit: int, nic: torch.Tensor | None = None, kod: dict | None = None):
         super().__init__()
         self.E = w1.shape[0]
         self.register_buffer("w1", w1.contiguous())
         self.register_buffer("w3", w3.contiguous())
         self.register_buffer("w2", w2.contiguous())
+        # kod: {"s1","z1","s3","z3","s2","z2"} -> (E, satır, G, 1) ızgara (GGUF dışa aktarımı için); nic=False uzmanda anlamsız
+        for k, v in (kod or {}).items():
+            self.register_buffer(k, v.contiguous())
         self.b1, self.b2, self.abit = b1, b2, abit
         self.register_buffer("nic", torch.ones(self.E, dtype=torch.bool) if nic is None else nic.clone())
         self.qat_alpha, self.group = 0.0, 0
@@ -121,6 +124,23 @@ def _rtn_mat(W: torch.Tensor, bit: int, blok: int) -> torch.Tensor:
     return w_nicem(W, bit, 64 if bit <= 2 else 128) if bit < 16 else W
 
 
+def _rtn_kod(W: torch.Tensor, bit: int, blok: int):
+    """_rtn_mat ile aynı sonuç + ızgara: (Q, S, Z), S/Z (o, G, 1). w_nicem ile aynı MSE kırpma seçimi."""
+    if blok:
+        W = fwht(W, blok)
+    grup = 64 if bit <= 2 else 128
+    S, Z = ng.grup_param_tum(W, bit, grup)
+    o, n = W.shape
+    g = W.reshape(o, n // grup, grup)
+    Q = ((torch.clamp(torch.round(g / S) + Z, 0, 2 ** bit - 1) - Z) * S).reshape(o, n)
+    return Q, S, Z
+
+
+def _bos_kod(E, o, n, bit):
+    G = n // (64 if bit <= 2 else 128)
+    return torch.zeros(E, o, G, 1), torch.zeros(E, o, G, 1)
+
+
 @torch.no_grad()
 def banka_rtn(bank, konf, nic: torch.Tensor | None = None) -> QBank:
     """nicem2b.uygula'nın bankadaki karşılığı (her uzman matrisi ayrı QLin gibi)."""
@@ -128,11 +148,22 @@ def banka_rtn(bank, konf, nic: torch.Tensor | None = None) -> QBank:
     D, H = w1.shape[2], w1.shape[1]
     b1, b2 = ng.qblok(D, konf[3]), ng.qblok(H, konf[3])
     nic = torch.ones(w1.shape[0], dtype=torch.bool) if nic is None else nic
-    for e in range(w1.shape[0]):
+    E = w1.shape[0]
+    kod = {}
+    if konf[1] < 16:
+        kod["s1"], kod["z1"] = _bos_kod(E, H, D, konf[1])
+        kod["s3"], kod["z3"] = _bos_kod(E, H, D, konf[1])
+        kod["s2"], kod["z2"] = _bos_kod(E, D, H, konf[1])
+    for e in range(E):
         if nic[e]:
-            w1[e], w3[e] = _rtn_mat(w1[e], konf[1], b1), _rtn_mat(w3[e], konf[1], b1)
-            w2[e] = _rtn_mat(w2[e], konf[1], b2)
-    return QBank(w1, w3, w2, b1, b2, konf[2], nic)
+            if konf[1] < 16:
+                w1[e], kod["s1"][e], kod["z1"][e] = _rtn_kod(w1[e], konf[1], b1)
+                w3[e], kod["s3"][e], kod["z3"][e] = _rtn_kod(w3[e], konf[1], b1)
+                w2[e], kod["s2"][e], kod["z2"][e] = _rtn_kod(w2[e], konf[1], b2)
+            else:
+                w1[e], w3[e] = _rtn_mat(w1[e], konf[1], b1), _rtn_mat(w3[e], konf[1], b1)
+                w2[e] = _rtn_mat(w2[e], konf[1], b2)
+    return QBank(w1, w3, w2, b1, b2, konf[2], nic, kod)
 
 
 def _bos_mu(lin: nn.Linear) -> bool:
@@ -277,8 +308,14 @@ def _lineer_bitir(durum, konf, damp):
 
 
 def _gptq_mat(W, H, bit, damp):
+    return _gptq_kod(W, H, bit, damp)[0]
+
+
+def _gptq_kod(W, H, bit, damp):
+    """(Q, S, Z): GPTQ sonucu ve ızgarası."""
     grup = 64 if bit <= 2 else 128
-    return ng.gptq(W, H, bit, grup, damp=damp)[0]
+    Q, S, Z, _ = ng.gptq(W, H, bit, grup, damp=damp)
+    return Q, S, Z
 
 
 @torch.no_grad()
@@ -329,6 +366,10 @@ def _banka_w13(blk, h, konf, yontem, lam, genislet, damp, nic, ileri, lin_asama=
 
     w1, w3, w2 = _lin_w(bank)
     b2 = ng.qblok(H, konf[3])
+    kod = {}
+    kod["s1"], kod["z1"] = _bos_kod(E, H, D, konf[1])
+    kod["s3"], kod["z3"] = _bos_kod(E, H, D, konf[1])
+    kod["s2"], kod["z2"] = _bos_kod(E, D, H, konf[1])
     kaynak = []
     for e in range(E):
         if not nic[e]:
@@ -336,17 +377,17 @@ def _banka_w13(blk, h, konf, yontem, lam, genislet, damp, nic, ileri, lin_asama=
             continue
         Hf, nf = (Hg[e], int(ng_[e])) if genislet else (ort["H"], ort["n"])
         He, kay = _buz(Hr[e], int(n[e]), Hf, nf, lam * D, yontem)
-        for W in (w1, w3):
+        for W, ks in ((w1, "1"), (w3, "3")):
             if He is None:                       # rota ve hiç token yok: GPTQ uzmanı silerdi -> RTN
-                W[e] = _rtn_mat(W[e], konf[1], b1)
+                W[e], kod["s" + ks][e], kod["z" + ks][e] = _rtn_kod(W[e], konf[1], b1)
             else:
-                W[e] = _gptq_mat(fwht(W[e], b1) if b1 else W[e], He, konf[1], damp)
+                W[e], kod["s" + ks][e], kod["z" + ks][e] = _gptq_kod(fwht(W[e], b1) if b1 else W[e], He, konf[1], damp)
         kaynak.append(kay if He is not None else "rtn")
     # w2 şimdilik döndürülmüş tam duyarlık (A8 girdisiyle); _banka_w2 nicemler
     for e in range(E):
         if nic[e] and b2:
             w2[e] = fwht(w2[e], b2)
-    ffn.experts = QBank(w1, w3, w2, b1, b2, konf[2], nic)
+    ffn.experts = QBank(w1, w3, w2, b1, b2, konf[2], nic, kod)
     ffn._kaynak_bank = bank                     # w2'nin özgün (döndürülmemiş) hali için
     return {"n": n.tolist(), "kaynak": kaynak}
 
@@ -402,10 +443,10 @@ def _banka_w2(blk, h, konf, yontem, lam, zorla_n, genislet, damp, nic, ileri, N_
             continue
         He, kay = _buz(Hr[e], int(n[e]), Hf[e] if zorla_gerek else None, int(nf[e]), lam * H, yontem)
         if He is None:
-            qb.w2[e] = _rtn_mat(w2[e], konf[1], b2)
+            qb.w2[e], qb.s2[e], qb.z2[e] = _rtn_kod(w2[e], konf[1], b2)
             kaynak.append("rtn")
         else:
-            qb.w2[e] = _gptq_mat(fwht(w2[e], b2) if b2 else w2[e], He, konf[1], damp)
+            qb.w2[e], qb.s2[e], qb.z2[e] = _gptq_kod(fwht(w2[e], b2) if b2 else w2[e], He, konf[1], damp)
             kaynak.append(kay)
     return {"n": n.tolist(), "kaynak": kaynak}
 

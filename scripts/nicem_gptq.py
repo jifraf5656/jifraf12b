@@ -254,10 +254,14 @@ class QLinQAT(nn.Module):
 
     @torch.no_grad()
     def don(self) -> QLin:
-        q = QLin.__new__(QLin)
+        # QLinG olarak döner: ızgara (s, z) saklanır (GGUF dışa aktarımı tam sayı kodlarını buradan geri kurar)
+        q = QLinG.__new__(QLinG)
         nn.Module.__init__(q)
         q.blok, q.abit = self.blok, self.abit
         q.register_buffer("w", self.wq().detach().clone())
+        q.register_buffer("s", self.s.detach().clone())
+        q.register_buffer("z", self.z.detach().clone())
+        q.bit, q.grup = self.bit, self.grup
         return q
 
 
