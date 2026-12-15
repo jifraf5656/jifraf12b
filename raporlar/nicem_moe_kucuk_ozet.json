@@ -1,0 +1,573 @@
+{
+ "aciklama": "nicem_moe_kucuk.py: 6 katman, d 256, 64 uzman x 128, top-8, banka düzenli; CPU. dengeli: --oncelik 0.5 --bias-hiz 1e-3; dengesiz: --oncelik 0.1 --bias-hiz 0 (yalnız aux kaybı). bpb farkları eşleşik, 95% önyükleme aralığı.",
+ "dengeli": {
+  "upcycle": {
+   "esdeger_max_dlogit": 1.0013580322265625e-05,
+   "adim0_izleme_bpb": 2.1307142154053924,
+   "moe_egitim": {
+    "en_iyi_izleme_bpb": 2.0664303681832408,
+    "son_izleme_bpb": 2.178859038687927,
+    "kullanilan": "son"
+   }
+  },
+  "kalib": {
+   "kalib_token": 32768,
+   "atama_uzman_basi_ort": 4096.0,
+   "uzman_basi_min_medyan_max": [
+    3239,
+    4074,
+    5705
+   ],
+   "n<H(128)": 0,
+   "n<D(256)": 0,
+   "n=0": 0,
+   "olu(pay<0.1/E)": 0,
+   "toplam_uzman": 384,
+   "katman_basi_n<D": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "bpb": {
+   "fp": {
+    "bpb": 2.303,
+    "sn": 6
+   },
+   "W3A8_H": {
+    "bpb": 2.3202,
+    "d_bpb": 0.0173,
+    "d_bpb_aralik95": [
+     0.0066,
+     0.028
+    ],
+    "sn": 19
+   },
+   "W3A8_H_GPTQ_ROTA": {
+    "bpb": 2.2994,
+    "d_bpb": -0.0035,
+    "d_bpb_aralik95": [
+     -0.0108,
+     0.0035
+    ],
+    "d_W3A8_H": -0.0208,
+    "d_W3A8_H_aralik95": [
+     -0.0316,
+     -0.0101
+    ],
+    "sn": 84
+   },
+   "W3A8_H_GPTQ_PAYLAS": {
+    "bpb": 2.2986,
+    "d_bpb": -0.0044,
+    "d_bpb_aralik95": [
+     -0.0117,
+     0.0034
+    ],
+    "d_W3A8_H": -0.0217,
+    "d_W3A8_H_aralik95": [
+     -0.0321,
+     -0.0115
+    ],
+    "d_W3A8_H_GPTQ_ROTA": -0.0009,
+    "d_W3A8_H_GPTQ_ROTA_aralik95": [
+     -0.0063,
+     0.0046
+    ],
+    "sn": 89
+   },
+   "S_RTN": {
+    "bpb": 2.303,
+    "d_bpb": -0.0,
+    "d_bpb_aralik95": [
+     -0.0,
+     0.0
+    ],
+    "sn": 6
+   },
+   "S_GPTQ_ROTA": {
+    "bpb": 2.303,
+    "d_bpb": -0.0,
+    "d_bpb_aralik95": [
+     -0.0,
+     0.0
+    ],
+    "d_S_RTN": 0.0,
+    "d_S_RTN_aralik95": [
+     0.0,
+     0.0
+    ],
+    "sn": 20
+   },
+   "S_GPTQ_PAYLAS": {
+    "bpb": 2.303,
+    "d_bpb": -0.0,
+    "d_bpb_aralik95": [
+     -0.0,
+     0.0
+    ],
+    "d_S_RTN": 0.0,
+    "d_S_RTN_aralik95": [
+     0.0,
+     0.0
+    ],
+    "d_S_GPTQ_ROTA": 0.0,
+    "d_S_GPTQ_ROTA_aralik95": [
+     0.0,
+     0.0
+    ],
+    "sn": 17
+   }
+  },
+  "uzman_hata": {
+   "W3A8_H": {
+    "n=0": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "0<n<H": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "H<=n<D": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "D<=n<4D": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "n>=4D": {
+     "uzman": 384,
+     "deger_token": 1277952,
+     "hata_ort": 0.04347,
+     "hata_tok_agirlikli": 0.04349
+    }
+   },
+   "W3A8_H_GPTQ_ROTA": {
+    "n=0": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "0<n<H": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "H<=n<D": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "D<=n<4D": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "n>=4D": {
+     "uzman": 384,
+     "deger_token": 1277952,
+     "hata_ort": 0.01251,
+     "hata_tok_agirlikli": 0.01255
+    }
+   },
+   "W3A8_H_GPTQ_PAYLAS": {
+    "n=0": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "0<n<H": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "H<=n<D": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "D<=n<4D": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "n>=4D": {
+     "uzman": 384,
+     "deger_token": 1277952,
+     "hata_ort": 0.01251,
+     "hata_tok_agirlikli": 0.01254
+    }
+   },
+   "W3A8_H_GPTQ_ZORLA": {
+    "n=0": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "0<n<H": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "H<=n<D": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "D<=n<4D": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "n>=4D": {
+     "uzman": 384,
+     "deger_token": 1277952,
+     "hata_ort": 0.01702,
+     "hata_tok_agirlikli": 0.01704
+    }
+   }
+  }
+ },
+ "dengesiz": {
+  "upcycle": {
+   "esdeger_max_dlogit": 1.0013580322265625e-05,
+   "adim0_izleme_bpb": 2.2200179266924143,
+   "moe_egitim": {
+    "en_iyi_izleme_bpb": 2.078158037128227,
+    "son_izleme_bpb": 2.2838585746232924,
+    "kullanilan": "son"
+   }
+  },
+  "kalib": {
+   "kalib_token": 32768,
+   "atama_uzman_basi_ort": 4096.0,
+   "uzman_basi_min_medyan_max": [
+    3,
+    1784,
+    32428
+   ],
+   "n<H(128)": 49,
+   "n<D(256)": 68,
+   "n=0": 0,
+   "olu(pay<0.1/E)": 91,
+   "toplam_uzman": 384,
+   "katman_basi_n<D": [
+    40,
+    17,
+    6,
+    2,
+    1,
+    2
+   ]
+  },
+  "bpb": {
+   "fp": {
+    "bpb": 2.4085,
+    "sn": 6
+   },
+   "W3A8_H": {
+    "bpb": 2.4289,
+    "d_bpb": 0.0204,
+    "d_bpb_aralik95": [
+     0.0102,
+     0.0314
+    ],
+    "sn": 18
+   },
+   "W3A8_H_GPTQ_ROTA": {
+    "bpb": 2.4054,
+    "d_bpb": -0.0031,
+    "d_bpb_aralik95": [
+     -0.0097,
+     0.0035
+    ],
+    "d_W3A8_H": -0.0235,
+    "d_W3A8_H_aralik95": [
+     -0.0341,
+     -0.013
+    ],
+    "sn": 80
+   },
+   "W3A8_H_GPTQ_PAYLAS": {
+    "bpb": 2.4048,
+    "d_bpb": -0.0037,
+    "d_bpb_aralik95": [
+     -0.0111,
+     0.0045
+    ],
+    "d_W3A8_H": -0.0241,
+    "d_W3A8_H_aralik95": [
+     -0.0341,
+     -0.0137
+    ],
+    "d_W3A8_H_GPTQ_ROTA": -0.0006,
+    "d_W3A8_H_GPTQ_ROTA_aralik95": [
+     -0.007,
+     0.006
+    ],
+    "sn": 87
+   },
+   "S_RTN": {
+    "bpb": 2.4086,
+    "d_bpb": 0.0001,
+    "d_bpb_aralik95": [
+     -0.0019,
+     0.0021
+    ],
+    "sn": 6
+   },
+   "S_GPTQ_ROTA": {
+    "bpb": 2.4076,
+    "d_bpb": -0.0009,
+    "d_bpb_aralik95": [
+     -0.0022,
+     0.0004
+    ],
+    "d_S_RTN": -0.001,
+    "d_S_RTN_aralik95": [
+     -0.003,
+     0.0009
+    ],
+    "sn": 21
+   },
+   "S_GPTQ_PAYLAS": {
+    "bpb": 2.4085,
+    "d_bpb": -0.0,
+    "d_bpb_aralik95": [
+     -0.0013,
+     0.0013
+    ],
+    "d_S_RTN": -0.0001,
+    "d_S_RTN_aralik95": [
+     -0.0021,
+     0.0018
+    ],
+    "d_S_GPTQ_ROTA": 0.0009,
+    "d_S_GPTQ_ROTA_aralik95": [
+     -0.0006,
+     0.0022
+    ],
+    "sn": 24
+   }
+  },
+  "uzman_hata": {
+   "W3A8_H": {
+    "n=0": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "0<n<H": {
+     "uzman": 49,
+     "deger_token": 2302,
+     "hata_ort": 0.03912,
+     "hata_tok_agirlikli": 0.03943
+    },
+    "H<=n<D": {
+     "uzman": 19,
+     "deger_token": 2755,
+     "hata_ort": 0.04358,
+     "hata_tok_agirlikli": 0.04342
+    },
+    "D<=n<4D": {
+     "uzman": 62,
+     "deger_token": 29295,
+     "hata_ort": 0.04526,
+     "hata_tok_agirlikli": 0.04557
+    },
+    "n>=4D": {
+     "uzman": 254,
+     "deger_token": 1243600,
+     "hata_ort": 0.04555,
+     "hata_tok_agirlikli": 0.04196
+    }
+   },
+   "W3A8_H_GPTQ_ROTA": {
+    "n=0": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "0<n<H": {
+     "uzman": 49,
+     "deger_token": 2302,
+     "hata_ort": 0.01321,
+     "hata_tok_agirlikli": 0.01041
+    },
+    "H<=n<D": {
+     "uzman": 19,
+     "deger_token": 2755,
+     "hata_ort": 0.00917,
+     "hata_tok_agirlikli": 0.00929
+    },
+    "D<=n<4D": {
+     "uzman": 62,
+     "deger_token": 29295,
+     "hata_ort": 0.01082,
+     "hata_tok_agirlikli": 0.01114
+    },
+    "n>=4D": {
+     "uzman": 254,
+     "deger_token": 1243600,
+     "hata_ort": 0.01532,
+     "hata_tok_agirlikli": 0.01519
+    }
+   },
+   "W3A8_H_GPTQ_PAYLAS": {
+    "n=0": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "0<n<H": {
+     "uzman": 49,
+     "deger_token": 2302,
+     "hata_ort": 0.00874,
+     "hata_tok_agirlikli": 0.00788
+    },
+    "H<=n<D": {
+     "uzman": 19,
+     "deger_token": 2755,
+     "hata_ort": 0.00849,
+     "hata_tok_agirlikli": 0.00855
+    },
+    "D<=n<4D": {
+     "uzman": 62,
+     "deger_token": 29295,
+     "hata_ort": 0.01066,
+     "hata_tok_agirlikli": 0.01102
+    },
+    "n>=4D": {
+     "uzman": 254,
+     "deger_token": 1243600,
+     "hata_ort": 0.0153,
+     "hata_tok_agirlikli": 0.01521
+    }
+   },
+   "W3A8_H_GPTQ_ZORLA": {
+    "n=0": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "0<n<H": {
+     "uzman": 49,
+     "deger_token": 2302,
+     "hata_ort": 0.01355,
+     "hata_tok_agirlikli": 0.01354
+    },
+    "H<=n<D": {
+     "uzman": 19,
+     "deger_token": 2755,
+     "hata_ort": 0.0155,
+     "hata_tok_agirlikli": 0.0155
+    },
+    "D<=n<4D": {
+     "uzman": 62,
+     "deger_token": 29295,
+     "hata_ort": 0.01836,
+     "hata_tok_agirlikli": 0.01874
+    },
+    "n>=4D": {
+     "uzman": 254,
+     "deger_token": 1243600,
+     "hata_ort": 0.01971,
+     "hata_tok_agirlikli": 0.01742
+    }
+   },
+   "W3A8_H_GPTQ_PAYLAS_lam0.25": {
+    "n=0": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "0<n<H": {
+     "uzman": 49,
+     "deger_token": 2302,
+     "hata_ort": 0.00778,
+     "hata_tok_agirlikli": 0.00703
+    },
+    "H<=n<D": {
+     "uzman": 19,
+     "deger_token": 2755,
+     "hata_ort": 0.00776,
+     "hata_tok_agirlikli": 0.00789
+    },
+    "D<=n<4D": {
+     "uzman": 62,
+     "deger_token": 29295,
+     "hata_ort": 0.0104,
+     "hata_tok_agirlikli": 0.01082
+    },
+    "n>=4D": {
+     "uzman": 254,
+     "deger_token": 1243600,
+     "hata_ort": 0.01531,
+     "hata_tok_agirlikli": 0.01521
+    }
+   },
+   "W3A8_H_GPTQ_PAYLAS_lam4": {
+    "n=0": {
+     "uzman": 0,
+     "deger_token": 0,
+     "hata_ort": null,
+     "hata_tok_agirlikli": null
+    },
+    "0<n<H": {
+     "uzman": 49,
+     "deger_token": 2302,
+     "hata_ort": 0.01055,
+     "hata_tok_agirlikli": 0.00965
+    },
+    "H<=n<D": {
+     "uzman": 19,
+     "deger_token": 2755,
+     "hata_ort": 0.01006,
+     "hata_tok_agirlikli": 0.01006
+    },
+    "D<=n<4D": {
+     "uzman": 62,
+     "deger_token": 29295,
+     "hata_ort": 0.01186,
+     "hata_tok_agirlikli": 0.01208
+    },
+    "n>=4D": {
+     "uzman": 254,
+     "deger_token": 1243600,
+     "hata_ort": 0.01549,
+     "hata_tok_agirlikli": 0.01526
+    }
+   }
+  }
+ }
+}
