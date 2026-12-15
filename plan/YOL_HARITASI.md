@@ -1,6 +1,7 @@
 # JIFRAF-12B yol haritası ve takvimi
 
 Tarih: 21 Kasım 2026 (ilk sürüm 15 Kasım, önceki 18 Kasım). Kaynaklar: README, BELLEK_PLANI (bölüm 6-17), raporlar/ (bağımsız val, kararlılık, yenilik taraması), BUYUME_PLANI, VIZYON_FIKIRLERI, BAGLAM_FABLE, prototip_inceleme/KARAR_*.md, proje hafızası.
+**Düzeltme (15 Ara 2026):** bölüm 5'in bütçesi TPU v5e ve 300 $ ile yeniden hesaplandı; 12B rakamları 2B kararlarıyla uyumlu hale getirildi (Qwen tohumu, Qwen sözlüğü 151.936, 3 bit + A8 + Hadamard-128, 2 bit elendi). Değişen satırlarda "15 Ara" notu var; geri kalan bölümler 21 Kasım'daki durumu anlatır.
 Grafikler: `yol_haritasi/takvim_gantt.png`, `yol_haritasi/ilerleme.png`, `yol_haritasi/hesaplama_ihtiyaci.png` (ilk ikisi `yol_haritasi/grafikler.py` ile üretilir).
 
 Bu belge bir öneridir. Tarihler ve yüzdeler tahmindir; karar Patron'undur. Bu sürüm başlamadan önce bağımsız uzmana (üçüncü göz, Opus 5.5; Fable kredisi bitmişti) danışıldı; yüzdeler onun itirazıyla aşağı çekildi, "kanıt düzeyi" sütunu ve K1 kapısının iki parçaya bölünmesi onun önerisi.
@@ -14,7 +15,7 @@ Bu belge bir öneridir. Tarihler ve yüzdeler tahmindir; karar Patron'undur. Bu 
 - **Yeni ve önemli bulgu (19 Kas):** tek tohumlu deneylerde gürültü sanılandan büyük. CPU'da tohum yayılımı eski val'de 0,01-0,02, bağımsız Türkçe sette ~0,08. Yani 0,02-0,03'lük eşiklerimiz tek koşuda gürültü düzeyinde; bundan sonra kol karşılaştırmaları bağımsız sette, eşleştirilmiş ve mümkünse ≥2 tohumla yapılmalı.
 - **12B'ye giden yolun yaklaşık %18'i tamam.** Kod ve tasarım tarafı neredeyse bitti; ölçek (veri + hesaplama) tarafı daha başlamadı.
 - **Asıl darboğaz kod değil, hesaplama kaynağı.** Ücretsiz Kaggle ile 500M ablasyonu yapılabilir, 2B pilot ve 12B yapılamaz (bkz. bölüm 5). Elde edilen dış kaynak hâlâ **0**; TRC bekleniyor, Tech Istanbul gönderildi (20 Kas), Herkes İçin GPU dosyası hazır.
-- **Hedef tarih (kredi gelirse):** 12B v1 Aralık 2027. Kredi gelmezse 500M'den sonrası belirsiz.
+- **Hedef tarih (kredi gelirse):** 12B v1 Aralık 2027. Kredi gelmezse 500M'den sonrası belirsiz. (15 Ara: 12B artık Qwen tohumundan devralma + damıtma + 15-20B token devam eğitimi; Kaggle + 300 $ ile hesap yetiyor, engel eğitim belleği. Bölüm 5.)
 
 ---
 
@@ -84,7 +85,7 @@ Okuma: Muon GPU'da da net kazanıyor (-0,227) ve neredeyse bedava; WSD ek -0,03 
 | İş kalemi | Tamam (18 Kas → 21 Kas) | Kalan en önemli iş |
 |---|---|---|
 | Mimari tasarım + kod tabanı | %95 | Uzman dağıtımı hâlâ Python döngüsü (GPU'da yavaş) |
-| Veri hattı + tokenizer kodu | %90 | 96K tokenizer'ı büyük korpusta eğitmek |
+| Veri hattı + tokenizer kodu | %90 | ~~96K tokenizer'ı büyük korpusta eğitmek~~ (15 Ara: gerek kalmadı, Qwen sözlüğü 151.936 kullanılıyor) |
 | 80M prototip deneyleri (Faz 2a) | %95 → **%96** | ~~K1 koşusu~~ (bitti), K1b sonucu (bugün), kapanış raporu |
 | Vizyon ablasyonları + yenilik taraması | %85 → **%87** | Yenilik adayları CPU'da nötr; geç QAT Kaggle'da ölçülmedi; ikinci tohum yok |
 | Büyüme mekanizması (Faz A-D) | %45 | Faz C (500M'de katman büyütme), Faz D (12B→24B) |
@@ -113,14 +114,14 @@ Okuma: Muon GPU'da da net kazanıyor (-0,227) ve neredeyse bedava; WSD ek -0,03 
 | 21 Kas (sürüyor) | **K1b BitNet koşusu** (1.58 ve 1.58+A8) | Uzman biti seçeneğini 3 bite karşı sınar (aşağıdaki K1 kapısı) |
 | **8 Ara 2026 — K1** | Faz 2a kararı, iki parça | **(a) Donan:** Muon, WSD, yerellik kapalı (kanıt büyük, −0,227). **(b) Uzman biti = geri dönülebilir varsayılan:** 1.58'in 3 bite farkı ≤ +0,01 → 1.58 (2 bit paket); +0,01 ile +0,03 arası gri bölge → bağımsız sette eşli bpb ölçümü, yine belirsizse bellek önceliğine göre Patron seçer; > +0,03 → 3 bit. Not: K1b kendi verisini/tokenizer'ını üretiyorsa 3,523 ile doğrudan kıyas geçersiz, kıyas bağımsız sette bpb ile yapılır. 500M'de iki bit seçeneği iki tohumla yeniden ölçülür |
 | Ara-Oca | Uzman çekirdeği + TPU taşıma hazırlığı | T4'te tok/s ölçülür; TRC kabul ederse hemen TPU'ya geçilebilir |
-| 15 Oca 2027 | 96K tokenizer + 5-10B token gerçek korpus | Türkçe token/kelime ve morfem uyumu raporu |
+| 15 Oca 2027 | ~~96K tokenizer~~ Qwen sözlüğü (151.936; 15 Ara) + 5-10B token gerçek korpus | Qwen sözlüğünün Türkçe token/kelime ve morfem uyumu raporu |
 | Kasım-Aralık 2026 | Tech Istanbul Ön Kuluçka sonucu (gönderildi 20 Kas) | E-postayla gelir |
 | ~1 Şub 2027 | Herkes İçin GPU çağrısı (tahmini) | Başvuru dosyası hazır olmalı (80M + 500M ilk sonuçlar) |
 | Oca 2027 (500M ilk iş) | **lr taraması** (21 Kas, Patron onayı) | 3 değer {6e-4, 1,2e-3, 2,4e-3}, kısa koşu (~%10 bütçe), Muon matrisleri ile AdamW grupları (gömme, router) ayrı ele alınır; merkez 6e-4'te kalır (K1c: 1,2e-3 kazandırmadı). Kazanan lr bütün 500M kollarında ortak |
 | **31 Mar 2027 — K2** | 500M ablasyon kararı | GQA / MLA / Mamba2 karması arasından kazanan; katman büyütme kanıtı |
 | **30 Haz 2027 — K3** | 2B pilot kapısı | MoE dense'i geçiyor mu, taslak kabulü ≥%50, Türkçe ölçütlerde ilerleme |
 | Tem-Eyl 2027 | 12B ana eğitim | Krediye bağlı |
-| **Ara 2027** | **12B v1** | Q4/GGUF, 8 GB'ta çalışma, tam değerlendirme |
+| **Ara 2027** | **12B v1** | Uzman 3 bit + A8 + Hadamard-128 (QAT/GPTQ; 4 bit PTQ yedek, 15 Ara), GGUF, 8 GB'ta çalışma (~4,6 GiB ağırlık), tam değerlendirme |
 
 ### Paralel giden işler
 
@@ -128,7 +129,7 @@ Aynı anda üç hat yürür, birbirini beklemez:
 
 1. **Deney hattı (Kaggle/Colab):** ~~Deney I → uzun doğrulama → yerellik taraması → K1 koşusu~~ → ~~hız A/B + E2(b)~~ → ~~K1b~~ → ~~K1c~~ (21-22 Kas bitti, BELLEK_PLANI 16d: lr 1,2e-3 kazandırmadı, üçlü geç QAT 3 bit lr12 ile başa baş; bağımsız set bpb bekliyor) → Faz 2a kapanışı → 500M ablasyon.
 2. **Altyapı hattı (bulut CPU + kod):** Edge0 E1 (önbelleğe göre yönlendirme, ayrı başlıkta yürüyor) ve E2(a), uzman çekirdeği, PyTorch/XLA taşıma, 2-bit C çekirdek, GGUF. GPU kotası harcamaz.
-3. **Veri hattı (Kaggle'ın internetli makinesi):** 96K tokenizer, 5-10B token korpus, sonra 1T'ye büyüme.
+3. **Veri hattı (Kaggle'ın internetli makinesi):** ~~96K tokenizer~~ Qwen sözlüğü (151.936), 5-10B token korpus, sonra 12B devam eğitimi için 15-20B token (15 Ara: 1T hedefi bütçeyle uyumsuz, bölüm 5).
 4. **Kredi hattı (arka planda):** TRC bekleniyor (günlük e-posta kontrolü), Tech Istanbul gönderildi, Şubat'ta Herkes İçin GPU başvurusu; Prime Intellect/Lambda taslakları Patron onayında.
 5. **Değerlendirme hattı (19 Kas'tan beri):** bağımsız TR/EN set; kol karşılaştırmaları eşleştirilmiş, bpb ve mümkünse ≥2 tohumla.
 6. **Damıtma hattı (24 Kas, "3. yol"):** açık lisanslı öğretmenden metin düzeyi damıtma; D1 (80M, ham vs öğretmen yeniden yazımı, 2 kol × 2 tohum) Kaggle'da iki oturum. Plan ve D0-D6 sırası: `raporlar/damitma_plan.md`.
@@ -151,13 +152,32 @@ Fikir: modelin iş başında okuduğu, bir işin adım adım yazılı hali olan 
 
 ### LoRA kuralı (19 Kas, BELLEK_PLANI bölüm 17)
 
-Ön eğitimde LoRA yok; ön eğitim sıfırdan ve tam. 12B ön eğitimden sonra JIFRAF işleri için **birleştirilmemiş** alan/görev adaptörleri: dikkat + ortak uzman (+ istenirse router), routed uzmanlara yok. 12B'de r=16 ~11M parametre, ~22 MB. Asıl ölçüm 500M kapısında (2 tohum; ölçüt: tam ayar kazancının ≥%50'si, genel kayıp ≤ +0,01).
+Ön eğitimde LoRA yok; ön eğitim sıfırdan ve tam. (15 Ara düzeltmesi: 12B sıfırdan değil, Qwen tohumundan devralınır; kural "devam eğitimi tam parametreli, LoRA yalnız sonra" diye okunur.) 12B ön eğitimden sonra JIFRAF işleri için **birleştirilmemiş** alan/görev adaptörleri: dikkat + ortak uzman (+ istenirse router), routed uzmanlara yok. 12B'de r=16 ~11M parametre, ~22 MB. Asıl ölçüm 500M kapısında (2 tohum; ölçüt: tam ayar kazancının ≥%50'si, genel kayıp ≤ +0,01).
 
 ---
 
 ## 5. Dışarıdan destek gerekli mi? Evet.
 
 ![Hesaplama ihtiyacı](yol_haritasi/hesaplama_ihtiyaci.png)
+
+### Güncel hesap (15 Ara 2026)
+
+Aşağıdaki eski tablo 21 Kasım'da iki varsayımla yazılmıştı: kaynak GPU (H100) olacak ve 12B sıfırdan 1T tokenla eğitilecek. İkisi de değişti: elimizdeki kaynak **TPU v5e** (Kaggle v5e-8 + 300 $ Google Cloud), 12B ise **sıfırdan eğitilmeyecek**, Qwen tohumundan devralınacak (BELLEK_PLANI bölüm 24).
+
+Varsayımlar: v5e çipi 197 TFLOPS bf16, 16 GiB HBM. Cloud fiyatı ~1,20 $/çip-saat (isteğe bağlı; bölge ve indirimle değişir, doğrulanmalı), yani 300 $ ≈ 250 çip-saat. Kaggle v5e-8 haftada ~20 saat = 160 çip-saat. MoE'de hesap aktif parametreyle: 12B 1,96B aktif → token başına ~1,2e10 FLOP; 2B faz 2 0,57B aktif → ~3,4e9. MFU aralığı %14 (gerçekçi) – %35 (iyimser).
+
+| Aşama | Gereken | Kaggle (haftada 160 çip-saat) | 300 $ (250 çip-saat) |
+|---|---|---|---|
+| 2B faz 2 (0,57B aktif), 10B token | ~3,4e19 FLOP ≈ 140-340 çip-saat | ~1-2 hafta, **yapılabilir** | ~7-18B token (MFU'ya göre) |
+| 12B sıfırdan, Chinchilla (240B token) | ~2,8e21 FLOP ≈ 11-28 bin çip-saat (~13-34 bin $) | 1,4-3,4 yıl, **yapılamaz** | işin %1-2'si |
+| 12B devam eğitimi (Qwen tohumu, 15-20B token) | ~1,8-2,4e20 FLOP ≈ 0,7-2,4 bin çip-saat | ~5-15 hafta, **yapılabilir** | ~2-5B token |
+| Bir Kaggle haftası, 12B | — | ~1,35B (%14) – 3,4B (%35) token | — |
+
+**Eğitim belleği (12B, Muon; `raporlar/bellek_12b.md`, dal `bellek-12b-bf16-dondur`):** MaxText varsayılanı (ağırlık, gradyan, momentum fp32) **146,6 GB**, faz 2 koşucusunun bugünkü ayarı (momentum bf16) **122,3 GB**. v5e-8'in toplam HBM'i 128 GiB (137,4 GB); çip başına 14,2 GiB durum + geçici bellek 16 GiB'i aşıyor, **sığmıyor**. Tümü bf16 + rastgele yuvarlama (`param_update_stochastic_rounding=true`) **73,3 GB** (çip başına 8,5 GiB durum, geçicilerle 14-22 GiB): sınırda, TPU derlemesi göstermeli; küçük modelde kalite bedeli +0,0004 bpb. Bu rakamlar 96K bağlı sözlükle; Qwen sözlüğü ve ayrı lm_head ile parametre 12,13B → 12,67B, durum belleği ~%4 artar. Sığmazsa seçenekler: yönlendirilen uzmanları dondurmak (yamayla 30 GB, kalite bedeli +0,017 bpb) ya da 300 $'ın bir kısmıyla kısa süre daha büyük dilim (ör. v5e-16) kiralamak.
+
+**Sonuç:** 2B ücretsiz kaynakla yürür. 12B'nin yolu sıfırdan 1T token değil: Qwen tohumundan devralma (upcycling ya da REAP budama; `reap-qwen3` dalında ölçülüyor), çok öğretmenli damıtma (BELLEK_PLANI bölüm 26) ve 15-20B tokenlık devam eğitimi. Bu, Kaggle + 300 $ ile birkaç ayda yapılabilir; asıl engel hesap değil bellek (yukarıda).
+
+### Eski hesap (21 Kas; GPU ve sıfırdan 1T token varsayımı, artık geçerli değil)
 
 Kaba hesap (Kaggle haftada ~60 T4-saat; 1 H100 ≈ 20 T4 varsayımı):
 
@@ -189,7 +209,7 @@ Gönderilenler (Patron onayıyla): Google TRC (14 Kas), Tech Istanbul Ön Kuluç
 - **Muon (doğrulandı):** T4'te aynı adımda AdamW'den 0,227 düşük kayıp, adım maliyeti yalnız ~%2. Aynı kayba daha az adımla varılır; tüm takvimi kısaltır.
 - **WSD takvimi (doğrulandı):** GPU'da kosinüsten 0,03 iyi; asıl değeri eğitimin yarıda bırakılıp uzatılabilmesi (kredi parça parça gelirse önemli).
 - **Grouped-GEMM uzman çekirdeği:** şimdiki Python döngüsü GPU'yu boşa harcıyor; en büyük hız kazancı burada.
-- **Damıtma (açık bir öğretmenden):** 1T token ihtiyacını azaltabilir; öğretmen yalnız eğitim sinyali, ürün modeli bizim.
+- **Damıtma (açık bir öğretmenden):** 1T token ihtiyacını azaltabilir; öğretmen yalnız eğitim sinyali, ürün modeli bizim. (15 Ara: devralınan Qwen tohumuyla birlikte 12B'nin asıl yolu.)
 - **Veri kalitesi:** kural tabanlı puanlayıcı doğrulanmadı; etiketli küçük örneklem gerekir.
 
 ---
@@ -199,7 +219,7 @@ Gönderilenler (Patron onayıyla): Google TRC (14 Kas), Tech Istanbul Ön Kuluç
 | Risk | Etki | Önlem |
 |---|---|---|
 | Kredi gelmez | 2B ve 12B durur | Herkes İçin GPU + kiralık GPU bütçesi seçeneği |
-| 2-bit QAT kalite kaybı büyür | Bellek hedefi 4,4 GiB'e (3 bit) çekilir | **Ölçüldü:** 80M'de +0,068; öneri 3 bit, K1'de karar |
+| 2-bit QAT kalite kaybı büyür | Bellek hedefi 4,4 GiB'e (3 bit) çekilir | **Ölçüldü:** 80M'de +0,068; öneri 3 bit, K1'de karar. 15 Ara: 2B'de 2 bit elendi (W2 +1,77 bpb); 3 bit yalnız QAT/GPTQ ile (eğitimsiz +0,16); hedef Qwen sözlüğüyle ~4,6 GiB |
 | Yerellik zayıf (ölçüldü: +0,03 bedelle %30) | 4 GB hedefinde sayfalama yavaş kalabilir | Yerellik kapalı; çıkarımda önbelleğe göre yönlendirme (E1) ve önden yönlendirme (E2); 8 GB'ta uzmanlar zaten RAM'e sığar |
 | ~~Muon GPU'da avantajını kaybeder~~ | - | **Kapandı:** T4'te -0,227, maliyet ~%2 |
 | K1 koşusu tek tohum | Bit kararı yanlış olabilir | **Muhtemelen gerçek** (fark +0,068, aynı tohumla eşli, eğri boyunca 0,045-0,068) ama ≥2 tohumla doğrulanmadı; 500M'de iki tohum |

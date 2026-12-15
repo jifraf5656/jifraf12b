@@ -2,12 +2,14 @@
 
 Hedef: 12B modelin zekâsını koruyup çalışma belleğini **4 GB sınıfına**, mümkünse altına indirmek. Modeli sıfırdan kendimiz eğittiğimiz için bunu sonradan sıkıştırarak değil, **eğitimin içine koyarak** yapabiliriz. Hazır model kullananların yapamadığı şey budur.
 
+> **Düzeltme (15 Ara 2026).** Bu belge Kasım'da 12B'nin sıfırdan, kendi 96.256'lık sözlüğümüzle eğitileceği varsayımıyla yazıldı. 2B kararlarıyla bu varsayımlar değişti: 12B **Qwen tohumundan devralınır** (§24), sözlük **Qwen'in 151.936'lık sözlüğü** (ayrı lm_head ile, 2B faz 2 gibi), nicemleme tarifi **3 bit ağırlık + A8 + Hadamard-128**, 3 bit yalnız QAT/geç QAT ya da GPTQ ile; **2 bit elendi** (§27). Bölüm 1, 3, 4, 17, 24 ve 26'daki 12B rakamları buna göre düzeltildi (her yerde "15 Ara" notuyla). Deney bölümlerindeki eski sonuçlar olduğu gibi duruyor.
+
 ## 1. Bellek nereye gidiyor
 
 | Parça | Parametre | Not |
 |---|---|---|
-| Çekirdek (dikkat, 4 yoğun katman, ortak uzmanlar, gömme) | 1,28B | Her tokenda çalışır |
-| 20 katman × 64 uzman | 10,85B (%89) | Token başına yalnızca 4/64'ü çalışır |
+| Çekirdek (dikkat, 4 yoğun katman, ortak uzmanlar, gömme) | 1,28B (96K bağlı sözlükle); **Qwen sözlüğü 151.936 + ayrı lm_head ile ~1,81B** | Her tokenda çalışır. 15 Ara: gömme 151.936 × 2560 ≈ 389M, lm_head ayrıca 389M (eskiden tek tablo 246M) |
+| 20 katman × 64 uzman | 10,85B (%89; Qwen sözlüğüyle %86, toplam 12,67B) | Token başına yalnızca 4/64'ü çalışır |
 | KV önbelleği | 8K: 384 MiB, 32K: 1,5 GiB (fp16) | GQA 4 KV kafası sayesinde zaten küçük |
 
 Belleğin %89'u uzmanlarda ve her tokenda bunların yalnızca 1/16'sı kullanılıyor. İki kaldıraç var: **uzmanları daha az bitle saklamak** ve **o an gerekmeyen uzmanları VRAM dışında tutmak**.
@@ -28,7 +30,7 @@ Uyarı: bunlar 22M aktif parametreli, az eğitilmiş bir modelin sonuçları. Y�
 
 ## 3. Tasarım: üç kaldıraç
 
-**K1. Düşük bit uzmanlar (QAT).** Uzman ağırlıkları eğitim boyunca 2 bit ya da üçlü olarak nicemlenir, türev düz-geçiş kestirimiyle akar. Çekirdek 4 bit kalır. Kodda hazır: `--expert-bits 2`.
+**K1. Düşük bit uzmanlar (QAT).** Uzman ağırlıkları eğitim boyunca 2 bit ya da üçlü olarak nicemlenir, türev düz-geçiş kestirimiyle akar. Çekirdek 4 bit kalır. Kodda hazır: `--expert-bits 2`. (15 Ara: karar uzman 3 bit + A8 + Hadamard-128; 2 bit 2B ölçümünde elendi, bölüm 15 ve 27.)
 
 **K2. Belge içi yönlendirme yerelliği + uzman sayfalama.** Yeni bir kayıp terimi her belgenin az sayıda uzmanda yoğunlaşmasını ödüllendirir; küresel denge bias kuralıyla korunur. Böylece uzmanlar RAM'de ya da SSD'de durur, VRAM'de yalnızca o konuşmanın sıcak uzmanları tutulur. Kodda hazır: `--locality 0.05`. İlk duman testinde (tiny, 150 adım) yönlendirme entropisi 0,76 → 0,16'ya indi, LM kaybı 6,29 → 6,35 oldu; ancak denge göstergesi bozuldu (1,07 → 3,11), yani katsayı ayarlanmalı ve uzman çökmesi izlenmeli.
 
@@ -36,14 +38,16 @@ Uyarı: bunlar 22M aktif parametreli, az eğitilmiş bir modelin sonuçları. Y�
 
 ## 4. 12B için bellek hesabı (ağırlıklar)
 
+15 Ara düzeltmesi: hücrelerde önce eski değer (96K bağlı sözlük, çekirdek 1,28B), sonra güncel değer (Qwen sözlüğü 151.936 + ayrı lm_head, çekirdek ~1,81B). Fark gömme ve lm_head'den: 4 bitte +0,25 GiB. lm_head bağlanırsa fark +0,07 GiB'e iner.
+
 | Yapılandırma | Tümü bellekte | Uzmanların yarısı VRAM'de | Dörtte biri VRAM'de |
 |---|---|---|---|
-| Bugünkü plan: tümü 4 bit | 5,65 GiB | — | — |
-| Çekirdek 4 bit + uzman 3 bit | 4,39 GiB | 2,49 GiB | 1,54 GiB |
-| Çekirdek 4 bit + uzman 2 bit (QAT) | 3,12 GiB | 1,86 GiB | 1,23 GiB |
-| Çekirdek 4 bit + uzman üçlü (QAT) | 2,59 GiB | — | — |
+| Bugünkü plan: tümü 4 bit | 5,65 → **5,90 GiB** | — | — |
+| Çekirdek 4 bit + uzman 3 bit (**güncel tarif**) | 4,39 → **4,63 GiB** | 2,49 → **2,74 GiB** | 1,54 → **1,79 GiB** |
+| Çekirdek 4 bit + uzman 2 bit (QAT; 15 Ara: elendi) | 3,12 → 3,37 GiB | 1,86 → 2,11 GiB | 1,23 → 1,48 GiB |
+| Çekirdek 4 bit + uzman üçlü (QAT; 15 Ara: elendi) | 2,59 → 2,84 GiB | — | — |
 
-Bu tablo aritmetik; kalite tarafı deneyle kazanılacak. Gerçekçi ilk hedef **çekirdek 4 + uzman 3 bit = 4,4 GiB** (şimdiki ölçüme göre neredeyse bedelsiz). İddialı hedef **uzman 2 bit + sayfalama ile 4 GB VRAM'li kartta, hatta 8 GB RAM'li CPU'da 12B**.
+Bu tablo aritmetik; kalite tarafı deneyle kazanılacak. Gerçekçi ilk hedef **çekirdek 4 + uzman 3 bit = 4,4 GiB** (şimdiki ölçüme göre neredeyse bedelsiz). (15 Ara: Qwen sözlüğüyle ~4,6 GiB. "Bedelsiz" proto_cpu ölçümüydü; 2B'de eğitimsiz (RTN) 3 bit +0,16 bpb, bu yüzden 3 bit yalnız QAT/geç QAT ya da GPTQ ile, bölüm 27.) İddialı hedef **uzman 2 bit + sayfalama ile 4 GB VRAM'li kartta, hatta 8 GB RAM'li CPU'da 12B**.
 
 ## 5. Yeni deneyler (proto80m, Kaggle)
 
@@ -465,12 +469,13 @@ Kaynak: github.com/lyogavin/airllm (Apache-2.0, commit 56e297a, 19 Kas 2026) ve 
 |---|---|---|
 | Katman/uzman akıtma | `paged.py` önde: 2-3 bit paket, LRU, yerellik, önbelleğe göre yönlendirme (E1), önden yönlendirme (E2) | Yeni bir şey yok. Önbelleksiz akıtma kod çözmede çok yavaş. |
 | 4/8 bit sıkıştırma | QAT 3 bit / üçlü 1.58 (bölüm 15, 16) | Biz öndeyiz. |
-| mmap gömme | Gömme bağlı (tied): lm_head her tokenda tüm sözlüğü çarpar | Kazanç yok. Not: 12B gömmesi 246M param, bf16'da ~490 MB; gömme nicemleme ayrı konu. |
+| mmap gömme | Gömme bağlı (tied): lm_head her tokenda tüm sözlüğü çarpar | Kazanç yok. Not: 12B gömmesi 246M param, bf16'da ~490 MB; gömme nicemleme ayrı konu. (15 Ara: Qwen sözlüğüyle tablo başına 389M; ayrı lm_head ile iki tablo bf16'da ~1,56 GB.) |
 | İş parçacıklı önden okuma | Yok; i2 çekirdeği paketten doğrudan çarpıyor, açma adımı yok | İş parçacığı gereksiz; Faz 4'te tahmin edilen uzmanların memmap aralığına `madvise(WILLNEED)` yeter. |
 | Parçalı CE | `model.py` tam logits (12B, T 4096, mikro-batch 8: ~12,6 GB yalnız logits) | Fikir doğru ama şimdi değil: AirLLM'ninki ağırlık gradyanı vermiyor (lm_head donuk varsayımı, tied gömmemize uymaz); çıkış KL'si, logit_z, MTP de tam logits istiyor. 12B GPU eğitiminde hazır kaynaşık çekirdek (Liger FLCE / CCE) kullanılır. T4'te bugünkü kazanç ~0,8 GB. |
 | Akıtmalı LoRA eğitimi | Gerek yok: 12B 3 bitte ~4,4 GiB, RAM'e sığar | Desen (katman başına yeniden hesap) not edildi; bizde eksik parça **paketli uzmandan geri yayılım** (Wᵀ·g çekirdeği). 12B ince ayar CPU'da gerçekçi değil, T4 gerekir. |
 
 **LoRA bizde nerede (sınır korunur: ön eğitim sıfırdan ve tam):**
+(15 Ara düzeltmesi: 12B artık sıfırdan değil, Qwen tohumundan devralınır; sınırın güncel hali "devam eğitimi tam parametreli, LoRA yalnız sonra". Bölüm 24.)
 - Ön eğitimde LoRA yok.
 - 12B ön eğitim sonrası: JIFRAF işleri (karar, rapor, Türkçe yazım, kod) için **birleştirilmemiş** alan/görev adaptörleri; taban donuk, dosya ayrı (E4). Hedef: dikkat + ortak uzman (+ istenirse router). Routed uzmanlara yok (nicemli ve sayfalı kalsın). JEV karar başlığı hangi adaptörün yükleneceğini seçebilir; beceri dosyası (yol haritası) yöntemi metinle, adaptör ağırlıkla taşır.
 - Boyut: 12B'de r=16 dikkat + ortak uzman ~11M parametre, bf16 ~22 MB (taban ~4 GiB yanında %0,5).
@@ -681,7 +686,7 @@ Liste klasik makalelerden oluşuyor, yeni yöntem yok. Tarif değişmez, yeni de
 Patron: "not ettiklerin dahil kaldığımız yerden devam". Yeni koşu yok, hepsi masa başı.
 - **Splash attention (doğrulandı):** MaxText 4b5b24c `attention_op.py`: `autoselected` + TPU + eğitim + uzunluk ≥128 → `tpu_flash_attention` (splash çekirdeği). 2B defterinde ayar değişmez.
 - **Eğitim eğrisi uydurması (faz 1, kararlı faz 400-9200 adım, 0,1-2,4B token):** L(D)=1,994+0,490·D^-0,180 (D milyar token, rmse 0,0006). Kararlı uzantı: 3B'de 2,396, 6B'de 2,349, 10B'de 2,318. WSD sönümü ~-0,05 ekliyor (11200'de 2,352; son ~2,345 beklenir). **Uyarı:** bu bir ölçekleme yasası değil, 36T tokenla eğitilmiş tohumun uyum eğrisi. Tek boyut olduğu için N/D dengesi çıkarılamaz. Yalnız "0,6B'de token iki katına çıkınca ~-0,05 nat" bilgisini verir. 12B boyut/bütçe yalnız Chinchilla'dan alınır.
-- **12B gerçek hesap:** Chinchilla 12B × 240B token ≈ 1,7e22 FLOP. Bu, v5e'de %35 MFU ile ~70K çip-saat (onbinlerce $). 300 $ kredi ≈ 250 çip-saat ≈ 12B için ~0,9B token. **Sonuç: 12B sıfırdan eğitilemez.** 12B yolu = açık ağırlıklı tohumdan devralma/upcycling + damıtma + LoRA (sarı yol, 26 Kas onayı) ve küçük token bütçesi (1-5B). Ön eğitim gücü 2B'de harcanır.
+- **12B gerçek hesap:** Chinchilla 12B × 240B token ≈ 1,7e22 FLOP. Bu, v5e'de %35 MFU ile ~70K çip-saat (onbinlerce $). 300 $ kredi ≈ 250 çip-saat ≈ 12B için ~0,9B token. (15 Ara düzeltmesi: MoE'de hesap aktif parametreyle yapılır: 6 × 1,96B × 240B ≈ 2,8e21 FLOP, %35 MFU'da ~11 bin çip-saat (~13 bin $), gerçekçi %14 MFU'da ~28 bin çip-saat. 300 $ ≈ 250 çip-saat ise 12B için ~2-5B token eder. Ayrıntı YOL_HARITASI bölüm 5.) **Sonuç: 12B sıfırdan eğitilemez.** 12B yolu = açık ağırlıklı tohumdan devralma/upcycling + damıtma + LoRA (sarı yol, 26 Kas onayı) ve küçük token bütçesi (1-5B). Ön eğitim gücü 2B'de harcanır.
 - **12B planına adaylar (deney yok, sırası gelince):**
   - µP/CompleteP lr aktarımı: 2B'de bulunan lr'yi 12B'ye taşımak için. Muon ile µP aktarımı yayımlanmış sonuçla kanıtlanmış değil, ancak küçük ızgarayla doğrulanırsa kullanılır.
   - Katmanlar arası KV paylaşımı / değer artığı: KV önbelleğini ve belleği düşürür (kelebek etkisi: 12B çıkarımında 3 bit ile birleşince en büyük bellek kazancı). Devralınan tohumda yapılırsa uyum eğitimi gerekir.
@@ -715,7 +720,7 @@ Yeniden bak: Theta ≥1B LLM'de başlatma/upcycling ile ölçülebilir kazanç y
 
 2B ikiz tarifine DOKUNULMAZ (donmuş, faz 2 koşuyor). Aşağıdakiler 12B/sonraki ölçek adayıdır, öncelik sırasıyla:
 1. **Çok öğretmenli on-policy damıtma** (en güçlü, 12B yolunun omurgası, D hattı + bölüm 24). Öğrenci örnekler, öğretmen log-olasılık verir (GKD tarzı). Kısıt: logit KL için öğretmen tokenizer'ı ortak olmalı (Qwen3 ailesi); başka aile ancak metin düzeyinde (yeniden yazım/örnek). Bedava: Kaggle T4/Colab'da öğretmen logit'i önceden çıkarılıp kaydedilir (emek çöpe gitmez).
-2. **KV önbellek küçültme, ucuzdan pahalıya.** Kaba hesap (12B, 48 katman, 8 KV kafası, 128 boyut, fp16): token başına ~196 KB → 4K bağlamda ~0,8 GB, 32K'da ~6,4 GB. 8 GB'ta 3 bit ağırlık (~4,5 GB) yanında 4K'da bile hissedilir. Sıra: (a) KV nicemleme 8/4 bit (eğitimsiz, bedava), (b) katmanlar arası KV paylaşımı (bölüm 24), (c) Gated MLA'ya dönüşüm (TransMLA/MHA2MLA, uyum eğitimi ister). Kelebek etkisi: MLA latent'i + 3 bit QAT etkileşimi ölçülmedi; latent nicemleme kapıya eklenir.
+2. **KV önbellek küçültme, ucuzdan pahalıya.** Kaba hesap (planın 12B'si: 24 katman, 4 KV kafası, 128 boyut, fp16): token başına 2 × 24 × 4 × 128 × 2 bayt = **48 KiB** → 4K bağlamda **192 MiB**, 8K'da 384 MiB, 32K'da **1,5 GiB** (int8 KV ile yarısı: 4K 96 MiB, 32K 0,75 GiB). Bölüm 1 ve I4 satırıyla aynı. (15 Ara düzeltmesi: ilk yazımda 48 katman ve 8 KV kafası alınmış, sonuç 4 kat büyük çıkmıştı: ~196 KB/token, 4K'da ~0,8 GB, 32K'da ~6,4 GB.) 8 GB'ta 3 bit ağırlık (~4,6 GiB, Qwen sözlüğüyle) yanında KV 4-8K'da küçük, 32K'da hissedilir. Tohum 48 katmanlı bir Qwen MoE'den (ör. Qwen3-30B-A3B, 4 KV kafası) devralınırsa token başına 96 KiB: 4K'da 384 MiB, 32K'da 3 GiB fp16. Bu yüzden (a) bedava ve yeterli; (c) yalnız ≥32K hedefinde gündeme gelir. Sıra: (a) KV nicemleme 8/4 bit (eğitimsiz, bedava), (b) katmanlar arası KV paylaşımı (bölüm 24), (c) Gated MLA'ya dönüşüm (TransMLA/MHA2MLA, uyum eğitimi ister). Kelebek etkisi: MLA latent'i + 3 bit QAT etkileşimi ölçülmedi; latent nicemleme kapıya eklenir.
 3. **Hibrit KDA lineer dikkat (3:1 / 7:1) EN SONDA.** Devralınan tam dikkatli tohumu çevirmek dikkat aktarımı damıtması ister (LoLCATs/Mamba-in-Llama tarzı); MaxText'te KDA çekirdeği yok (TPU'da Pallas yazmak gerekir), CPU çıkarım çekirdek desteği belirsiz. Kapı: uzun bağlam (≥32K) ihtiyacı ölçümle kanıtlanırsa. Genel kural: dikkati sonradan dönüştürmek yerine istenen dikkat türünü zaten taşıyan açık tohum seç.
 
 **Uzman benzerlik haritası (WeightSpace fikri) UYGULANDI:** scripts/uzman_harita.py (CPU, TPU gerekmez). Katman başına 64×64: düz kosinüs cos_W, başlangıçtan fark kosinüsü cos_dW (asıl ikiz teşhisi, rastgele taban ~0, eşik 0,5), wo çıktı alt uzayı SVD benzerliği (k/d tabanına göre normalize), uzman başına yürüyüş ||ΔW||/||W0|| (medyanın %10'u altı = ölü aday). t=0 (dense2moe, Drop 0,2): dilim içi cos_W ~0,68 (kopya0-j ~0,80, i-j ~0,64), dilimler arası ~0. Sentetik testte ikiz ve ölü uzmanı doğru buldu; cos_W ikizi GÖSTERMEDİ (0,67), yalnız cos_dW gösterdi. Haritayı router yük dağılımı olmadan kesin yorumlama; ikiz adayını fonksiyonel çıktı kosinüsüyle (>0,95) teyit et. Router bias kopya 0'ı öne çektiği için asıl risk ikizleşme değil ölü kopyalar.

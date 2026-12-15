@@ -22,7 +22,7 @@ Modeli "ev" gibi kuruyoruz: 12B bugünkü yapı, ileride yeni oda (uzman, katman
 1. **Manifest tabanlı yapı.** `model_manifest.json`: sürüm, katman listesi, uzman sayısı, genişlik, tokenizer kimliği, kontrol noktası şeması, uyumluluk sürümü. Model kodu sabit sayı değil manifestten okur (bugünkü `presets` zaten buna yakın).
 2. **Uzman başına parça (shard) kaydı.** Her uzman ayrı dosya ya da ayrı tensör grubu: yeni oda eklemek eski dosyaları yeniden yazmaz, bellek sayfalama ile de uyumlu.
 3. **Router'ı genişlemeye hazır tut.** Router ağırlığı `[uzman, d_model]` şeklinde, uzman eklemek satır eklemektir. Yük dengesi kaybı ve yerellik kaybı uzman sayısından bağımsız tanımlı olmalı.
-4. **Tokenizer ve vocab sabit.** 96.256 vocab ayrılmış alanlarla donduruldu, sürümler arası değişmez.
+4. **Tokenizer ve vocab sabit.** 96.256 vocab ayrılmış alanlarla donduruldu, sürümler arası değişmez. **Düzeltme (15 Ara 2026):** Qwen tohumuna geçişle sözlük Qwen'in **151.936**'lık sözlüğü oldu (2B faz 2 ile aynı); kendi 96.256'lık sözlüğümüz bırakıldı. Kural aynı: sözlük sürümler arası değişmez.
 5. **Sürüm uyumluluk testi.** Her genişleme için "ilk adımda kayıp eskisinden en fazla X kötü" testi (işlev koruma kanıtı), sonra devam eğitimi.
 6. **Yetenek/değer başlıkları ayrı modül.** Karar başlığı ve ahlak katmanı genişlemeden etkilenmez, ayrı sürümlenir.
 7. **Büyüme ölçütü.** Ne zaman büyürüz: doğrulama kaybı doygunluğa ulaşınca ve kapasite testlerinde (uzman kullanım dağılımı, ölü uzman oranı) yeni uzmana ihtiyaç görününce. Eşik değerleri bizim ölçümlerimizle belirlenir.
@@ -30,7 +30,7 @@ Modeli "ev" gibi kuruyoruz: 12B bugünkü yapı, ileride yeni oda (uzman, katman
 ## 4. Dürüst sınırlar
 
 - İşlev koruyan genişletme başlangıç noktasını korur, ama yeni kapasitenin değer üretmesi için yine büyük devam eğitimi gerekir. "Sürüm güncellemesi" eğitimsiz değildir, sıfırdan eğitimden çok daha ucuzdur.
-- 120B+ parametre depolama ve ağ maliyeti getirir. Düşük bellek hedefi için 2-bit uzman ve sayfalama (Faz 2a bulguları) şarttır; yerellik henüz kendiliğinden oluşmuyor.
+- 120B+ parametre depolama ve ağ maliyeti getirir. Düşük bellek hedefi için 2-bit uzman ve sayfalama (Faz 2a bulguları) şarttır (15 Ara: 2 bit 2B ölçümünde elendi; tarif 3 bit + A8 + Hadamard-128, BELLEK_PLANI bölüm 27, yani büyümede sayfalamanın payı artar); yerellik henüz kendiliğinden oluşmuyor.
 - Katman ve genişlik büyütme, dikkat/KV bellek tarafını da artırır, bu yüzden uzman ekseni önceliklidir.
 - Sayılar (24B, 48B, 120B) hedeftir, ölçülmüş değildir.
 
