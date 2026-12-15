@@ -101,7 +101,7 @@ if TAZE and os.environ.get('JIFRAF_TAZE', '1') == '1':
     print('[taze] eklendi', T, {k: round(n / 1e6) for k, n in _tz.items()}, 'Mtok; toplam benzersiz', round(_S / 1e9, 2), 'B', flush=True)
 eval_files = ';'.join(f"{IDX}/v_{k}|{VERI}/{k}_val{agw(1/len(AG))}" for k in AG)
 SEQ = 2048 if not CPU_DENEME else 128
-TOPLAM_TOK = float(os.environ.get('JIFRAF_FAZ2_TOK', 6.0e9))
+TOPLAM_TOK = float(os.environ.get('JIFRAF_FAZ2_TOK', 16000 * 262144))
 MODEL = ['model_name=qwen3-0.6b', f'vocab_size={V}', 'logits_via_embedding=false', 'override_model_config=True', 'scan_layers=true']
 if CPU_DENEME:
     MODEL += ['base_emb_dim=64', 'base_num_query_heads=4', 'base_num_kv_heads=2', 'base_mlp_dim=192', 'base_num_decoder_layers=2', 'head_dim=16']
