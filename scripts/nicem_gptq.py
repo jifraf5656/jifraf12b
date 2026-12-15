@@ -14,6 +14,7 @@ Gömme ve lm_head tam duyarlık kalır.
 
 MoE notu: nicem2b.uygula gibi yalnız nn.Linear olan wq/wk/wv/wo/w1/w2/w3 nicemlenir. Banka düzenli uzmanlar
 (bank.py, nn.Linear değil) dokunulmadan kalır; yoğun faz 1 kaydı ve paylaşılan uzman için tam kapsam.
+Banka uzmanları için uzman başına GPTQ ve seyrek uzman çözümü: scripts/nicem_moe.py (rapor: raporlar/nicem_moe_gptq.md).
 """
 from __future__ import annotations
 
