@@ -1,0 +1,527 @@
+{
+ "makine": "4 çekirdek Intel Xeon 2,3 GHz bulut VM, AVX-512 VNNI + AMX, 15 GB RAM, takas yok; cgroup sınırı yok",
+ "taban": "llama.cpp 08c00f2 + önceki yama (445d144)",
+ "yeni": "llama.cpp 08c00f2 + bu daldaki yama",
+ "tg128_tekrar_yogun_yeni_derleme": [
+  {
+   "model": "yogun2b.gguf",
+   "tg128": [
+    73.6,
+    78.6
+   ]
+  },
+  {
+   "model": "yogun2b_q4_0.gguf",
+   "tg128": [
+    72.4,
+    73.0
+   ]
+  }
+ ],
+ "kosular": [
+  {
+   "derleme": "taban",
+   "model": "yogun2b.gguf",
+   "yukleme": "mmap",
+   "donus": 0,
+   "tepe_rss_mb": 1226.3,
+   "komut": "llama-bench -m yogun2b.gguf -t 4 -lm mmap -o json -p 512 -n 128 -d 0,2048 -r 3",
+   "bench": [
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 0,
+     "avg_ts": 238.536878,
+     "stddev_ts": 9.619327,
+     "model_size": 703463424
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 0,
+     "avg_ts": 38.161244,
+     "stddev_ts": 4.046825,
+     "model_size": 703463424
+    },
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 2048,
+     "avg_ts": 150.006537,
+     "stddev_ts": 1.830334,
+     "model_size": 703463424
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 2048,
+     "avg_ts": 19.033486,
+     "stddev_ts": 0.142576,
+     "model_size": 703463424
+    }
+   ]
+  },
+  {
+   "derleme": "yeni",
+   "model": "yogun2b.gguf",
+   "yukleme": "mmap",
+   "donus": 0,
+   "tepe_rss_mb": 1390.7,
+   "komut": "llama-bench -m yogun2b.gguf -t 4 -lm mmap -o json -p 512 -n 128 -d 0,2048 -r 3",
+   "bench": [
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 0,
+     "avg_ts": 731.331908,
+     "stddev_ts": 5.676487,
+     "model_size": 703463424
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 0,
+     "avg_ts": 75.194284,
+     "stddev_ts": 0.903688,
+     "model_size": 703463424
+    },
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 2048,
+     "avg_ts": 252.98138,
+     "stddev_ts": 1.749216,
+     "model_size": 703463424
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 2048,
+     "avg_ts": 21.575859,
+     "stddev_ts": 0.596749,
+     "model_size": 703463424
+    }
+   ]
+  },
+  {
+   "derleme": "taban",
+   "model": "yogun2b.gguf",
+   "yukleme": "none",
+   "donus": 0,
+   "tepe_rss_mb": 1226.4,
+   "komut": "llama-bench -m yogun2b.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3",
+   "bench": [
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 0,
+     "avg_ts": 250.54436,
+     "stddev_ts": 0.341145,
+     "model_size": 703463424
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 0,
+     "avg_ts": 41.30096,
+     "stddev_ts": 2.452128,
+     "model_size": 703463424
+    },
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 2048,
+     "avg_ts": 151.949851,
+     "stddev_ts": 1.002683,
+     "model_size": 703463424
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 2048,
+     "avg_ts": 20.162804,
+     "stddev_ts": 0.766447,
+     "model_size": 703463424
+    }
+   ]
+  },
+  {
+   "derleme": "yeni",
+   "model": "yogun2b.gguf",
+   "yukleme": "none",
+   "donus": 0,
+   "tepe_rss_mb": 1226.1,
+   "komut": "llama-bench -m yogun2b.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3",
+   "bench": [
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 0,
+     "avg_ts": 696.231421,
+     "stddev_ts": 5.131194,
+     "model_size": 703463424
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 0,
+     "avg_ts": 77.344808,
+     "stddev_ts": 2.294205,
+     "model_size": 703463424
+    },
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 2048,
+     "avg_ts": 253.15376,
+     "stddev_ts": 2.955501,
+     "model_size": 703463424
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 2048,
+     "avg_ts": 21.666306,
+     "stddev_ts": 0.627707,
+     "model_size": 703463424
+    }
+   ]
+  },
+  {
+   "derleme": "taban",
+   "model": "yogun2b_q4_0.gguf",
+   "yukleme": "none",
+   "donus": 0,
+   "tepe_rss_mb": 1292.0,
+   "komut": "llama-bench -m yogun2b_q4_0.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3",
+   "bench": [
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 0,
+     "avg_ts": 691.818381,
+     "stddev_ts": 10.603135,
+     "model_size": 772276224
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 0,
+     "avg_ts": 72.001929,
+     "stddev_ts": 1.627765,
+     "model_size": 772276224
+    },
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 2048,
+     "avg_ts": 248.562896,
+     "stddev_ts": 5.739798,
+     "model_size": 772276224
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 2048,
+     "avg_ts": 21.357204,
+     "stddev_ts": 0.09126,
+     "model_size": 772276224
+    }
+   ]
+  },
+  {
+   "derleme": "yeni",
+   "model": "yogun2b_q4_0.gguf",
+   "yukleme": "none",
+   "donus": 0,
+   "tepe_rss_mb": 1291.9,
+   "komut": "llama-bench -m yogun2b_q4_0.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3",
+   "bench": [
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 0,
+     "avg_ts": 680.207787,
+     "stddev_ts": 25.00886,
+     "model_size": 772276224
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 0,
+     "avg_ts": 91.48906,
+     "stddev_ts": 7.686171,
+     "model_size": 772276224
+    },
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 2048,
+     "avg_ts": 263.424256,
+     "stddev_ts": 4.329556,
+     "model_size": 772276224
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 2048,
+     "avg_ts": 22.499789,
+     "stddev_ts": 0.9023,
+     "model_size": 772276224
+    }
+   ]
+  },
+  {
+   "derleme": "taban",
+   "model": "moe2b.gguf",
+   "yukleme": "none",
+   "donus": 0,
+   "tepe_rss_mb": 1967.9,
+   "komut": "llama-bench -m moe2b.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3",
+   "bench": [
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 0,
+     "avg_ts": 225.313187,
+     "stddev_ts": 1.860731,
+     "model_size": 1462246400
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 0,
+     "avg_ts": 38.776249,
+     "stddev_ts": 2.567442,
+     "model_size": 1462246400
+    },
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 2048,
+     "avg_ts": 144.467771,
+     "stddev_ts": 0.237136,
+     "model_size": 1462246400
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 2048,
+     "avg_ts": 18.616538,
+     "stddev_ts": 0.667494,
+     "model_size": 1462246400
+    }
+   ]
+  },
+  {
+   "derleme": "yeni",
+   "model": "moe2b.gguf",
+   "yukleme": "none",
+   "donus": 0,
+   "tepe_rss_mb": 1968.8,
+   "komut": "llama-bench -m moe2b.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3",
+   "bench": [
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 0,
+     "avg_ts": 609.945656,
+     "stddev_ts": 11.482666,
+     "model_size": 1462246400
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 0,
+     "avg_ts": 68.818589,
+     "stddev_ts": 3.068222,
+     "model_size": 1462246400
+    },
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 2048,
+     "avg_ts": 241.787507,
+     "stddev_ts": 6.832143,
+     "model_size": 1462246400
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 2048,
+     "avg_ts": 20.042163,
+     "stddev_ts": 0.814011,
+     "model_size": 1462246400
+    }
+   ]
+  },
+  {
+   "derleme": "taban",
+   "model": "moe2b_q4_0.gguf",
+   "yukleme": "none",
+   "donus": 0,
+   "tepe_rss_mb": 2309.3,
+   "komut": "llama-bench -m moe2b_q4_0.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3",
+   "bench": [
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 0,
+     "avg_ts": 330.2524,
+     "stddev_ts": 2.104018,
+     "model_size": 1820072960
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 0,
+     "avg_ts": 51.348444,
+     "stddev_ts": 1.274715,
+     "model_size": 1820072960
+    },
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 2048,
+     "avg_ts": 187.664577,
+     "stddev_ts": 2.642934,
+     "model_size": 1820072960
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 2048,
+     "avg_ts": 19.044082,
+     "stddev_ts": 0.087175,
+     "model_size": 1820072960
+    }
+   ]
+  },
+  {
+   "derleme": "yeni",
+   "model": "moe2b_q4_0.gguf",
+   "yukleme": "none",
+   "donus": 0,
+   "tepe_rss_mb": 2309.4,
+   "komut": "llama-bench -m moe2b_q4_0.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3",
+   "bench": [
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 0,
+     "avg_ts": 330.64249,
+     "stddev_ts": 4.357849,
+     "model_size": 1820072960
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 0,
+     "avg_ts": 50.665156,
+     "stddev_ts": 0.789282,
+     "model_size": 1820072960
+    },
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 2048,
+     "avg_ts": 181.819295,
+     "stddev_ts": 2.405164,
+     "model_size": 1820072960
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 2048,
+     "avg_ts": 19.601601,
+     "stddev_ts": 0.771727,
+     "model_size": 1820072960
+    }
+   ]
+  },
+  {
+   "derleme": "taban",
+   "model": "twin2b.gguf",
+   "yukleme": "none",
+   "donus": 0,
+   "tepe_rss_mb": 1695.8,
+   "komut": "llama-bench -m twin2b.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3",
+   "bench": [
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 0,
+     "avg_ts": 314.916089,
+     "stddev_ts": 0.867191,
+     "model_size": 1613239552
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 0,
+     "avg_ts": 45.734347,
+     "stddev_ts": 0.879078,
+     "model_size": 1613239552
+    },
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 2048,
+     "avg_ts": 243.561526,
+     "stddev_ts": 2.129557,
+     "model_size": 1613239552
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 2048,
+     "avg_ts": 45.382741,
+     "stddev_ts": 0.029607,
+     "model_size": 1613239552
+    }
+   ]
+  },
+  {
+   "derleme": "yeni",
+   "model": "twin2b.gguf",
+   "yukleme": "none",
+   "donus": 0,
+   "tepe_rss_mb": 1704.8,
+   "komut": "llama-bench -m twin2b.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3",
+   "bench": [
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 0,
+     "avg_ts": 946.379255,
+     "stddev_ts": 7.758917,
+     "model_size": 1613239552
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 0,
+     "avg_ts": 79.848961,
+     "stddev_ts": 0.474708,
+     "model_size": 1613239552
+    },
+    {
+     "n_prompt": 512,
+     "n_gen": 0,
+     "n_depth": 2048,
+     "avg_ts": 491.721956,
+     "stddev_ts": 4.351071,
+     "model_size": 1613239552
+    },
+    {
+     "n_prompt": 0,
+     "n_gen": 128,
+     "n_depth": 2048,
+     "avg_ts": 56.206312,
+     "stddev_ts": 0.895881,
+     "model_size": 1613239552
+    }
+   ]
+  }
+ ]
+}

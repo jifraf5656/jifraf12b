@@ -7,12 +7,19 @@ Bu dizin, GPTQ ile 3 bit nicemlenmiş JIFRAF modellerini llama.cpp'de çalışt�
     3 bitlik kodlar (2 bit + 1 bit düzlem). Değer `(q - z) * d`. Hadamard-128 döndürmesi ağırlığa gömülüdür.
   - `GGML_TYPE_Q8_H128` (161): etkinlik; çalışma sırasında satır başına Hadamard-128 + simetrik int8 (satır absmax/127).
     `mul_mat` ve `mul_mat_id` bu dönüşümü satırı bölmeden yapar.
-  - CPU nokta çarpımı: AVX2 (VNNI varsa `dpbusd`) ve skaler yol. Başka arka uç (CUDA, Metal, Vulkan) yok.
+  - Etkinlik satırı bir kez döndürülür (blok başına tek Hadamard, ara sonuç önbellekte); sonuç başvuru
+    nicemleyicisiyle bit bit aynıdır.
+  - CPU matmul: ağırlıklar yüklenirken 8 satır serpiştirilerek yeniden paketlenir (`block_q3_h128x8`, Q4_0'ın repack
+    yolu gibi; `CPU_REPACK` tamponu). GEMV/GEMM çekirdekleri: AVX-512 VNNI (8 etkinlik satırı birlikte), AVX2 (VNNI
+    varsa `dpbusd`), Arm NEON `dotprod` (`sdot` şerit) ve genel C yolu. `mul_mat_id` (MoE) satırları uzman başına
+    gruplar. Yeniden paketlenemeyen ağırlıklar için satır nokta çarpımı (AVX2, NEON, skaler) kalır.
+    Başka arka uç (CUDA, Metal, Vulkan) yok.
   - `jifraf` mimarisi (`src/models/jifraf.cpp`): GQA, q/k RMSNorm, NEOX RoPE, SwiGLU; baştaki yoğun katmanlar,
     sigmoid yönlendirme + `exp_probs_b` (expert_bias), seçilen ağırlıkların toplamla normalleştirilmesi, ortak uzman,
     isteğe bağlı çıktı bias'ı.
 - `jif_logits.cpp`: token dizilerinin logitlerini döken küçük araç (PyTorch karşılaştırması için).
 - `olc_bellek.py`: llama-bench'i cgroup bellek sınırı altında çalıştırıp hız ve tepe belleği ölçer.
+- `testler/`: çekirdek testleri ve ölçümler (aşağıda).
 
 ## Kurulum
 
@@ -34,3 +41,28 @@ python scripts/jif2gguf.py --llama-cpp LLAMA_DIZINI --ckpt model.pt --cikis mode
 `model.pt` = `torch.save({"cfg": asdict(cfg), "sd": model.state_dict(), "logit_bias": None})`; `sd` GPTQ/QAT sonrası
 QLinG (`w`, `s`, `z`) ve QBank (`w1..`, `s1..`, `z1..`) tamponlarını içermelidir. Tam duyarlıklı bir modeli `--rtn` ile
 dönüştürücüde RTN W3A8_H'ye çevirmek de mümkündür.
+
+## Çekirdek testleri
+
+`testler/test_q3h.cpp`: Q8_H128 nicemleyicisinin başvuruyla bit bit aynılığı, satır nokta çarpımının tam (double)
+başvuruya göre hatası, yeniden paketlenmiş `mul_mat` (1-33 satır, 1/3/4 iş parçacığı) ve `mul_mat_id` sonuçlarının
+paketlenmemiş yolla karşılaştırması.
+
+```
+g++ -O2 -std=c++17 ../jifraf12b/llama_cpp/testler/test_q3h.cpp -Iggml/include -Lbuild/bin -lggml -lggml-base \
+    -lggml-cpu -Wl,-rpath,$PWD/build/bin -o build/bin/test_q3h && build/bin/test_q3h
+```
+
+Arm donanımı olmadan NEON yolu iki türlü denetlenir: (1) `clang --target=aarch64-linux-gnu
+-march=armv8.2-a+dotprod` ile derleme (çekirdekte beklenen sayıda `sdot`), (2) aynı kaynak kodunun x86'da
+`neon_emu.h` (kullanılan NEON komutlarının ACLE tanımına uygun skaler karşılıkları) ile derlenip çalıştırılması:
+
+```
+python ../jifraf12b/llama_cpp/testler/neon_kod_cikar.py . /tmp/neon && cp ../jifraf12b/llama_cpp/testler/neon_emu.h /tmp/neon/
+gcc -O1 -mf16c -I/tmp/neon -Iggml/include -Iggml/src ../jifraf12b/llama_cpp/testler/test_neon_quants.c \
+    -Lbuild/bin -lggml-base -lggml-cpu -lggml -lm -Wl,-rpath,$PWD/build/bin -o /tmp/neon/tq && /tmp/neon/tq
+g++ -O1 -mf16c -std=c++17 -I/tmp/neon -Iggml/include -Iggml/src ../jifraf12b/llama_cpp/testler/test_neon_repack.cpp \
+    -Lbuild/bin -lggml-base -lggml-cpu -lggml -lm -Wl,-rpath,$PWD/build/bin -o /tmp/neon/tr && /tmp/neon/tr
+```
+
+Gerçek Arm işlemcide hız ölçülmedi.

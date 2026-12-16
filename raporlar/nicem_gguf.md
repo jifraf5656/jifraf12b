@@ -68,7 +68,9 @@ Tepe RSS, 2048 + 640 bağlamın f16 KV önbelleğini ve hesap tamponlarını iç
 `raporlar/nicem_gguf_bellek_8g.json`.
 
 - Bellek: üç model de 8 GB'ın çok altında (en çok ~2 GB). Q3_H128, Q4_0'dan %20 küçük (MoE).
-- Hız: yeni çekirdek Q4_0'dan yavaş. Üretimde (tg) MoE'de Q4_0'ın %73'ü, yoğunda %55'i; istem işlemede (pp)
+- **Güncelleme:** yeniden paketlenmiş GEMV/GEMM çekirdekleriyle Q3_H128 artık bu makinede Q4_0 düzeyinde (yoğun
+  pp512 696, tg128 77; MoE 610 / 69). Ayrıntı: `raporlar/nicem_gguf_hiz.md`. Aşağıdaki madde ilk sürüm içindir.
+- Hız (ilk sürüm): yeni çekirdek Q4_0'dan yavaş. Üretimde (tg) MoE'de Q4_0'ın %73'ü, yoğunda %55'i; istem işlemede (pp)
   yoğunda %35'i. Q4_0'ın yeniden paketlenmiş GEMM çekirdekleri var; Q3_H128 her satır için ayrı nokta çarpımı
   kullanıyor ve etkinlik dönüşümünde Hadamard yapıyor. Uzun bağlamda fark kapanıyor (dikkat baskın).
 - mmap kipinde yoğun modelin tg ölçümü ilk tekrarda sayfa yüklemesi yüzünden dalgalı (±12).
