@@ -74,8 +74,11 @@ class HFHedef:
     def __init__(self):
         from huggingface_hub import HfApi
         tok, self.depo = os.environ.get("HF_TOKEN"), os.environ.get("JIFRAF_HF_DEPO")
-        assert tok and self.depo, "HF_TOKEN ve JIFRAF_HF_DEPO ortamda olmalı (Kaggle sırları)"
+        assert tok, "HF_TOKEN ortamda olmalı (Kaggle sırrı)"
         self.api = HfApi(token=tok)
+        if not self.depo:  # depo adı verilmezse anahtarın sahibinin hesabında varsayılan özel depo
+            self.depo = f"{self.api.whoami()['name']}/jifraf-onarim-kayit"
+            _log(f"JIFRAF_HF_DEPO yok; varsayılan depo kullanılıyor: {self.depo}")
         self.api.create_repo(self.depo, repo_type="model", private=True, exist_ok=True)
 
     def _yukle(self, yerel, uzak, mesaj):
