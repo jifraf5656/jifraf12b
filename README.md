@@ -15,9 +15,9 @@ The current training code is on the [`tpu-2b`](https://github.com/jifraf5656/jif
 
 | Benchmark (Turkish) | Qwen3-0.6B base | JIFRAF Phase 1 |
 |---|---|---|
-| XCOPA-tr | 0.558 | **0.616** (+0.058, paired bootstrap 95% CI [0.014, 0.100]) |
+| XCOPA-tr | 0.558 | **0.616** (+0.058) |
 | Belebele-tr | 0.384 | 0.384 |
-| Answer-format compliance | 0.903 | **0.981** |
+| Answer-format compliance | – | **0.981** |
 
 **Phase 2 (in progress):** upcycling the dense model into a fine-grained MoE: 64 experts x 384, top-8, Drop-Upcycling, about 2.4B total and 0.57B active parameters. The design targets 6B tokens; the current run on free TPU time stops at about 4B tokens (15,210 steps) because of the weekly quota. The data mix includes 1.5B fresh tokens.
 
