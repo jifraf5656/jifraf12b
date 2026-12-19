@@ -1,0 +1,110 @@
+[
+ {
+  "donus": 0,
+  "tepe_rss_mb": 10259.2,
+  "cgroup_tepe_mb": 5364.0,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "stderr_son": "",
+  "bench": [
+   {
+    "model_type": "qwen3moe 30B.A3B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 5234653184,
+    "model_n_params": 12404865024,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 97.560598,
+    "stddev_ts": 7.178583
+   },
+   {
+    "model_type": "qwen3moe 30B.A3B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 5234653184,
+    "model_n_params": 12404865024,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 16.900742,
+    "stddev_ts": 0.28128
+   },
+   {
+    "model_type": "qwen3moe 30B.A3B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 5234653184,
+    "model_n_params": 12404865024,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 2048,
+    "avg_ts": 49.503184,
+    "stddev_ts": 1.748415
+   },
+   {
+    "model_type": "qwen3moe 30B.A3B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 5234653184,
+    "model_n_params": 12404865024,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 2048,
+    "avg_ts": 9.886766,
+    "stddev_ts": 0.348148
+   }
+  ],
+  "model": "q48.gguf",
+  "yukleme": "mmap",
+  "sinir": "8G",
+  "komut": "/home/user/w/llama.cpp/build/bin/llama-bench -m q48.gguf -t 4 -lm mmap -o json -p 512 -n 128 -d 0,2048 -r 3"
+ },
+ {
+  "donus": 0,
+  "tepe_rss_mb": 5563.9,
+  "cgroup_tepe_mb": 8192.0,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "stderr_son": "",
+  "bench": [
+   {
+    "model_type": "qwen3moe 30B.A3B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 5234653184,
+    "model_n_params": 12404865024,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 101.897351,
+    "stddev_ts": 2.230476
+   },
+   {
+    "model_type": "qwen3moe 30B.A3B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 5234653184,
+    "model_n_params": 12404865024,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 15.83902,
+    "stddev_ts": 0.447346
+   },
+   {
+    "model_type": "qwen3moe 30B.A3B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 5234653184,
+    "model_n_params": 12404865024,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 2048,
+    "avg_ts": 44.74256,
+    "stddev_ts": 2.745474
+   },
+   {
+    "model_type": "qwen3moe 30B.A3B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 5234653184,
+    "model_n_params": 12404865024,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 2048,
+    "avg_ts": 8.31173,
+    "stddev_ts": 0.435714
+   }
+  ],
+  "model": "q48.gguf",
+  "yukleme": "none",
+  "sinir": "8G",
+  "komut": "/home/user/w/llama.cpp/build/bin/llama-bench -m q48.gguf -t 4 -lm none -o json -p 512 -n 128 -d 0,2048 -r 3"
+ }
+]

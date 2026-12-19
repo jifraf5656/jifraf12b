@@ -1,0 +1,36 @@
+[
+ {
+  "donus": 0,
+  "tepe_rss_mb": 5111.7,
+  "cgroup_tepe_mb": 5120.0,
+  "cgroup_failcnt": 0,
+  "cgroup_son_rss_mb": 0.0,
+  "stderr_son": "",
+  "bench": [
+   {
+    "model_type": "qwen3moe 30B.A3B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 5234653184,
+    "model_n_params": 12404865024,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "avg_ts": 100.8484,
+    "stddev_ts": 2.137518
+   },
+   {
+    "model_type": "qwen3moe 30B.A3B Q3_H128 - 3.25 bpw, Hadamard-128 + A8",
+    "model_size": 5234653184,
+    "model_n_params": 12404865024,
+    "n_prompt": 0,
+    "n_gen": 128,
+    "n_depth": 0,
+    "avg_ts": 17.148221,
+    "stddev_ts": 0.576781
+   }
+  ],
+  "model": "q48.gguf",
+  "yukleme": "mmap",
+  "sinir": "5G",
+  "komut": "/home/user/w/llama.cpp/build/bin/llama-bench -m q48.gguf -t 4 -lm mmap -o json -p 512 -n 128 -d 0 -r 3"
+ }
+]

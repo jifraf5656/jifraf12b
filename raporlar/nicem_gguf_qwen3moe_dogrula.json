@@ -1,0 +1,233 @@
+{
+ "ayar": {
+  "llama_cpp": "/home/user/w/llama.cpp",
+  "harness": "/home/user/w/llama.cpp/build/bin/jif_logits",
+  "sozluk": "tok",
+  "jsonl": "['/mnt/project-files/jifraf-duet/bilgi_durusu_v2.jsonl', '/mnt/project-files/jifraf-duet/dalkavukluk_ciftleri.jsonl', '/mnt/project-files/jifraf-duet/gelistirme240.jsonl', '/mnt/project-files/jifraf-duet/gelistirme_v2.jsonl', '/mnt/project-files/jifraf-duet/karakter_duzeltme.jsonl', '/mnt/project-files/jifraf-duet/kol_c_egitim.jsonl', '/mnt/project-files/jifraf-duet/secim100.jsonl', '/mnt/project-files/jifraf-eval/genel_kultur.jsonl', '/mnt/project-files/jifraf-eval/hukuk.jsonl', '/mnt/project-files/jifraf-eval/matematik.jsonl', '/mnt/project-files/jifraf-eval/okudugunu_anlama.jsonl', '/mnt/project-files/jifraf-eval/yasak_ek.jsonl']",
+  "reap_betik": "/mnt/project-files/jifraf-reap/reap_qwen3.py",
+  "out": "tam",
+  "threads": "4",
+  "L": "4",
+  "D": "256",
+  "hq": "4",
+  "hkv": "1",
+  "ff": "128",
+  "E": "128",
+  "K": "48",
+  "topk": "8",
+  "adim": "400",
+  "B": "8",
+  "T": "256",
+  "lr": "0.003",
+  "n_sira": "8",
+  "Tc": "128",
+  "tek_sira": "2",
+  "tohum": "0"
+ },
+ "veri": {
+  "belge": 883,
+  "egitim_belge": 631,
+  "kalib_belge": 126,
+  "deger_belge": 126,
+  "egitim_token": 101377,
+  "deger_token": 21191,
+  "pencere": [
+   8,
+   128
+  ]
+ },
+ "parametre": {
+  "toplam": 129568000,
+  "uzman": 50331648
+ },
+ "transformers_karsilastirma": {
+  "max_abs": 1.71661376953125e-05,
+  "logit_std": 2.7552359104156494
+ },
+ "reap": {
+  "128": {
+   "bpb": 1.19881,
+   "fark": 0.0,
+   "fark_yuzde": 0.0
+  },
+  "48": {
+   "bpb": 1.31439,
+   "fark": 0.11558,
+   "fark_yuzde": 9.64
+  }
+ },
+ "budama_esdegerligi": {
+  "maskeli_vs_budanmis_max_abs": 2.288818359375e-05
+ },
+ "bit_tok": {
+  "tam_128": 3.91822,
+  "budanmis_48": 4.52642,
+  "budanmis_48_w3a8h": 4.5531,
+  "budanmis_48_w3a8h_q4k_q6k": 4.55083,
+  "llama_dagitim": 4.55088
+ },
+ "donusturucu_kesin": {
+  "sozluk": {
+   "normal": 151643,
+   "control": 20,
+   "user_defined": 6,
+   "pad": 267,
+   "merges": 151387,
+   "ozel": {
+    "eos": 151645,
+    "pad": 151643,
+    "bos": 151643
+   }
+  },
+  "q3_tensor": 592,
+  "q3_param": 20185088,
+  "fp_param": 77843712,
+  "gomme_tip": "f32",
+  "cikis_tip": "f32",
+  "uzman": 48,
+  "katman": 4,
+  "d16_sifir": 0,
+  "bayt": 325507424,
+  "q3_bpw": 3.25,
+  "nicemleyici": "/home/user/w/llama.cpp/build/bin/libggml-base.so",
+  "sure_dk": 0.05,
+  "budama": "48 uzman (checkpoint'teki gibi)"
+ },
+ "donusturucu_dagitim": {
+  "sozluk": {
+   "normal": 151643,
+   "control": 20,
+   "user_defined": 6,
+   "pad": 267,
+   "merges": 151387,
+   "ozel": {
+    "eos": 151645,
+    "pad": 151643,
+    "bos": 151643
+   }
+  },
+  "q3_tensor": 592,
+  "q3_param": 20185088,
+  "fp_param": 77843712,
+  "gomme_tip": "q4_k",
+  "cikis_tip": "q6_k",
+  "uzman": 48,
+  "katman": 4,
+  "d16_sifir": 0,
+  "bayt": 68127840,
+  "q3_bpw": 3.25,
+  "nicemleyici": "/home/user/w/llama.cpp/build/bin/libggml-base.so",
+  "sure_dk": 0.1,
+  "budama": "48 uzman (checkpoint'teki gibi)"
+ },
+ "donusturucu_reap": {
+  "sozluk": {
+   "normal": 151643,
+   "control": 20,
+   "user_defined": 6,
+   "pad": 267,
+   "merges": 151387,
+   "ozel": {
+    "eos": 151645,
+    "pad": 151643,
+    "bos": 151643
+   }
+  },
+  "q3_tensor": 592,
+  "q3_param": 20185088,
+  "fp_param": 77843712,
+  "gomme_tip": "q4_k",
+  "cikis_tip": "q6_k",
+  "uzman": 48,
+  "katman": 4,
+  "d16_sifir": 0,
+  "bayt": 68127840,
+  "q3_bpw": 3.25,
+  "nicemleyici": "/home/user/w/llama.cpp/build/bin/libggml-base.so",
+  "sure_dk": 0.1,
+  "budama": "REAP: katman başına 48/128 uzman (reap_puanlari.json)"
+ },
+ "budanmis_vs_reap_dosyasi_tensorler_ayni": true,
+ "resmi_donusturucuyle_ust_veri": {
+  "farkli_ya_da_eksik": {},
+  "bizde_fazla": [],
+  "tensor_adlari_ayni": true
+ },
+ "resmi_f32_vs_torch": {
+  "max_abs": 3.147125244140625e-05,
+  "ort_abs": 3.1869340091361664e-06,
+  "logit_std": 2.731372594833374,
+  "argmax_ayni": 1.0,
+  "bit_tok_ref": 4.52642,
+  "bit_tok_llama": 4.52642,
+  "bit_tok_fark": 9.501799347333417e-09
+ },
+ "kesin": {
+  "toplu": {
+   "max_abs": 0.4956521987915039,
+   "ort_abs": 0.0040954831056296825,
+   "logit_std": 2.7353568077087402,
+   "argmax_ayni": 1.0,
+   "bit_tok_ref": 4.5531,
+   "bit_tok_llama": 4.55323,
+   "bit_tok_fark": 0.00013341128666510826
+  },
+  "tek_tek": {
+   "max_abs": 0.4956521987915039,
+   "ort_abs": 0.00406009191647172,
+   "logit_std": 2.8227040767669678,
+   "argmax_ayni": 1.0,
+   "bit_tok_ref": 3.65267,
+   "bit_tok_llama": 3.65284,
+   "bit_tok_fark": 0.00017047572127459887
+  },
+  "toplu_kv_f16": {
+   "max_abs": 1.291919231414795,
+   "ort_abs": 0.013007450848817825,
+   "logit_std": 2.7353568077087402,
+   "argmax_ayni": 0.9970703125,
+   "bit_tok_ref": 4.5531,
+   "bit_tok_llama": 4.55434,
+   "bit_tok_fark": 0.0012403854905933542
+  },
+  "gurultu_tabani": {
+   "max_abs": 0.2868525981903076,
+   "ort_abs": 0.004650057293474674,
+   "logit_std": 2.7353568077087402,
+   "argmax_ayni": 1.0,
+   "bit_tok_ref": 4.5531,
+   "bit_tok_llama": 4.55328,
+   "bit_tok_fark": 0.00017950221307216907
+  },
+  "tek_tek_vs_toplu_max_abs": 0.0497441291809082,
+  "llama_sn": 1.92
+ },
+ "dagitim": {
+  "toplu": {
+   "max_abs": 0.5080718994140625,
+   "ort_abs": 0.015061049722135067,
+   "logit_std": 2.739340305328369,
+   "argmax_ayni": 0.99609375,
+   "bit_tok_ref": 4.55083,
+   "bit_tok_llama": 4.55088,
+   "bit_tok_fark": 4.890692477399483e-05
+  },
+  "tek_tek": {
+   "max_abs": 0.07540321350097656,
+   "ort_abs": 0.014554614201188087,
+   "logit_std": 2.8280422687530518,
+   "argmax_ayni": 1.0,
+   "bit_tok_ref": 3.6439,
+   "bit_tok_llama": 3.64399,
+   "bit_tok_fark": 9.675117617646833e-05
+  },
+  "gomme_lm_head_nicem_bit_tok_etkisi": -0.0022717456266549974,
+  "gguf_mb": 64.97,
+  "kesin_gguf_mb": 310.43
+ },
+ "sozluk": {
+  "belge": 126,
+  "ayni": 126,
+  "ilk_fark": null
+ }
+}

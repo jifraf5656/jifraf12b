@@ -18,6 +18,9 @@ Bu dizin, GPTQ ile 3 bit nicemlenmiş JIFRAF modellerini llama.cpp'de çalışt�
     sigmoid yönlendirme + `exp_probs_b` (expert_bias), seçilen ağırlıkların toplamla normalleştirilmesi, ortak uzman,
     isteğe bağlı çıktı bias'ı.
 - `jif_logits.cpp`: token dizilerinin logitlerini döken küçük araç (PyTorch karşılaştırması için).
+- `jif_nll.cpp`: kayan pencere değerlendirmesi için hedef token log-olasılıkları (`scripts/q3moe_bpb.py` kullanır).
+- Qwen3-MoE (Qwen3-30B-A3B ve REAP ile budanmış hali) için yamada mimari değişikliği yok: llama.cpp'nin kendi
+  `qwen3moe` grafiği (softmax yönlendirme, top-k, `norm_topk_prob`) Q3_H128 ağırlıklarla çalışır.
 - `olc_bellek.py`: llama-bench'i cgroup bellek sınırı altında çalıştırıp hız ve tepe belleği ölçer.
 - `testler/`: çekirdek testleri ve ölçümler (aşağıda).
 
@@ -30,6 +33,8 @@ cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_CURL=OFF
 cmake --build build -j --target llama llama-cli llama-bench llama-quantize
 g++ -O2 -std=c++17 ../jifraf12b/llama_cpp/jif_logits.cpp -Iinclude -Iggml/include -Lbuild/bin \
     -lllama -lggml -lggml-base -Wl,-rpath,$PWD/build/bin -o build/bin/jif_logits
+g++ -O2 -std=c++17 ../jifraf12b/llama_cpp/jif_nll.cpp -Iinclude -Iggml/include -Lbuild/bin \
+    -lllama -lggml -lggml-base -Wl,-rpath,$PWD/build/bin -o build/bin/jif_nll
 ```
 
 ## Dönüştürme
@@ -41,6 +46,20 @@ python scripts/jif2gguf.py --llama-cpp LLAMA_DIZINI --ckpt model.pt --cikis mode
 `model.pt` = `torch.save({"cfg": asdict(cfg), "sd": model.state_dict(), "logit_bias": None})`; `sd` GPTQ/QAT sonrası
 QLinG (`w`, `s`, `z`) ve QBank (`w1..`, `s1..`, `z1..`) tamponlarını içermelidir. Tam duyarlıklı bir modeli `--rtn` ile
 dönüştürücüde RTN W3A8_H'ye çevirmek de mümkündür.
+
+### Qwen3-MoE (budanmış Qwen3-30B-A3B)
+
+```
+# budanmış checkpoint (reap_qwen3.py --kaydet 48 çıktısı)
+python scripts/jif2gguf.py --llama-cpp LLAMA_DIZINI --hf budanmis_48 --cikis qwen3_48_q3.gguf
+# budanmamış checkpoint + REAP puanları; parçalar HF'den gerektikçe indirilir ve işi bitince silinir
+python scripts/jif2gguf.py --llama-cpp LLAMA_DIZINI --hf /tmp/qwen3 --hf-depo Qwen/Qwen3-30B-A3B --sil-parca \
+    --reap reap_puanlari.json --uzman 48 --cikis qwen3_48_q3.gguf
+```
+
+Dikkat ve uzman ağırlıkları RTN W3A8_H (Q3_H128); router ve normlar F32; gömme `--gomme-tip` (varsayılan q4_k),
+lm_head `--cikis-tip` (varsayılan q6_k). Doğrulama: `scripts/q3moe_dogrula.py` (küçültülmüş model, internet gerekmez),
+Türkçe bpb: `scripts/q3moe_bpb.py`, Kaggle: `kaggle/qwen3moe_gguf.ipynb`. Ayrıntılar `raporlar/nicem_gguf_qwen3moe.md`.
 
 ## Çekirdek testleri
 
