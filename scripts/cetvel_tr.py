@@ -306,6 +306,8 @@ def birlestir(dizin: Path):
     tablo, ham = {}, {}
     for f in sorted(dizin.glob("*__*.json")):
         j = json.load(open(f, encoding="utf-8"))
+        if not (isinstance(j, dict) and {"set", "model", "ozet", "satir"} <= set(j)):
+            continue                                            # girdi klasöründen gelen başka JSON
         tablo.setdefault(j["set"], {})[j["model"]] = j["ozet"]
         ham.setdefault(j["set"], {})[j["model"]] = {r["id"]: r for r in j["satir"]}
     rng = np.random.default_rng(0)
