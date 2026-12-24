@@ -14,13 +14,13 @@ qwen = Qwen3-0.6B-Base, g0 = sözlük nakli + LoRA tohumu (eğitim öncesi), faz
 | TurkishMMLU harf puanı | 900 | 0,312 | 0,277 | 0,254 | −0,058 |
 | HellaSwag-TR (acc_bayt) | 1000 | 0,362 | 0,396 | **0,623** | +0,261 |
 | PIQA-TR (acc) | 1000 | 0,543 | 0,584 | **0,649** | +0,106 |
-| GSM8K-TR (tam eşleşme) | 200 | (koşuyor) | — | 0,110 | |
+| GSM8K-TR (tam eşleşme) | 200 | 0,135 | — | 0,110 | −0,025 |
 
 Kaba standart hata: n=1000'de ±0,015, n=500'de ±0,022 → Belebele ve MMLU farkları gürültü düzeyinde, diğer artışlar açık.
 
 **Okuma:**
 - Faz 1 eğitimi Türkçe dil bilgisini ve gündelik akıl yürütmeyi belirgin artırdı: TurBLiMP 0,75→0,93 (BİLGE-9B ~%95), HellaSwag-TR +0,26, PIQA-TR +0,11, ARC-TR +0,05.
 - Bilgi ağırlıklı TurkishMMLU 0,6B'de şans düzeyinde (üç model de). Harf puanında Qwen önde: talimat/biçim alışkanlığı, bilgi değil.
-- Belebele (uzun pasaj okuma) değişmedi.
+- Belebele (uzun pasaj okuma) değişmedi. GSM8K-TR 0,135→0,110 (n=200, ±0,023): matematikte hafif unutma olabilir, gürültü sınırında.
 - **Eşitlik:** fp32'de eşitlik oranı tüm setlerde ≤%1 (en çok MMLU %1). BİLGE'nin %48'i bf16 kaynaklı; bizde sorun yok.
 - BİLGE ile mutlak kıyas yapılmaz (şablon/atış farklı); qwen satırı çapa.
