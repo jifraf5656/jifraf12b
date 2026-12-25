@@ -1,14 +1,14 @@
 {
-  "_aciklama": "EG2 (ucuncu goz 25 Ara): ayni oturumda taban 3 bit QAT vs Engram 2 bit QAT. Karar kurali (onceden): Engram 2 bit val <= taban 3 bit + 0,01 ve uzman bayti daha az ise Engram benimsenir. Tek tohum: 0,015 alti fark gurultu. PTQ 1.58 ek olcum otomatik.",
+  "_aciklama": "EG2 (ucuncu goz 25 Ara): ayni oturumda taban 3 bit QAT vs Engram 2 bit QAT. Karar kurali (onceden): Engram 2 bit val <= taban 3 bit + 0,01 ve uzman bayti daha az ise Engram benimsenir. Tek tohum: 0,015 alti fark gurultu. PTQ 1.58 ek olcum otomatik. GPU kotasi 7 sa kaldigi icin 12.000 adim (oturum ici kiyas yeterli).",
   "preset": "proto80m",
   "vocab": 32000,
-  "steps": 16000,
+  "steps": 12000,
   "batch": 12,
   "seq": 512,
   "lr": 0.0006,
   "eval_every": 2000,
   "seed": 0,
-  "kol_basina_azami_dk": 560,
+  "kol_basina_azami_dk": 320,
   "ortak": [
     "--optimizer",
     "muon",
