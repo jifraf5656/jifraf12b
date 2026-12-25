@@ -1,0 +1,20 @@
+{
+  "_aciklama": "EG1 Engram (raporlar/yenilik_tarama_aralik2026.md, Patron 24 Ara 'Dogrudan Engram'). K1 rejimi: proto80m, 16.000 adim, batch 12x512, Muon+WSD, 3 bit uzman, tohum 0. Esit toplam parametre: Engram/OE kollarinda uzman 64->48, serbest kalan ~16M parametre n-gram tablosuna (rho ~%25). Aktif parametre +%1,3 (izdusumler). Tur 1: taban + engram; tur 2: over-encoding + engram tohum 1. Olcut: bagimsiz sette bpb, engram iki tohumda da tabandan >=0,03 iyi = umut verici; oe'yi gecemezse karmasiklik degmez.",
+  "preset": "proto80m",
+  "vocab": 32000,
+  "steps": 16000,
+  "batch": 12,
+  "seq": 512,
+  "lr": 6e-4,
+  "eval_every": 2000,
+  "seed": 0,
+  "kol_basina_azami_dk": 560,
+  "ortak": ["--optimizer", "muon", "--schedule", "wsd", "--decay-frac", "0.2", "--spike-skip", "8", "--expert-bits", "3"],
+  "kollar": {
+    "eg1_taban": [],
+    "eg1_engram": ["--cfg", "n_experts=48,engram_layers=1+5,engram_rows=250000"],
+    "eg1_oe": ["--cfg", "n_experts=48,engram_layers=0,engram_rows=500000,engram_gated=false"],
+    "eg1_engram_s1": ["--cfg", "n_experts=48,engram_layers=1+5,engram_rows=250000", "--seed", "1"]
+  },
+  "yedek_kollar": {}
+}
