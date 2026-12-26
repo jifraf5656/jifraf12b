@@ -1,0 +1,46 @@
+"""kaggle/jifraf2b_hesap_p0.ipynb üretir: hesap aracı yoklaması (eğitimsiz), JIFRAF-2B SFT adayları + ham Qwen3-0.6B.
+Girdi: newaff/jifraf2b-sft-v3-cikti (sft_hf, sft_hf_e1); isteğe bağlı v2 çıktısı. İnternet açık (Qwen indirmesi). T4 önerilir.
+Kullanım: python arac/make_p0_nb.py"""
+import base64, io, json, os, zipfile
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOSYA = ['hesap_araci.py', 'sablon.py', 'degerlendir.py', 'matematik.jsonl']
+t = io.BytesIO()
+with zipfile.ZipFile(t, 'w', zipfile.ZIP_DEFLATED) as z:
+    for d in DOSYA:
+        z.write(os.path.join(KOK, 'arac', d), d)
+B64 = base64.b64encode(t.getvalue()).decode()
+KOD = r'''import os, sys, glob, json, subprocess, base64, io, zipfile, shutil
+CODE_B64 = '%s'
+A = '/kaggle/working/arac'; os.makedirs(A, exist_ok=True)
+zipfile.ZipFile(io.BytesIO(base64.b64decode(CODE_B64))).extractall(A)
+import transformers
+from packaging.version import Version
+if Version(transformers.__version__) < Version('4.51'):
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '-U', 'transformers>=4.51'], check=False)
+modeller = []
+for st in sorted(glob.glob('/kaggle/input/**/model.safetensors', recursive=True)):
+    d = os.path.dirname(st)
+    if os.path.exists(os.path.join(d, 'tok_64k.model')) and os.path.exists(os.path.join(d, 'ozel_tokenlar.json')):
+        parca = d.split('/')
+        ad = ('v3_' if 'v3' in d else 'v2_' if 'lora2' in d or 'v2' in d else '') + parca[-1]
+        modeller += ['--jifraf', f'{ad}={d}']
+print('modeller:', modeller, flush=True)
+QWEN = os.environ.get('JIFRAF_QWEN', 'Qwen/Qwen3-0.6B')
+kom = [sys.executable, '-u', os.path.join(A, 'hesap_araci.py'), '--sorular', os.path.join(A, 'matematik.jsonl'),
+       '--out', '/kaggle/working/hesap_p0', *modeller, '--qwen', f'qwen06={QWEN}']
+p = subprocess.Popen(kom, cwd=A, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+for satir in p.stdout:
+    print(satir, end='', flush=True)
+p.wait(); print('çıkış kodu', p.returncode)
+print(open('/kaggle/working/hesap_p0/ozet.json').read())
+''' % B64
+nb = {'cells': [
+    {'cell_type': 'markdown', 'metadata': {}, 'source': ['# JIFRAF-2B hesap aracı yoklaması (P0, eğitimsiz)\n\n',
+        'sinav_tr matematik 100 soru: doğrudan harf vs hesap aracı (ifade yaz → biz hesaplarız → harf). '
+        'Modeller: /kaggle/input altındaki SFT çıktıları + ham Qwen3-0.6B. Girdi: jifraf2b-sft-v3-cikti. GPU T4, İnternet açık.\n']},
+    {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': KOD.splitlines(keepends=True)}],
+    'metadata': {'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},
+                 'language_info': {'name': 'python'}}, 'nbformat': 4, 'nbformat_minor': 4}
+c = os.path.join(KOK, 'kaggle', 'jifraf2b_hesap_p0.ipynb')
+json.dump(nb, open(c, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('yazıldı', c, os.path.getsize(c))
