@@ -180,7 +180,15 @@ def main(argv=None):
     import orbax.checkpoint as ocp
     tree = {"params": {"params": {"decoder": dec, "token_embedder": {"embedding": emb}}}}
     t0 = time.time()
-    mgr = ocp.CheckpointManager(os.path.abspath(a.out), item_names=("items",))
+    # Kaggle TPU VM diskinde 24 GB yazımı orbax'ın eşzamansız kaydının 1200 sn sınırını aşıyordu
+    # (TimeoutError: write_metadata_after_commits) → eşzamanlı kayıt + uzun zaman aşımı.
+    sec = dict(enable_async_checkpointing=False)
+    try:
+        sec["async_options"] = ocp.options.AsyncOptions(timeout_secs=4 * 3600)
+    except AttributeError:
+        pass
+    mgr = ocp.CheckpointManager(os.path.abspath(a.out), item_names=("items",),
+                                options=ocp.CheckpointManagerOptions(**sec))
     mgr.save(0, args=ocp.args.Composite(items=ocp.args.PyTreeSave(tree)))
     mgr.wait_until_finished()
     n = sum(x.size for x in [emb] + [v for v in _yapraklar(dec)])
