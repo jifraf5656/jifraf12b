@@ -19,8 +19,15 @@ gpu = shutil.which("nvidia-smi") is not None and subprocess.run("nvidia-smi -L",
 if not os.path.exists(f"{SRC}/build/bin/llama-server"):
     sh(f"git clone -q --branch nemotron-academia https://github.com/shan18/llama.cpp.git {SRC}")
     sh(f"cd {SRC} && git checkout -q --detach {SHA}")
-    ek = "-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75" if gpu else "-DGGML_NATIVE=ON"
-    sh(f"cd {SRC} && cmake -S . -B build {ek} -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release > {W}/cmake.log 2>&1")
+    nvcc = shutil.which("nvcc") or ("/usr/local/cuda/bin/nvcc" if os.path.exists("/usr/local/cuda/bin/nvcc") else None)
+    ek = f"-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DCMAKE_CUDA_COMPILER={nvcc}" if (gpu and nvcc) else "-DGGML_NATIVE=ON"
+    try:
+        sh(f"cd {SRC} && cmake -S . -B build {ek} -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release > {W}/cmake.log 2>&1")
+    except subprocess.CalledProcessError:
+        print(open(f"{W}/cmake.log").read()[-3000:], flush=True)
+        print("CUDA cmake basarisiz, CPU derlemeye geciliyor", flush=True)
+        gpu = False
+        sh(f"rm -rf {SRC}/build && cd {SRC} && cmake -S . -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release > {W}/cmake.log 2>&1")
     sh(f"cd {SRC} && cmake --build build --target llama-server llama-quantize --parallel {os.cpu_count()} > {W}/build.log 2>&1")
 
 bf16 = "/tmp/dory-bf16.gguf"; q8 = "/tmp/dory-q8.gguf"
@@ -125,7 +132,10 @@ for K in DONGULER:
         kayit.append({"id": d["id"], "cevap": h, "dogru": d["dogru"]})
         if i % 50 == 0:
             print(f"K={K} {i}/{len(S)} dogru={dogru} {time.time()-t0:.0f}s", flush=True)
+            sonuc["donguler"][f"{K}_ara"] = {"n": i + 1, "dogru": dogru, "alan": alan, "cevaplar": kayit}
+            json.dump(sonuc, open(f"{W}/sonuc.json", "w"), ensure_ascii=False, indent=1)
     srv.terminate(); srv.wait()
+    sonuc["donguler"].pop(f"{K}_ara", None)
     sonuc["donguler"][K] = {"dogru": dogru, "oran": round(dogru / len(S), 4), "alan": alan,
                             "sure_sn": round(time.time() - t0), "cevaplar": kayit}
     print(f"K={K} SONUC {dogru}/{len(S)} alan={alan}", flush=True)
