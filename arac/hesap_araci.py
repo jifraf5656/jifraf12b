@@ -88,7 +88,7 @@ def normalle(s: str) -> str:
     s = s.replace("×", "*").replace("·", "*").replace("÷", "/").replace("^", "**").replace("−", "-").replace("–", "-")
     s = re.sub(r"√\s*\(", "kok(", s)
     s = re.sub(r"√\s*(\d+(?:[.,]\d+)?)", r"kok(\1)", s)
-    s = re.sub(r"(\d)\.(\d{3})(?!\d)", r"\1\2", s)      # 25.000 -> 25000 (binlik nokta)
+    s = re.sub(r"(?<![\d.])([1-9]\d{0,2}(?:\.\d{3})+)(?![\d.])", lambda m: m.group(1).replace(".", ""), s)  # 25.000 -> 25000
     s = re.sub(r"(\d),(\d)", r"\1.\2", s)                 # 0,9 -> 0.9 (ondalık virgül); ekok(4, 6) boşluklu kalır
     s = re.sub(r"%\s*(\d+(?:\.\d+)?)", r"(\1/100)", s)   # %10 -> (10/100)
     s = re.sub(r"(\d)\s*%", r"\1/100", s)                # 10% -> 10/100
@@ -118,10 +118,18 @@ def hesapla(ifade: str):
     return _tamsayi(round(float(v), 10)) if isinstance(v, float) else v
 
 
+def tr_sayi(v, ondalik: int = 4) -> str:
+    """Türkçe sayı yazımı: binlik nokta, ondalık virgül (1080 -> 1.080, 5.3333 -> 5,3333)."""
+    v = _tamsayi(round(float(v), ondalik)) if isinstance(v, float) else v
+    if isinstance(v, int) or (isinstance(v, float) and v.is_integer()):
+        return f"{int(v):,}".replace(",", ".")
+    tam, kes = f"{v:.{ondalik}f}".rstrip("0").split(".")
+    return f"{int(tam):,}".replace(",", ".") + "," + kes if tam not in ("-0",) else "-0," + kes
+
+
 def sonuc_metni(v) -> str:
-    if isinstance(v, float):
-        return f"{v:.6g}".replace(".", ",")
-    return str(v)
+    """Araç çıktısı: Türkçe sayı yazımı (P0'da '1080' ile '1.080 TL' seçeneği eşleşmedi, v3 aktarma kaybının bir nedeni)."""
+    return tr_sayi(v)
 
 
 def secenek_sayisi(m: str):
