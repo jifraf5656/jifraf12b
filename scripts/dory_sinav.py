@@ -105,8 +105,12 @@ sonuc = {"gpu": gpu, "n": len(S), "donguler": {}}
 for K in DONGULER:
     log = open(f"{W}/server_k{K}.log", "w")
     ngl = "-ngl 99" if gpu else ""
-    srv = subprocess.Popen(f"{SRC}/build/bin/llama-server -m {q8} -c 4096 -np 1 {ngl} --port {PORT} "
+    # exec: kabuk yerine sunucunun kendisi; terminate() sunucuyu oldurur (onceki surumde K=1 sunucusu acik kaliyordu)
+    srv = subprocess.Popen(f"exec {SRC}/build/bin/llama-server -m {q8} -c 4096 -np 1 {ngl} --port {PORT} "
                            f"--override-kv dory2.num_loops=int:{K}", shell=True, stdout=log, stderr=log)
+    time.sleep(3)
+    if srv.poll() is not None:
+        sys.exit(f"sunucu hemen oldu K={K}: " + open(f"{W}/server_k{K}.log").read()[-2000:])
     for _ in range(600):
         try:
             if json.load(urllib.request.urlopen(f"http://127.0.0.1:{PORT}/health", timeout=5)).get("status") == "ok":
@@ -135,6 +139,9 @@ for K in DONGULER:
             sonuc["donguler"][f"{K}_ara"] = {"n": i + 1, "dogru": dogru, "alan": alan, "cevaplar": kayit}
             json.dump(sonuc, open(f"{W}/sonuc.json", "w"), ensure_ascii=False, indent=1)
     srv.terminate(); srv.wait()
+    subprocess.run("pkill -f llama-server", shell=True)
+    time.sleep(3)
+    print("sunucu logunda dongu:", [l for l in open(f"{W}/server_k{K}.log") if "loop" in l.lower()][:5], flush=True)
     sonuc["donguler"].pop(f"{K}_ara", None)
     sonuc["donguler"][K] = {"dogru": dogru, "oran": round(dogru / len(S), 4), "alan": alan,
                             "sure_sn": round(time.time() - t0), "cevaplar": kayit}
