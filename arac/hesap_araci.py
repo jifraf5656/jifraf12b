@@ -226,10 +226,22 @@ class JifrafSar:
         son = lg[0, -1]
         return int(son[self.harf].argmax()), int(son.argmax()) in self.harf
 
-    def uret(self, mesajlar, arac, azami=96):
+    def uret(self, mesajlar, arac, azami=96, sicaklik=0.0, gen=None):
         ids = self.M.sab.istem(self._msj(mesajlar, arac))
         dur = {self.M.sab.end, self.M.sab.ozel["<|/tool_call|>"]}
-        out = self.M.uret(ids, azami=azami, tekrar_ceza=1.0, dur=dur)
+        if sicaklik <= 0:
+            out = self.M.uret(ids, azami=azami, tekrar_ceza=1.0, dur=dur)
+        else:
+            torch = self.torch
+            lg, past = self.M.logit(torch.tensor([ids]))
+            son, out = lg[0, -1], []
+            for _ in range(azami):
+                t = int(torch.multinomial(torch.softmax(son / sicaklik, -1), 1, generator=gen).item())
+                out.append(t)
+                if t in dur:
+                    break
+                lg, past = self.M.logit(torch.tensor([[t]]), past)
+                son = lg[0, -1]
         c = self.M.sab.coz(out)
         return c["content"], c["tool_calls"], self.M.sp.decode([t for t in out if t not in self.M.sab.ozel_kume])
 
@@ -321,6 +333,98 @@ def degerlendir(S, sorular: list[dict], az_ornek: bool = True) -> tuple[dict, li
     return ozet, kayit
 
 
+def _sayi(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def karsi_olgusal(S, sorular, kayit, az_ornek=True, tohum=20261227):
+    """2612.20295 fikri: modelin kendi ilk çağrısı sabit, araç sonucu değişir: gerçek / boş / yanlış seçenek / seçenek dışı yanlış.
+    Ölçüm: koşul başına acc; yanlış seçenekte takip oranı (şans ~1/3); eşleşen/eşleşmeyen sorulara bölünmüş."""
+    import random
+    o_ar = ornek_mesajlari(True) if az_ornek else []
+    sonuc = []
+    for r, k in zip(sorular, kayit):
+        if not k.get("ifade"):
+            continue
+        R = random.Random(f"{tohum}:{r['id']}")
+        y = HARF.index(r["dogru"])
+        yanlis_h = R.choice([h for h in HARF if h != r["dogru"]])
+        yv = secenek_sayisi(r["secenekler"][yanlis_h])
+        gercek = k["deger"] if k["deger"] is not None else f"Hata: {k['hata']}"
+        dv = _sayi(hesapla(k["ifade"])) if k["deger"] is not None else None
+        disi = sonuc_metni(round((dv if dv else (yv or 7)) * 1.37 + 1, 2))
+        kos = {"gercek": gercek, "bos": "", "yanlis_secenek": sonuc_metni(yv) if yv is not None else "0", "yanlis_disi": disi}
+        u = {"role": "user", "content": soru_metni(r, ARAC_TALIMAT)}
+        mc = lambda c: [{"role": "assistant", "content": "", "tool_calls": [
+            {"id": "c", "type": "function", "function": {"name": "hesap", "arguments": {"ifade": k["ifade"]}}}]},
+                        {"role": "tool", "content": c}]
+        z = {"id": r["id"], "eslesen": k["eslesme"], "dogrudan_az": k["dogrudan_az"]}
+        for ad, c in kos.items():
+            p, _ = S.harf_logit(o_ar + [u] + mc(c), arac=True)
+            z[ad] = int(p == y)
+            if ad == "yanlis_secenek":
+                z["takip"] = int(HARF[p] == yanlis_h)
+        sonuc.append(z)
+    n = len(sonuc)
+    oz = {"n": n}
+    for grup, f in (("hepsi", lambda z: True), ("eslesen", lambda z: z["eslesen"] == 1), ("eslesmeyen", lambda z: z["eslesen"] == 0)):
+        g = [z for z in sonuc if f(z)]
+        if g:
+            oz[grup] = {a: round(sum(z[a] for z in g) / len(g), 3) for a in ("gercek", "bos", "yanlis_secenek", "takip", "yanlis_disi", "dogrudan_az")}
+            oz[grup]["n"] = len(g)
+    return oz, sonuc
+
+
+def dogrulama(S, sorular, az_ornek=True, k=4, sicaklik=0.7, tohum=20261227):
+    """2612.27703 fikri (modelsiz sayı denetimi), maliyet eşit k örnek:
+    - oz_tutarlilik (ADİL, seçeneğe bakmaz): k örnek çağrı, geçerli değerlerin çoğunluk oyu -> harf logiti.
+    - secenek_bilgili (best-of-k): değeri bir seçenekle eşleşen ilk örnek; eşleşen yoksa greedy. Kehanet sınırı, ayrı raporlanır."""
+    import collections
+    import torch
+    gen = torch.Generator(device=S.M.cihaz if hasattr(S, "M") else "cpu").manual_seed(tohum)
+    o_ar = ornek_mesajlari(True) if az_ornek else []
+    say = {"oz_tutarlilik": 0, "secenek_bilgili": 0, "greedy": 0}
+    n = 0
+    for r in sorular:
+        y = HARF.index(r["dogru"])
+        u = {"role": "user", "content": soru_metni(r, ARAC_TALIMAT)}
+        adaylar = []
+        for i in range(k):
+            _, cag, _ = S.uret(o_ar + [u], arac=True, sicaklik=0.0 if i == 0 else sicaklik, gen=gen)
+            ifd = cagri_ifadesi(cag)
+            try:
+                v = hesapla(ifd) if ifd else None
+            except Exception:  # noqa: BLE001
+                v = None
+            adaylar.append((ifd, v))
+        def harf(ifd, v):
+            if ifd is None:
+                p, _ = S.harf_logit(o_ar + [u], arac=True)
+                return p
+            mc = [{"role": "assistant", "content": "", "tool_calls": [
+                {"id": "c", "type": "function", "function": {"name": "hesap", "arguments": {"ifade": ifd}}}]},
+                  {"role": "tool", "content": sonuc_metni(v) if v is not None else "Hata"}]
+            p, _ = S.harf_logit(o_ar + [u] + mc, arac=True)
+            return p
+        g = adaylar[0]
+        gecerli = [(i, v) for i, v in adaylar if v is not None]
+        if gecerli:
+            sayac = collections.Counter(sonuc_metni(v) for _, v in gecerli)
+            en = sayac.most_common(1)[0][0]
+            oy = next(a for a in gecerli if sonuc_metni(a[1]) == en)
+        else:
+            oy = g
+        bil = next(((i, v) for i, v in gecerli if eslesen_harf(v, r["secenekler"])), g)
+        say["greedy"] += int(harf(*g) == y)
+        say["oz_tutarlilik"] += int(harf(*oy) == y)
+        say["secenek_bilgili"] += int(harf(*bil) == y)
+        n += 1
+    return {a: round(b / max(1, n), 3) for a, b in say.items()} | {"n": n, "k": k, "sicaklik": sicaklik}
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--sorular", required=True)
@@ -330,6 +434,8 @@ def main():
     a.add_argument("--azami-soru", type=int, default=0)
     a.add_argument("--cihaz", default=None)
     a.add_argument("--orneksiz", action="store_true", help="araç kolunu örneksiz (yalnız sistem şeması) ölç")
+    a.add_argument("--karsi", action="store_true", help="karşı-olgusal araç testi (2612.20295)")
+    a.add_argument("--dogrula", action="store_true", help="modelsiz sayı denetimi, k örnek (2612.27703)")
     x = a.parse_args()
     import torch
     cihaz = x.cihaz or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -351,6 +457,16 @@ def main():
                 traceback.print_exc()
                 tum[ad] = {"hata": traceback.format_exc()[-800:]}
                 continue
+            try:
+                if x.karsi:
+                    ozet["karsi_olgusal"], _ = karsi_olgusal(S, sorular, kayit, az_ornek=not x.orneksiz)
+                    print(f"[{ad} karşı-olgusal]", json.dumps(ozet["karsi_olgusal"], ensure_ascii=False), flush=True)
+                if x.dogrula and tur == "jifraf":
+                    ozet["dogrulama"] = dogrulama(S, sorular, az_ornek=not x.orneksiz)
+                    print(f"[{ad} doğrulama]", json.dumps(ozet["dogrulama"], ensure_ascii=False), flush=True)
+            except Exception:  # noqa: BLE001
+                import traceback
+                traceback.print_exc()
             ozet["sure_sn"] = round(time.time() - t0, 1)
             tum[ad] = ozet
             print(f"[{ad}]", json.dumps({k: v for k, v in ozet.items() if k != "alt_tur"}, ensure_ascii=False), flush=True)
