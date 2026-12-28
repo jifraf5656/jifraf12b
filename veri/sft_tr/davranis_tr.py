@@ -482,6 +482,9 @@ def main():
     ap.add_argument("--test", default=None, help="ayrılan test örnekleri (eğitime girmez), sohbet_50 biçiminde")
     ap.add_argument("--test-oran", type=float, default=0.18)
     ap.add_argument("--denetle", nargs="*", default=[], help="değerlendirme dosyaları (jsonl): 8-gram çakışan örnek atılır")
+    ap.add_argument("--ek-v3", action="store_true", help="SFT v3 ek örnekleri (davranis_v3.py): hepsi eğitime, ayrılan testle 8-gram denetimi")
+    ap.add_argument("--tekrar-v3", type=int, default=3)
+    ap.add_argument("--sabit-test", default=None, help="v3: ayrılmış test dosyası (v2 testi), ek örneklerin sızıntı denetimi için")
     a = ap.parse_args()
     ornekler = kimlik() + ret() + bilmiyorum() + yanlis_oncul() + itiraz() + bicim() + kisa_bilgi()
     yasak = set()
@@ -512,12 +515,37 @@ def main():
             for k in range(a.tekrar):
                 f.write(json.dumps({"id": f"davranis-{i:04d}-k{k}", "kaynak": "jifraf/davranis_tr", "kategori": kat, "messages": msj},
                                    ensure_ascii=False) + "\n")
+    if a.ek_v3:
+        import os, sys
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import davranis_v3
+        tyasak = set(yasak)
+        if a.sabit_test:
+            for l in open(a.sabit_test, encoding="utf-8"):
+                if l.strip():
+                    r = json.loads(l)
+                    tyasak |= ngramlar(" ".join(x["content"] for x in r["messages"]) + " " + r.get("not", ""))
+                    tekil.add(r["messages"][0]["content"])
+        with open(a.cikti, "a", encoding="utf-8") as f:
+            for i, (kat, msj) in enumerate(davranis_v3.ornekler()):
+                if msj[0]["content"] in tekil:
+                    atilan["v3_yinelenen"] += 1
+                    continue
+                tekil.add(msj[0]["content"])
+                if ngramlar(" ".join(x["content"] for x in msj)) & tyasak:
+                    atilan["v3_sizinti:" + kat] += 1
+                    continue
+                say["v3:" + kat] += 1
+                for k in range(a.tekrar_v3):
+                    f.write(json.dumps({"id": f"davranis3-{i:04d}-k{k}", "kaynak": "jifraf/davranis_tr_v3", "kategori": kat, "messages": msj},
+                                       ensure_ascii=False) + "\n")
     if a.test:
         with open(a.test, "w", encoding="utf-8") as f:
             for r in testler:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    egitim = sum(v for k, v in say.items() if not k.startswith("test:"))
-    print(json.dumps({"egitim_benzersiz": egitim, "test": len(testler), "satir": egitim * a.tekrar, "kategori": dict(say), "atilan": dict(atilan)},
+    egitim = sum(v for k, v in say.items() if not k.startswith(("test:", "v3:")))
+    v3 = sum(v for k, v in say.items() if k.startswith("v3:"))
+    print(json.dumps({"egitim_benzersiz": egitim, "v3_benzersiz": v3, "test": len(testler), "satir": egitim * a.tekrar + v3 * a.tekrar_v3, "kategori": dict(say), "atilan": dict(atilan)},
                      ensure_ascii=False))
 
 
