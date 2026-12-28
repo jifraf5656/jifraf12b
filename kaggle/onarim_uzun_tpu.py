@@ -213,10 +213,22 @@ EVAL_INT = max(1, round(EVAL_HER_M * 1e6 / (GB * SEQ)))
 KAYIT_INT = max(1, round(KAYIT_HER_M * 1e6 / (GB * SEQ)))
 log(f'{STEPS} adım x {GB * SEQ} tok = {STEPS * GB * SEQ / 1e9:.3f}B token | eval her {EVAL_INT} adım | kayıt her {KAYIT_INT} adım')
 
+def donustur():
+    # Dönüştürme ~70 dk (60 GB Qwen indirme + 27 dk kayıt). Bir kez yapılır, uzağa 'donusum' olarak konur;
+    # sonraki ilk oturumlar (eğitim baştan yeniden başlarsa) doğrudan indirir.
+    if os.environ.get('JIFRAF_DONUSUM_INDIR', '1') == '1' and HEDEF.klasor_indir('donusum', Path(CKPT)) \
+            and os.path.isdir(os.path.join(CKPT, '0', 'items')):
+        log('[donusum] uzaktan indirildi, dönüştürme atlandı'); return 0
+    rc = kos([MTPY, '-u', os.path.join(S, 'qwen3moe_hf2mt.py'), '--hf', MODEL, '--indir', HF, '--puanlar', PUAN,
+              '--K', K, '--out', CKPT] + (['--dtype', 'float32'] if CPU else ['--sil-parca']),
+             os.path.join(KOK, 'log_donustur.txt'), cpu)
+    if rc == 0 and not CPU:
+        IS['donusum_yukle'] = HAVUZ.submit(sureli, 'donusum_yukle', HEDEF.klasor_yukle, Path(CKPT), 'donusum')
+    return rc
+
+
 if ILK:
-    IS['donustur'] = HAVUZ.submit(sureli, 'donustur', kos, [
-        MTPY, '-u', os.path.join(S, 'qwen3moe_hf2mt.py'), '--hf', MODEL, '--indir', HF, '--puanlar', PUAN, '--K', K,
-        '--out', CKPT] + (['--dtype', 'float32'] if CPU else ['--sil-parca']), os.path.join(KOK, 'log_donustur.txt'), cpu)
+    IS['donustur'] = HAVUZ.submit(sureli, 'donustur', donustur)
 VERI_YENI = not IS['veri_indir'].result()
 if VERI_YENI:   # ilk oturum (ya da uzakta veri yok): hazırla, eğitim başlarken arka planda yükle
     assert ILK or os.environ.get('JIFRAF_VERI_YENIDEN') == '1', \
@@ -339,7 +351,14 @@ def egit(pdb, ga, ilk):
                 d['ilk_adim_dk'] = round((time.time() - t_bas) / 60, 2)
                 log(f'[bekçi] ilk adım {s}: kayıp {loss:.3f}, başlangıçtan {d["ilk_adim_dk"]} dk')
                 if ilk and not CPU and os.path.isdir(CKPT):   # ağırlıklar yüklendi; dönüştürülmüş kopyaya gerek yok
-                    threading.Thread(target=shutil.rmtree, args=(CKPT, True), daemon=True).start()
+                    def sil():   # önce uzağa yükleme bitsin
+                        if 'donusum_yukle' in IS:
+                            try:
+                                IS['donusum_yukle'].result()
+                            except Exception as e:  # noqa: BLE001
+                                log('[donusum] yükleme hatası', e)
+                        shutil.rmtree(CKPT, True)
+                    threading.Thread(target=sil, daemon=True).start()
             if DUR_ADIM and s >= DUR_ADIM and t_dur[0] is None:   # yalnız deneme: süre dolmuş gibi dur
                 open(DURF, 'w').close(); t_dur[0] = time.time(); d['durdu'] = 'deneme'
                 log(f'[bekçi] deneme: {s}. adımda dur dosyası bırakıldı')
@@ -419,11 +438,12 @@ durum_yaz()
 if HEDEF.ad == 'kaggle':   # Kaggle'da her sürüm her şeyi içerir: durum, son kayıtla aynı sürümde gitsin
     HEDEF.klasor_yukle(Path(DURUM), 'durum')
 sureli('son_yukleme', YUKLEYICI.bitir, T0 + (BITIS_DK - 4) * 60)
-if 'veri_yukle' in IS:
-    try:
-        IS['veri_yukle'].result(timeout=max(1, T0 + (BITIS_DK - 3) * 60 - time.time()))
-    except Exception as e:  # noqa: BLE001
-        log('veri yüklenemedi:', type(e).__name__, str(e)[:200])
+for _ad in ('veri_yukle', 'donusum_yukle'):
+    if _ad in IS:
+        try:
+            IS[_ad].result(timeout=max(1, T0 + (BITIS_DK - 3) * 60 - time.time()))
+        except Exception as e:  # noqa: BLE001
+            log(f'{_ad} tamamlanamadı:', type(e).__name__, str(e)[:200])
 oz, son = durum_yaz()
 if HEDEF.ad != 'kaggle':
     try:
