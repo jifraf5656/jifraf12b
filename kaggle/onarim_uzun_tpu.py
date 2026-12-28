@@ -157,16 +157,30 @@ def kurulum():
     kur = [sys.executable, '-m', 'uv', 'pip', 'install', '-q', '--python', MTPY, '-e', MT + '[tpu]',
            'safetensors', 'huggingface_hub', 'datasets', 'transformers', 'ml_dtypes']
     kilit = os.path.join(DURUM, 'mt_kilit.txt')
-    rc = 1
+    # Eğitim süreci ancak ~85 dk hazırlıktan sonra başlıyor: içe aktarma hatası burada, en başta yakalansın.
+    dene = [MTPY, '-c', 'import flax.nnx, optax, orbax.checkpoint, grain, qwix; '
+                        'import jax; print("içe aktarma tamam", jax.__version__)']
+    # İlk oturumda '>=' çözümü uyumsuz flax/jax getirdi (26 Ara: flax nnx 'jax._src.tree_util._registry' ImportError,
+    # eğitim 85 dk hazırlıktan sonra düştü). Yedek: AOT'nin doğrulandığı sabit sürüm takımı.
+    sabit = '/tmp/mt_sabit.txt'
+    open(sabit, 'w').write('\n'.join(['jax==0.12.1', 'jaxlib==0.12.1', 'libtpu==0.0.54', 'flax==0.12.12',
+                                      'orbax-checkpoint==0.12.13', 'optax==0.2.9', 'grain==0.2.19',
+                                      'qwix==0.1.10', 'chex==0.1.92']) + '\n')
+    adaylar = []
     # tpu-requirements '>=' ile yazılı: oturumlar arasında jax/libtpu değişmesin (derleme önbelleği ve sayısal tutarlılık)
     if os.path.exists(kilit) and os.environ.get('JIFRAF_KILIT', '1') == '1':
-        rc = kos(kur + ['-c', kilit]); log('[kilit] önceki oturumun sürümleriyle kurulum, rc', rc)
-    if rc != 0:
-        rc = kos(kur)
+        adaylar.append(('kilit', ['-c', kilit]))
+    adaylar += [('sabit', ['-c', sabit]), ('serbest', [])]
+    rc = 1
+    for ad, ek in adaylar:
+        rc = kos(kur + ek) or kos(dene)
+        log(f'[{ad}] kurulum + içe aktarma, rc', rc)
+        if rc == 0:
+            break
     r = subprocess.run([sys.executable, '-m', 'uv', 'pip', 'freeze', '--python', MTPY], capture_output=True, text=True)
     sat = [l for l in r.stdout.splitlines()
            if l.strip() and not l.startswith('-e') and ' @ ' not in l and not l.lower().startswith('maxtext')]
-    if sat:
+    if sat and rc == 0:   # yalnız çalıştığı doğrulanan takım kilitlenir
         open(os.path.join(DURUM, 'mt_kilit.txt'), 'w').write('\n'.join(sat) + '\n')
     rc = rc or kos([MTPY, os.path.join(S, 'maxtext_uzun_yama.py'), MT])
     log('maxtext kurulum', rc)
