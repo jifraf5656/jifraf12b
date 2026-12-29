@@ -8,6 +8,7 @@ Asamalar (ASAMA env, virgulle): olcum0 (ciplak dongu + hiz), egit (KOL=dongu|duz
 Cikti: $CIKTI/<kol>/ozet.json, egri.jsonl, ckpt/.
 """
 import json, math, os, random, sys, time
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 import torch
 import torch.nn as nn
@@ -251,6 +252,10 @@ def olcum0(dev, S, val):
     out["kv_mib_8k_2b"] = {"dongusuz": round(L * kv_kat), "gecis_basina_ayri_3": round((L + 2 * c) * kv_kat),
                            "son_gecis_kv_3": round(L * kv_kat)}
     yaz(f"{CIKTI}/olcum0.json", out)
+    del model
+    import gc; gc.collect()
+    if dev == "cuda":
+        torch.cuda.empty_cache()
     print("OLCUM0", json.dumps({k: (v if not isinstance(v, dict) or "sinav" not in v else
           {"oran": v["sinav"]["oran"], "bpb": round(v["bpb"], 4)}) for k, v in out.items()}, ensure_ascii=False), flush=True)
 
