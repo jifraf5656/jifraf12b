@@ -524,7 +524,7 @@ def main():
             for l in open(a.sabit_test, encoding="utf-8"):
                 if l.strip():
                     r = json.loads(l)
-                    tyasak |= ngramlar(" ".join(x["content"] for x in r["messages"]) + " " + r.get("not", ""))
+                    tyasak |= ngramlar((" ".join(x["content"] for x in r["messages"]) + " " + r.get("not", "")).replace(KIMLIK, " | "))
                     tekil.add(r["messages"][0]["content"])
         with open(a.cikti, "a", encoding="utf-8") as f:
             for i, (kat, msj) in enumerate(davranis_v3.ornekler()):
@@ -532,7 +532,7 @@ def main():
                     atilan["v3_yinelenen"] += 1
                     continue
                 tekil.add(msj[0]["content"])
-                if ngramlar(" ".join(x["content"] for x in msj)) & tyasak:
+                if ngramlar(" ".join(x["content"] for x in msj).replace(KIMLIK, " | ")) & tyasak:  # sabit kimlik cümlesi sızıntı sayılmaz
                     atilan["v3_sizinti:" + kat] += 1
                     continue
                 say["v3:" + kat] += 1
