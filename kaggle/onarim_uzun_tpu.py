@@ -204,6 +204,18 @@ if os.path.isdir(os.path.join(DURUM, 'jax_cache')) and not os.path.exists(JAXC):
     shutil.copytree(os.path.join(DURUM, 'jax_cache'), JAXC); log('derleme önbelleği yüklendi')
 assert IS['tok'].result() == 0
 assert IS['kurulum'].result() == 0, 'maxtext kurulumu başarısız'
+# Kaggle, hızlandırıcı uzun süre boşta kalınca oturumu "session was idle" (çıkış 137) ile kesiyor: v6 hazırlıkta 85 dk sonra
+# öldü (dönüştürme/veri/eval hepsi JAX_PLATFORMS=cpu). Hazırlık boyunca TPU'da küçük bir işlem ve kalp atışı satırı; eğitimden önce durur.
+CANLI = None
+if not CPU:
+    CANLI = subprocess.Popen([MTPY, '-u', '-c', (
+        "import time, jax, jax.numpy as jnp\n"
+        "x = jnp.ones((2048, 2048), jnp.bfloat16); t0 = time.time(); n = 0\n"
+        "while time.time() - t0 < 4 * 3600:\n"
+        "    (x @ x).block_until_ready(); n += 1\n"
+        "    if n % 10 == 0: print(f'[canlı] TPU kalp atışı {(time.time() - t0) / 60:.0f} dk', flush=True)\n"
+        "    time.sleep(30)\n")])
+    log('[canlı] hazırlık boyunca TPU kalp atışı başladı')
 cpu = dict(os.environ, JAX_PLATFORMS='cpu', HF_XET_CHUNK_CACHE_SIZE_BYTES='0')
 NCIP = 1 if CPU else 8
 GB = NCIP * PDB * GA                        # küresel toplu (dizi)
@@ -257,6 +269,14 @@ if VERI_YENI:
 SURE['hazirlik'] = round((time.time() - T0) / 60, 2)
 log('hazırlık bitti', json.dumps({k: v['tok'] for k, v in VOZ['kaynaklar'].items()}), f'| /tmp boş {disk()} GB')
 
+if CANLI is not None:
+    CANLI.terminate()
+    try:
+        CANLI.wait(60)
+    except subprocess.TimeoutExpired:
+        CANLI.kill(); CANLI.wait()
+    log('[canlı] kalp atışı durdu, TPU eğitime bırakıldı')
+    time.sleep(5)
 # --- 3) eğitim
 TR_W, EN_W = VOZ['kaynaklar']['tr']['tok'], VOZ['kaynaklar'].get('en', {}).get('tok', 0)
 train_files = f'{IDX}/tr|{VERI}/tr_train,{TR_W}' + (f';{IDX}/en|{VERI}/en_train,{EN_W}' if EN_W else '')
